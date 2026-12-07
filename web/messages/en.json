@@ -1,0 +1,23 @@
+{
+  "university": {
+    "title": "Preah Sīhanouk Rāja Buddhist University",
+    "campusSubtitle": "Phnom Penh Main Campus",
+    "portalName": "SBU Academic Portal"
+  },
+  "nav": {
+    "languageLabel": "Language",
+    "switchToEnglish": "EN",
+    "switchToKhmer": "ខ្មែរ"
+  },
+  "health": {
+    "heading": "System Status",
+    "statusLabel": "API Status",
+    "dbLabel": "Database (PostgreSQL 18)",
+    "campusLabel": "Active Campus",
+    "campusCodeLabel": "Campus Code",
+    "ok": "ok",
+    "degraded": "degraded",
+    "error": "error",
+    "unavailable": "Unable to reach the API right now."
+  }
+}

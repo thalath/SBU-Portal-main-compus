@@ -1,0 +1,92 @@
+openapi: 3.1.0
+info:
+  title: SBU Academic Portal API
+  version: 0.1.0
+  description: >-
+    REST API for Preah Sīhanouk Rāja Buddhist University
+    (ពុទ្ធិកសាកលវិទ្យាល័យព្រះសីហនុរាជ) — Phnom Penh Main Campus.
+servers:
+  - url: /
+    description: Same-origin reverse proxy or Next.js rewrite
+paths:
+  /api/v1/health:
+    get:
+      operationId: getHealth
+      summary: Service and PostgreSQL 18 health check
+      description: >-
+        Checks Flask and PostgreSQL 18 connectivity and returns the active
+        Phnom Penh Main Campus metadata.
+      tags:
+        - System
+      responses:
+        "200":
+          description: Service and database are healthy.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthResponse"
+        "503":
+          description: Database unreachable or primary campus seed missing.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthErrorResponse"
+components:
+  schemas:
+    CampusSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name_kh
+        - name_en
+      properties:
+        code:
+          type: string
+          examples:
+            - PP-MAIN
+        name_kh:
+          type: string
+          examples:
+            - ពុទ្ធិកសាកលវិទ្យាល័យព្រះសីហនុរាជ
+        name_en:
+          type: string
+          examples:
+            - Preah Sīhanouk Rāja Buddhist University — Phnom Penh Main Campus
+    HealthResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - db
+        - campus
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+        db:
+          type: string
+          enum:
+            - ok
+        campus:
+          $ref: "#/components/schemas/CampusSummary"
+    HealthErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+        - db
+        - campus
+      properties:
+        status:
+          type: string
+          enum:
+            - degraded
+        db:
+          type: string
+          enum:
+            - ok
+            - error
+        campus:
+          type: "null"

@@ -1,0 +1,41 @@
+databases:
+  - name: sbu-db
+    databaseName: sbu_portal
+    user: sbu
+    postgresMajorVersion: "18"
+    region: singapore
+    plan: basic-256mb
+
+services:
+  - type: web
+    name: sbu-api
+    runtime: docker
+    rootDir: api
+    dockerfilePath: ./Dockerfile
+    region: singapore
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: FLASK_ENV
+        value: production
+      - key: GUNICORN_WORKERS
+        value: "2"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: sbu-db
+          property: connectionString
+
+  - type: web
+    name: sbu-web
+    runtime: docker
+    rootDir: web
+    dockerfilePath: ./Dockerfile
+    region: singapore
+    plan: free
+    healthCheckPath: /en
+    envVars:
+      - key: INTERNAL_API_URL
+        fromService:
+          type: web
+          name: sbu-api
+          property: hostport

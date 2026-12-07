@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+}
+
+.font-en {
+  font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+.font-khmer {
+  font-family: var(--font-kantumruy-pro), "Noto Sans Khmer", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.font-khmer h1,
+.font-khmer h2,
+.font-khmer h3,
+.font-khmer p,
+.font-khmer a,
+.font-khmer button,
+.font-khmer span {
+  line-height: 1.65;
+}

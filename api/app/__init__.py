@@ -1,0 +1,75 @@
+"""Flask application factory and SQLAlchemy 2.x setup."""
+
+from __future__ import annotations
+
+from collections.abc import Mapping
+from typing import Any
+
+from flask import Flask, current_app, g
+from sqlalchemy import Engine, create_engine
+from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
+
+from app.config import Config
+
+
+class Base(DeclarativeBase):
+    """Shared SQLAlchemy 2.x declarative base for all ORM models."""
+
+
+def get_db_engine(app: Flask | None = None) -> Engine:
+    """Return the SQLAlchemy Engine bound to the given (or current) Flask app."""
+    target_app = app or current_app
+    return target_app.extensions["db_engine"]
+
+
+def get_db_session() -> Session:
+    """Return a request-scoped SQLAlchemy Session, creating it on first use."""
+    if "db_session" not in g:
+        session_factory: sessionmaker[Session] = current_app.extensions["db_session_factory"]
+        g.db_session = session_factory()
+    return g.db_session
+
+
+def create_app(test_config: Mapping[str, Any] | None = None) -> Flask:
+    """Create and configure the SBU Academic Portal Flask application."""
+    app = Flask(__name__)
+
+    config = Config.from_env()
+    app.config.from_mapping(
+        DATABASE_URL=config.DATABASE_URL,
+        FLASK_ENV=config.FLASK_ENV,
+        PORT=config.PORT,
+        SQLALCHEMY_ECHO=config.SQLALCHEMY_ECHO,
+        TESTING=config.TESTING,
+    )
+    if test_config is not None:
+        app.config.from_mapping(test_config)
+
+    # Preserve native Khmer UTF-8 characters in JSON responses.
+    app.json.ensure_ascii = False
+
+    engine = create_engine(
+        app.config["DATABASE_URL"],
+        pool_pre_ping=True,
+        echo=bool(app.config.get("SQLALCHEMY_ECHO", False)),
+    )
+    session_factory = sessionmaker(
+        bind=engine,
+        autoflush=False,
+        expire_on_commit=False,
+    )
+
+    app.extensions["db_engine"] = engine
+    app.extensions["db_session_factory"] = session_factory
+
+    @app.teardown_appcontext
+    def close_db_session(_exc: BaseException | None) -> None:
+        session: Session | None = g.pop("db_session", None)
+        if session is not None:
+            session.close()
+
+    from app.blueprints.health import health_bp
+
+    app.register_blueprint(health_bp)
+
+    return app

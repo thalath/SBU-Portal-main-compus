@@ -1,0 +1,23 @@
+{
+  "university": {
+    "title": "ពុទ្ធិកសាកលវិទ្យាល័យព្រះសីហនុរាជ",
+    "campusSubtitle": "ទីតាំងកណ្តាល រាជធានីភ្នំពេញ",
+    "portalName": "ប្រព័ន្ធគ្រប់គ្រងសិក្សា ពុទ្ធិកសាកលវិទ្យាល័យ"
+  },
+  "nav": {
+    "languageLabel": "ភាសា",
+    "switchToEnglish": "EN",
+    "switchToKhmer": "ខ្មែរ"
+  },
+  "health": {
+    "heading": "ស្ថានភាពប្រព័ន្ធ",
+    "statusLabel": "ស្ថានភាព API",
+    "dbLabel": "មូលដ្ឋានទិន្នន័យ (PostgreSQL 18)",
+    "campusLabel": "សាខាសកម្ម",
+    "campusCodeLabel": "កូដសាខា",
+    "ok": "ដំណើរការល្អ",
+    "degraded": "មានបញ្ហា",
+    "error": "កំហុស",
+    "unavailable": "មិនអាចភ្ជាប់ទៅកាន់ API បាននៅពេលនេះទេ។"
+  }
+}
