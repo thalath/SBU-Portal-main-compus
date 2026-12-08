@@ -7,7 +7,11 @@
   "nav": {
     "languageLabel": "Language",
     "switchToEnglish": "EN",
-    "switchToKhmer": "ខ្មែរ"
+    "switchToKhmer": "ខ្មែរ",
+    "themeLabel": "Color theme",
+    "themeLight": "Light theme",
+    "themeDark": "Dark theme",
+    "themeSystem": "System theme"
   },
   "health": {
     "heading": "System Status",
@@ -66,10 +70,14 @@
     "academic": "Academic",
     "semesters": "Semesters",
     "sections": "Sections",
+    "holidays": "Holidays",
     "enrollments": "Enrollments",
+    "imports": "Imports",
     "grades": "Grades",
+    "auditLogs": "Audit Logs",
     "users": "Users",
     "profile": "Profile",
+    "schedule": "Schedule",
     "changePassword": "Change Password",
     "adminTitle": "Registrar & Admin Workspace",
     "adminSubtitle": "Manage university accounts, academic catalog, enrollments, and locked grades for Phnom Penh Main Campus.",
@@ -725,5 +733,477 @@
     "notProvided": "Not provided",
     "viewGradesButton": "View Grades & Transcript",
     "loadError": "Unable to load your student profile. Please contact the Registrar Office if your account is not yet linked."
+  },
+  "adminImports": {
+    "title": "CSV Bulk Import",
+    "subtitle": "Download UTF-8 Excel templates, validate Khmer & English rows in a dry-run preview, and commit bulk records for Phnom Penh Main Campus.",
+    "types": {
+      "STUDENTS": "Students",
+      "COURSES": "Courses",
+      "ENROLLMENTS": "Enrollments"
+    },
+    "templatesHeading": "1. Download CSV Templates",
+    "templatesSubtitle": "Each template includes a UTF-8 BOM header and sample rows so Khmer script opens cleanly in Microsoft Excel.",
+    "downloadTemplate": "Download Template (.csv)",
+    "templateDescriptions": {
+      "STUDENTS": "Bilingual student identity, monastic/lay affiliation, major code, generation, and Morning/Afternoon study shift.",
+      "COURSES": "Course code, major code, Khmer & English course titles, credit value, and active status.",
+      "ENROLLMENTS": "Student code, academic year (YYYY-YYYY), term number (1 or 2), course code, and section code."
+    },
+    "uploadHeading": "2. Upload & Dry-Run Validation",
+    "uploadSubtitle": "No records are written during dry-run validation. Staged jobs remain available to commit for 24 hours.",
+    "importTypeLabel": "Record Type to Import",
+    "dropzoneLabel": "Drag and drop your UTF-8 .csv file here, or browse from your computer",
+    "dropzoneHint": "Maximum file size: 10 MB • Supports Excel UTF-8 CSV (with or without BOM)",
+    "chooseFile": "Choose CSV File",
+    "selectedFile": "Selected file: {name} ({size})",
+    "clearFile": "Remove file",
+    "runDryRun": "Run Dry-Run Validation",
+    "runningDryRun": "Validating CSV rows...",
+    "validation": {
+      "fileRequired": "Please select a CSV file to validate.",
+      "csvOnly": "Please upload a valid .csv file.",
+      "fileTooLargeClient": "Selected CSV exceeds the 10 MB upload limit."
+    },
+    "summaryHeading": "3. Dry-Run Validation Summary",
+    "jobIdLabel": "Job ID",
+    "expiresAtLabel": "Staging expires: {timestamp}",
+    "committedAtLabel": "Committed: {timestamp}",
+    "totalRows": "Total Rows",
+    "validRows": "Valid Rows",
+    "errorRows": "Error Rows",
+    "allRowsValidBanner": "All {valid} row(s) passed validation and are ready to commit.",
+    "hasErrorsBanner": "{errors} row(s) contain validation issues ({issues} field error(s)). Download the error report CSV or commit valid rows only.",
+    "downloadErrorsCsv": "Download Error Report (.csv)",
+    "errorsHeading": "Row-Level Validation Errors",
+    "noErrors": "No validation errors found in this CSV upload.",
+    "showingErrorsSummary": "Showing {shown} of {total} field error(s)",
+    "columns": {
+      "rowNumber": "CSV Row",
+      "field": "Column / Field",
+      "message": "Validation Issue"
+    },
+    "commitHeading": "4. Confirm & Commit Import",
+    "commitModeLabel": "Commit Mode",
+    "modeAllOrNothing": "All-or-Nothing",
+    "modeAllOrNothingDesc": "Commit every row together in one transaction. Requires zero validation errors.",
+    "modeAllOrNothingDisabledHint": "Unavailable because {errors} row(s) have validation errors. Fix and re-upload the CSV, or select Valid Rows Only.",
+    "modeValidOnly": "Valid Rows Only",
+    "modeValidOnlyDesc": "Bulk-insert the {valid} valid row(s) now and skip {errors} invalid row(s).",
+    "commitButton": "Commit {count} Valid Row(s)",
+    "committing": "Committing records...",
+    "noValidRowsNotice": "There are 0 valid rows to commit. Please correct the errors in your CSV and run dry-run validation again.",
+    "expiredJobNotice": "This dry-run staging job has expired after 24 hours. Please re-upload your CSV to validate again.",
+    "commitSuccessTitle": "Bulk Import Committed Successfully",
+    "commitSuccessSummary": "Inserted {inserted} record(s) and skipped {skipped} error row(s) with a single audit log entry.",
+    "viewImported": {
+      "STUDENTS": "Open Student Directory",
+      "COURSES": "Open Course Catalog",
+      "ENROLLMENTS": "Open Enrollments"
+    },
+    "statuses": {
+      "DRY_RUN": "Dry-Run Staged",
+      "COMMITTED": "Committed",
+      "EXPIRED": "Expired"
+    },
+    "historyHeading": "Recent Campus Import Jobs",
+    "historySubtitle": "Inspect active dry-run jobs, review past bulk commits, or re-download error reports.",
+    "historyEmpty": "No CSV import jobs have been run for this campus yet.",
+    "historyColumns": {
+      "type": "Type",
+      "status": "Status",
+      "counts": "Rows (Total / Valid / Errors)",
+      "createdAt": "Created (Phnom Penh)",
+      "actions": "Actions"
+    },
+    "historyCountsValue": "{total} total • {valid} valid • {errors} errors",
+    "inspectJob": "Inspect",
+    "inspectingJob": "Loading...",
+    "activeJobBadge": "Viewing",
+    "downloadErrorsShort": "Errors CSV",
+    "errors": {
+      "loadFailed": "Failed to load CSV import history.",
+      "inspectFailed": "Failed to load import job details.",
+      "dryRunFailed": "Unable to validate the uploaded CSV file. Please check the file format and try again.",
+      "commitFailed": "Unable to commit this import job. Please try again.",
+      "missing_file": "Please choose a CSV file before running dry-run validation.",
+      "empty_file": "The uploaded CSV file is empty or missing a header row.",
+      "file_too_large": "The uploaded CSV exceeds the 10 MB maximum file size.",
+      "invalid_encoding": "CSV file must be UTF-8 (or Excel UTF-8 with BOM) encoded.",
+      "blank_header": "CSV header row contains an empty column name.",
+      "duplicate_headers": "CSV header row contains duplicate column names.",
+      "missing_columns": "CSV is missing one or more required template columns. Please compare against the official template.",
+      "invalid_import_type": "Unsupported import type selected.",
+      "import_job_not_found": "The requested CSV import job could not be found.",
+      "invalid_commit_mode": "Invalid commit mode selected.",
+      "job_already_committed": "This CSV import job has already been committed.",
+      "job_expired": "This dry-run staging job expired after 24 hours. Please upload and validate your CSV again.",
+      "validation_errors_present": "Cannot commit in All-or-Nothing mode while rows have validation errors.",
+      "no_valid_rows": "There are no valid staged rows to commit.",
+      "commit_conflict": "One or more staged rows now conflict with existing database records. Please run dry-run validation again."
+    }
+  },
+  "adminHolidays": {
+    "title": "Holiday Calendar",
+    "subtitle": "Manage Cambodian National, Buddhist, and International holidays for Phnom Penh Main Campus. Scheduled classes are automatically marked paused on these dates.",
+    "createButton": "Add Holiday",
+    "createTitle": "Add Holiday",
+    "editTitle": "Edit Holiday",
+    "pauseNotice": "All Instructor and Student Monday–Saturday schedules automatically pause classes on holiday dates.",
+    "allCategories": "All Categories",
+    "categories": {
+      "NATIONAL": "National",
+      "BUDDHIST": "Buddhist",
+      "INTERNATIONAL": "International"
+    },
+    "filters": {
+      "fromDate": "From Date",
+      "toDate": "To Date",
+      "reset": "Reset Filters"
+    },
+    "columns": {
+      "name": "Holiday Name",
+      "dates": "Date Range",
+      "duration": "Duration",
+      "category": "Category",
+      "actions": "Actions"
+    },
+    "singleDay": "1 day",
+    "multiDay": "{days} days",
+    "fields": {
+      "nameKh": "Holiday Name (Khmer)",
+      "nameKhPlaceholder": "ពិធីបុណ្យវិសាខបូជា",
+      "nameEn": "Holiday Name (English)",
+      "nameEnPlaceholder": "Visak Bochea Day",
+      "startDate": "Start Date",
+      "endDate": "End Date",
+      "category": "Category"
+    },
+    "deleteButton": "Delete",
+    "deleteModal": {
+      "title": "Delete Holiday?",
+      "description": "Remove \"{name}\" ({dates}) from the campus calendar? Classes scheduled on these dates will no longer appear paused for this holiday.",
+      "cancel": "Cancel",
+      "confirm": "Delete Holiday",
+      "confirming": "Deleting..."
+    },
+    "createdSuccess": "Holiday added to the campus calendar.",
+    "updatedSuccess": "Holiday updated successfully.",
+    "deletedSuccess": "Holiday removed from the campus calendar.",
+    "emptyState": "No holidays match the current filters.",
+    "validation": {
+      "nameKhRequired": "Khmer holiday name is required.",
+      "nameEnRequired": "English holiday name is required.",
+      "startDateRequired": "Start date is required.",
+      "endDateRequired": "End date is required.",
+      "dateRangeInvalid": "End date must be on or after the start date.",
+      "categoryRequired": "Please select a holiday category."
+    },
+    "errors": {
+      "loadFailed": "Failed to load campus holidays.",
+      "saveFailed": "Unable to save holiday. Please check your entries.",
+      "deleteFailed": "Unable to delete holiday. Please try again.",
+      "holiday_not_found": "The selected holiday could not be found.",
+      "invalid_date_range": "End date must be on or after start date.",
+      "invalid_category": "Category must be National, Buddhist, or International."
+    }
+  },
+  "scheduleView": {
+    "instructorTitle": "My Weekly Teaching Schedule",
+    "instructorSubtitle": "Monday–Saturday Morning and Afternoon classes with automatic campus holiday pauses.",
+    "studentTitle": "My Weekly Class Schedule",
+    "studentSubtitle": "Your enrolled Monday–Saturday Morning and Afternoon classes with automatic holiday notices.",
+    "monSatNotice": "SBU classes run Monday through Saturday in Morning and Afternoon shifts only (no Sunday classes).",
+    "previousWeek": "Previous Week",
+    "thisWeek": "This Week",
+    "nextWeek": "Next Week",
+    "jumpToDate": "Jump to Date",
+    "semesterLabel": "Semester",
+    "noSemester": "No semester available",
+    "weekRange": "{start} – {end}",
+    "timezoneNote": "Asia/Phnom_Penh (UTC+7)",
+    "loading": "Loading weekly schedule...",
+    "daysFull": {
+      "MON": "Monday",
+      "TUE": "Tuesday",
+      "WED": "Wednesday",
+      "THU": "Thursday",
+      "FRI": "Friday",
+      "SAT": "Saturday"
+    },
+    "morningShift": "Morning Shift",
+    "afternoonShift": "Afternoon Shift",
+    "pausedHolidayBadge": "Paused — Holiday",
+    "pausedHolidayBanner": "Classes paused for {holidays}",
+    "pausedWeekSummary": "{count} teaching day(s) paused by holidays this week",
+    "activeClassBadge": "Scheduled",
+    "instructorLabel": "Instructor",
+    "unassignedInstructor": "Unassigned",
+    "enrolledCount": "{count} enrolled",
+    "viewRoster": "Roster",
+    "openGradeSheet": "Grade Sheet",
+    "noClassesShift": "No classes",
+    "noClassesDay": "No classes scheduled",
+    "upcomingHolidaysTitle": "Upcoming Campus Holidays",
+    "upcomingHolidaysSubtitle": "Classes pause automatically on these Phnom Penh campus holiday dates.",
+    "upcomingHolidaysEmpty": "No upcoming campus holidays in this period.",
+    "emptyTitle": "No Scheduled Classes This Week",
+    "emptyInstructorDesc": "You do not have any sections assigned for the selected semester.",
+    "emptyStudentDesc": "You are not currently enrolled in any sections for the selected semester.",
+    "unlinkedStudentError": "Your account is not linked to a student profile yet. Please contact the Registrar Office.",
+    "loadError": "Failed to load weekly schedule."
+  },
+  "csvExports": {
+    "exportStudentsCsv": "Export Students CSV",
+    "exportRosterCsv": "Export Roster CSV",
+    "exportGradesCsv": "Export Grade Sheet CSV",
+    "exporting": "Exporting...",
+    "exportFilteredHint": "Downloads matching records as a UTF-8 BOM CSV for clean Khmer rendering in Microsoft Excel.",
+    "utf8BomNotice": "UTF-8 BOM Excel-compatible CSV"
+  },
+  "adminAuditLogs": {
+    "title": "Audit Log Viewer",
+    "subtitle": "Read-only, append-only record of sensitive user, student, enrollment, CSV import, and grading mutations.",
+    "immutableNotice": "Audit logs are protected by a PostgreSQL immutability trigger and cannot be edited or deleted.",
+    "phnomPenhTz": "Timestamps shown in Asia/Phnom_Penh (UTC+7)",
+    "filters": {
+      "searchPlaceholder": "Search reason, action, entity ID, or actor...",
+      "dateFrom": "From Date",
+      "dateTo": "To Date",
+      "allActions": "All Actions",
+      "allEntityTypes": "All Entities",
+      "studentIdPlaceholder": "Filter by Student UUID...",
+      "apply": "Apply Filters",
+      "reset": "Reset Filters"
+    },
+    "actions": {
+      "USER_CREATED": "User Created",
+      "USER_UPDATED": "User Updated",
+      "USER_DEACTIVATED": "User Deactivated",
+      "PASSWORD_CHANGED": "Password Changed",
+      "STUDENT_CREATED": "Student Created",
+      "STUDENT_UPDATED": "Student Updated",
+      "ENROLLMENT_CREATED": "Enrollment Created",
+      "ENROLLMENT_UPDATED": "Enrollment Updated",
+      "GRADE_DRAFT_SAVED": "Grade Draft Saved",
+      "GRADE_SUBMITTED": "Grades Submitted",
+      "GRADE_RETURNED": "Grades Returned",
+      "GRADE_LOCKED": "Grades Published & Locked",
+      "GRADE_OVERRIDDEN": "Locked Grade Overridden",
+      "CSV_IMPORT_COMMITTED": "CSV Bulk Import Committed"
+    },
+    "entityTypes": {
+      "user": "User Account",
+      "student": "Student Profile",
+      "enrollment": "Enrollment",
+      "section": "Course Section",
+      "grade": "Grade",
+      "csv_import_job": "CSV Import Job"
+    },
+    "columns": {
+      "timestamp": "Timestamp (Phnom Penh)",
+      "actor": "Actor",
+      "action": "Action",
+      "entity": "Entity",
+      "reason": "Reason",
+      "details": "Diff"
+    },
+    "systemActor": "System",
+    "noReason": "—",
+    "viewDiff": "Inspect Diff",
+    "showingSummary": "Showing {from}–{to} of {total} audit entries",
+    "pageOf": "Page {page} of {totalPages}",
+    "rowsPerPage": "Rows per page",
+    "previousPage": "Previous",
+    "nextPage": "Next",
+    "emptyState": "No audit log entries match the current filters.",
+    "loadError": "Failed to load audit log entries.",
+    "invalidDateRange": "The end date must be on or after the start date.",
+    "drawer": {
+      "title": "Audit Log Inspection",
+      "close": "Close",
+      "timestampLabel": "Recorded At (Phnom Penh)",
+      "actorLabel": "Actor",
+      "actorRoleLabel": "Actor Role",
+      "actionLabel": "Action",
+      "entityTypeLabel": "Entity Type",
+      "entityIdLabel": "Entity ID",
+      "ipAddressLabel": "IP Address",
+      "reasonLabel": "Reason / Note",
+      "noReasonProvided": "No reason recorded",
+      "notRecorded": "Not recorded",
+      "diffHeading": "Before / After Data Diff",
+      "changedFieldsLabel": "Changed Fields ({count})",
+      "fieldColumn": "Field",
+      "beforeLabel": "Before (before_data)",
+      "afterLabel": "After (after_data)",
+      "noBeforeData": "None (new record or no prior state)",
+      "noAfterData": "None",
+      "noFieldChanges": "No field-level differences recorded.",
+      "rawJsonHeading": "Raw JSON Snapshots"
+    }
+  },
+  "overview": {
+    "common": {
+      "campusBadge": "Phnom Penh Main Campus",
+      "openModule": "Open",
+      "viewAll": "View All",
+      "none": "None",
+      "partialLoadWarning": "Some live metrics could not be loaded right now.",
+      "holidayPauseTag": "Paused — Holiday",
+      "noUpcomingHolidays": "No upcoming campus holidays in this period.",
+      "monSatBadge": "Mon–Sat • Morning / Afternoon"
+    },
+    "admin": {
+      "welcomeTitle": "Welcome back, {name}",
+      "subtitle": "Live academic operations summary for Preah Sīhanouk Rāja Buddhist University — Phnom Penh Main Campus.",
+      "kpi": {
+        "students": "Registered Students",
+        "studentsSub": "Monastic & lay profiles",
+        "activeSemester": "Active Semester",
+        "noActiveSemester": "No active term",
+        "pendingGrades": "Pending Grade Reviews",
+        "pendingGradesSub": "Submitted sections awaiting lock",
+        "upcomingHolidays": "Upcoming Holidays",
+        "upcomingHolidaysSub": "Auto-pauses Mon–Sat classes",
+        "portalUsers": "Active Portal Accounts",
+        "portalUsersSub": "{total} total campus accounts"
+      },
+      "quickActionsTitle": "Registrar Workspace Modules",
+      "quickActionsDesc": "Jump directly into any student, catalog, schedule, grading, or audit workflow.",
+      "modules": {
+        "students": {
+          "title": "Student Directory",
+          "desc": "Search Monk/Novice and Lay profiles across 8 academic facets or export UTF-8 CSV."
+        },
+        "academic": {
+          "title": "Academic Catalog",
+          "desc": "Manage SBU's 4 faculties, majors/departments, and credit-bearing courses."
+        },
+        "semesters": {
+          "title": "Academic Semesters",
+          "desc": "Configure Term 1 & Term 2 calendars and grade submission deadlines."
+        },
+        "sections": {
+          "title": "Course Sections",
+          "desc": "Schedule Morning and Afternoon Mon–Sat sections and inspect rosters."
+        },
+        "holidays": {
+          "title": "Holiday Calendar",
+          "desc": "Maintain National, Buddhist, and International holidays that pause classes."
+        },
+        "enrollments": {
+          "title": "Course Enrollments",
+          "desc": "Enroll students into active sections, manage capacity overrides, and drops."
+        },
+        "imports": {
+          "title": "CSV Bulk Import",
+          "desc": "Dry-run validate and commit Excel UTF-8 Khmer student, course, and enrollment files."
+        },
+        "grades": {
+          "title": "Grade Review & Lock",
+          "desc": "Review submitted grade sheets, return drafts, publish/lock, or override with audit reason."
+        },
+        "auditLogs": {
+          "title": "Audit Log Viewer",
+          "desc": "Inspect immutable append-only change history and before/after JSON diffs."
+        },
+        "users": {
+          "title": "User Accounts & Roles",
+          "desc": "Create Admin, Instructor, and Student logins or deactivate access immediately."
+        }
+      },
+      "pendingGradesPanelTitle": "Sections Awaiting Registrar Review",
+      "pendingGradesPanelDesc": "Submitted grade sheets ready to be returned to instructors or published and locked.",
+      "pendingGradesEmpty": "All submitted grade sheets have been reviewed.",
+      "reviewGradesButton": "Open Grade Review",
+      "recentAuditPanelTitle": "Recent Campus Audit Activity",
+      "recentAuditPanelDesc": "Latest immutable mutations recorded across Phnom Penh Main Campus.",
+      "recentAuditEmpty": "No recent audit log entries recorded yet.",
+      "openAuditButton": "Open Audit Logs"
+    },
+    "instructor": {
+      "welcomeTitle": "Welcome back, {name}",
+      "subtitle": "Overview of your assigned Morning & Afternoon Mon–Sat teaching sections, grading progress, and campus holidays.",
+      "kpi": {
+        "assignedSections": "Assigned Sections",
+        "assignedSectionsSub": "Active teaching load",
+        "draftSheets": "Draft Grade Sheets",
+        "draftSheetsSub": "Ready for entry & submission",
+        "submittedLocked": "Submitted / Locked",
+        "submittedLockedSub": "{submitted} submitted • {locked} locked",
+        "totalEnrolled": "Enrolled Students",
+        "totalEnrolledSub": "Across assigned sections"
+      },
+      "holidayAlertTitle": "Campus Holiday Pause This Week",
+      "holidayAlertDesc": "{count} teaching day(s) are automatically paused by campus holidays this week.",
+      "noHolidayThisWeek": "No teaching days are paused by holidays this week.",
+      "quickActionsTitle": "Teaching Shortcuts",
+      "quickActions": {
+        "schedule": {
+          "title": "Weekly Teaching Schedule",
+          "desc": "View your Mon–Sat Morning & Afternoon timetable with automatic holiday pauses."
+        },
+        "sections": {
+          "title": "Sections & Grade Entry",
+          "desc": "Open student rosters, export UTF-8 CSVs, save draft grades, and submit final sheets."
+        }
+      },
+      "sectionsPanelTitle": "My Assigned Sections",
+      "sectionsPanelDesc": "Quick access to each section's roster and semester grade sheet.",
+      "sectionsPanelEmpty": "No course sections are assigned to your account yet.",
+      "rosterCount": "{graded} / {total} graded",
+      "openRoster": "Roster",
+      "openGrades": "Grade Sheet",
+      "upcomingHolidaysTitle": "Upcoming Campus Holidays",
+      "upcomingHolidaysDesc": "Scheduled classes pause automatically on these Phnom Penh dates."
+    },
+    "student": {
+      "welcomeTitle": "Welcome back, {name}",
+      "subtitle": "Your bilingual SBU academic summary, published 4.0 GPA, weekly Mon–Sat schedule, and transcript access.",
+      "profileCardTitle": "Student Academic Identity",
+      "studentCodeLabel": "Student ID",
+      "facultyMajorLabel": "Faculty & Major",
+      "shiftLabel": "Study Shift",
+      "foundationLabel": "Foundation Year",
+      "monasticLabel": "Monastic Affiliation",
+      "generationBadge": "Gen {generation}",
+      "unlinkedProfileNotice": "Your portal login is not linked to a student profile yet. Please contact the Registrar Office.",
+      "kpi": {
+        "cumulativeGpa": "Cumulative GPA",
+        "cumulativeGpaSub": "Published 4.0 scale (retakes resolved)",
+        "earnedCredits": "Earned Credits",
+        "earnedCreditsSub": "of {attempted} GPA-attempted credits",
+        "weeklyClasses": "Classes This Week",
+        "weeklyClassesSub": "Enrolled Mon–Sat sessions",
+        "nextHoliday": "Next Campus Holiday",
+        "noNextHoliday": "None scheduled"
+      },
+      "holidayAlertDesc": "{count} class day(s) are paused by campus holidays this week.",
+      "quickActionsTitle": "Student Portal Shortcuts",
+      "quickActions": {
+        "profile": {
+          "title": "Academic Profile",
+          "desc": "Review your bilingual identity, monastic or residential details, and placement."
+        },
+        "schedule": {
+          "title": "Mon–Sat Schedule",
+          "desc": "Check Morning/Afternoon classes and automatic holiday pause banners."
+        },
+        "grades": {
+          "title": "Published Grades & GPA",
+          "desc": "Inspect locked semester grades, retake replacements, and credit totals."
+        },
+        "transcript": {
+          "title": "Unofficial PDF Transcript",
+          "desc": "Download your bilingual Khmer/English unofficial academic transcript."
+        }
+      },
+      "weeklyClassesTitle": "This Week's Schedule Snapshot",
+      "weeklyClassesDesc": "Upcoming Monday–Saturday classes for the active semester.",
+      "weeklyClassesEmpty": "You have no scheduled classes for this week.",
+      "upcomingHolidaysTitle": "Upcoming Campus Holidays",
+      "upcomingHolidaysDesc": "Classes are paused automatically on these dates."
+    }
   }
 }

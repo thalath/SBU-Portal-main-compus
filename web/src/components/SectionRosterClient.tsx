@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
   getSectionRoster,
+  getSectionRosterExportCsvUrl,
   type EnrollmentStatus,
   type SectionRosterResponse,
 } from "@/lib/api-client";
@@ -50,6 +51,7 @@ export function SectionRosterClient({
   const t = useTranslations("sectionRoster");
   const tAcad = useTranslations("academic");
   const tStudents = useTranslations("adminStudents");
+  const tExports = useTranslations("csvExports");
 
   const [data, setData] = useState<SectionRosterResponse>(initialData);
   const [includeDropped, setIncludeDropped] = useState(false);
@@ -102,6 +104,9 @@ export function SectionRosterClient({
     role === "ADMIN"
       ? t("backToAdminSections")
       : t("backToInstructorSections");
+  const rosterExportUrl = getSectionRosterExportCsvUrl(section.id, {
+    include_dropped: includeDropped,
+  });
 
   return (
     <div className="space-y-6">
@@ -112,14 +117,24 @@ export function SectionRosterClient({
         >
           ← {backLabel}
         </Link>
-        {role === "INSTRUCTOR" && (
-          <Link
-            href={`/${locale}/instructor/sections/${section.id}/grades`}
-            className="rounded-lg bg-amber-800 px-3.5 py-2 text-sm font-semibold text-white hover:bg-amber-900"
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={rosterExportUrl}
+            download
+            title={tExports("utf8BomNotice")}
+            className="rounded-lg border border-stone-300 bg-white px-3.5 py-2 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-100"
           >
-            {t("openGradeSheet")}
-          </Link>
-        )}
+            {tExports("exportRosterCsv")}
+          </a>
+          {role === "INSTRUCTOR" && (
+            <Link
+              href={`/${locale}/instructor/sections/${section.id}/grades`}
+              className="rounded-lg bg-amber-800 px-3.5 py-2 text-sm font-semibold text-white hover:bg-amber-900"
+            >
+              {t("openGradeSheet")}
+            </Link>
+          )}
+        </div>
       </div>
 
       <div className="rounded-2xl border border-stone-200 bg-white p-6 shadow-xs">

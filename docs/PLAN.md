@@ -2,7 +2,7 @@
 
 **Project:** SBU Academic Portal — Preah Sīhanouk Rāja Buddhist University (*ពុទ្ធិកសាកលវិទ្យាល័យព្រះសីហនុរាជ*)  
 **References:** [docs/PRD.md](./PRD.md) · [docs/DESIGN.md](./DESIGN.md)  
-**Team & Budget:** 1–2 Developers · 8-Week Target (7 Vertical Slices: `M0`–`M6`)  
+**Team & Budget:** 1–2 Developers · 8-Week MVP (`M0`–`M6`) + v2 Incremental Milestones (`M7`+)  
 **Stack:** Next.js (TypeScript) · Python Flask · PostgreSQL 18 · WeasyPrint · Nginx · Docker Compose
 
 ---
@@ -27,6 +27,7 @@ Instead of leaving complex flows until Week 7–8, we front-load the two highest
 | **M4** | Week 6 | **2nd Riskiest Flow:** CSV Bulk Import (Dry-Run Validation & Commit) | `FR-06` |
 | **M5** | Week 7 | Holiday-Paused Schedules, UTF-8 BOM CSV Exports & Audit Log Viewer | `FR-04c`, `FR-09`, `FR-10` |
 | **M6** | Week 8 | Hardening, Real SBU Migration Dry Run, Backups & Production Launch | `NFRs`, Launch |
+| **M7** | v2.1 (Week 9) | **Class Attendance Tracking:** Holiday-Aware Mon–Sat Roll Call, Absence Alerts & CSV Exports | `v2` Attendance (PRD §5) |
 
 ### Definition of Done (Applied to Every Milestone)
 - Alembic migration applies cleanly from scratch (`alembic upgrade head`) on PostgreSQL 18.
@@ -178,3 +179,23 @@ Instead of leaving complex flows until Week 7–8, we front-load the two highest
   - Full CI suite green; dry-run import of real anonymized SBU Phnom Penh spreadsheets (students, courses, current-semester enrollments); staging backup-and-restore drill verified; production deployment sign-off.
 
 **Demo:** Run a verified backup-and-restore test on the production Docker Compose stack, import a full batch of real SBU Phnom Penh student/course/enrollment spreadsheets, walk through the complete Admin → Instructor → Student flow in both Khmer and English on desktop and mobile (including PDF transcript download in <3s), and confirm all CI checks and health monitors are green.
+
+---
+
+### M7 — Class Attendance Tracking (v2.1 · Week 9)
+*Goal: Deliver mobile-first Mon–Sat holiday-aware roll call for SBU instructors, transparent attendance history for monastic & lay students, proactive at-risk absence alerts for Phnom Penh registrars, and UTF-8 BOM CSV attendance exports.*
+
+- **DB:**
+  - Migration `0007_attendance_tracking`: `attendance_sessions` (`campus_id`, `section_id`, `session_date`, `topic_kh`/`topic_en`, `notes`, `recorded_by`, `UNIQUE (section_id, session_date)`) and `attendance_records` (`campus_id`, `attendance_session_id`, `enrollment_id`, `student_id`, `status IN ('PRESENT','LATE','ABSENT','EXCUSED')`, `note`, `marked_by`, `UNIQUE (attendance_session_id, enrollment_id)`), plus composite reporting indexes and idempotent seed sessions.
+- **API:**
+  - `GET /sections/{id}/attendance/sessions`, `GET/PUT /sections/{id}/attendance/sheet`, `GET /sections/{id}/attendance/summary` enforcing `campus_id`, assigned-instructor ownership, Mon–Sat schedule (`section.days_of_week`, never Sunday), semester bounds, automatic **Holiday Pause** blocking (`409` on active National/Buddhist/International holidays), exact `Decimal` attendance percentages, and append-only `audit_logs` (`ATTENDANCE_RECORDED` / `ATTENDANCE_UPDATED`).
+  - `GET /student/me/attendance`, `GET /students/{id}/attendance`, and `GET /admin/attendance/alerts` (campus-wide at-risk student list below 80.00% attendance or with ≥ 3 unexcused absences).
+  - `GET /exports/sections/{id}/attendance.csv` and `GET /exports/attendance/alerts.csv` (UTF-8 BOM `\xef\xbb\xbf` + CSV formula-injection escaping).
+- **UI:**
+  - Mobile-first `/[locale]/instructor/sections/[id]/attendance` one-tap roll call (`Present`/`Late`/`Absent`/`Excused`, "Mark All Present", automatic Holiday Pause banner, section summary & CSV export).
+  - Mobile-first `/[locale]/student/attendance` personal attendance rate, at-risk status badge, and chronological session log.
+  - `/[locale]/admin/attendance` campus-wide At-Risk Absence Alerts dashboard (filterable by semester, faculty, shift, threshold + CSV export) and `/[locale]/admin/sections/[id]/attendance` oversight view, plus live attendance KPI integration on the shadcn/ui role Overviews.
+- **Tests:**
+  - Unit & integration `pytest` suites covering Sunday/off-day/holiday-pause blocking, exact `Decimal` percentage & at-risk threshold calculation, RBAC ownership (`401`/`403`), closed-semester instructor lock vs. Admin correction audit logs, UTF-8 BOM CSV exports, OpenAPI 3.1 parity, and 100% EN/KM i18n parity (`check:i18n`).
+
+**Demo:** Instructor opens a Morning Mon–Sat section on mobile, verifies roll call is automatically blocked on a Cambodian holiday date (e.g., Visak Bochea) with a bilingual Holiday Pause banner, records roll call on a valid teaching day (marking one student Absent), and exports the UTF-8 BOM section attendance matrix CSV; Student opens `/km/student/attendance` to view their live attendance percentage and session log; Admin opens `/en/admin/attendance`, filters at-risk students below 80%, drills into the section to correct an attendance entry with an audit log trail, and confirms all CI gates pass green.

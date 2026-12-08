@@ -151,6 +151,44 @@ export type RosterEntry = components["schemas"]["RosterEntry"];
 export type SectionRosterResponse =
   components["schemas"]["SectionRosterResponse"];
 
+export type ImportType = components["schemas"]["ImportType"];
+export type ImportJobStatus = components["schemas"]["ImportJobStatus"];
+export type ImportCommitMode = components["schemas"]["ImportCommitMode"];
+export type ImportRowError = components["schemas"]["ImportRowError"];
+export type CsvImportJobSummary = components["schemas"]["CsvImportJobSummary"];
+export type CsvImportJobDetail = components["schemas"]["CsvImportJobDetail"];
+export type CsvImportJobDetailResponse =
+  components["schemas"]["CsvImportJobDetailResponse"];
+export type CsvImportJobListResponse =
+  components["schemas"]["CsvImportJobListResponse"];
+export type CommitImportRequest = components["schemas"]["CommitImportRequest"];
+export type CommitImportResponse =
+  components["schemas"]["CommitImportResponse"];
+
+export type HolidayCategory = components["schemas"]["HolidayCategory"];
+export type Holiday = components["schemas"]["Holiday"];
+export type HolidayResponse = components["schemas"]["HolidayResponse"];
+export type HolidayListResponse = components["schemas"]["HolidayListResponse"];
+export type HolidayDeleteResponse =
+  components["schemas"]["HolidayDeleteResponse"];
+export type CreateHolidayRequest =
+  components["schemas"]["CreateHolidayRequest"];
+export type UpdateHolidayRequest =
+  components["schemas"]["UpdateHolidayRequest"];
+
+export type ScheduleRole = components["schemas"]["ScheduleRole"];
+export type ScheduleSemesterBrief =
+  components["schemas"]["ScheduleSemesterBrief"];
+export type ScheduleSlot = components["schemas"]["ScheduleSlot"];
+export type ScheduleDay = components["schemas"]["ScheduleDay"];
+export type WeeklyScheduleResponse =
+  components["schemas"]["WeeklyScheduleResponse"];
+
+export type AuditActorSummary = components["schemas"]["AuditActorSummary"];
+export type AuditLogItem = components["schemas"]["AuditLogItem"];
+export type AuditLogListResponse =
+  components["schemas"]["AuditLogListResponse"];
+
 export interface ApiResult<T> {
   ok: boolean;
   status: number;
@@ -945,6 +983,305 @@ export async function getSectionRoster(
   const basePath = `/api/v1/sections/${encodeURIComponent(sectionId)}/roster`;
   const path = query ? `${basePath}?${query}` : basePath;
   return apiFetch<SectionRosterResponse | ErrorResponse>(path, {
+    method: "GET",
+    cookieHeader,
+  });
+}
+
+// ---------------------------------------------------------------------------
+// M4: CSV Bulk Imports (Templates, Dry-Run, Error CSV, Commit, Jobs)
+// ---------------------------------------------------------------------------
+
+export function getImportTemplateUrl(importType: ImportType): string {
+  return `/api/v1/imports/templates/${encodeURIComponent(importType.toLowerCase())}`;
+}
+
+export function getImportErrorsCsvUrl(jobId: string): string {
+  return `/api/v1/imports/${encodeURIComponent(jobId)}/errors.csv`;
+}
+
+export async function listImportJobs(
+  limit?: number,
+  cookieHeader?: string,
+): Promise<ApiResult<CsvImportJobListResponse | ErrorResponse>> {
+  const path =
+    limit !== undefined
+      ? `/api/v1/imports/jobs?limit=${encodeURIComponent(String(limit))}`
+      : "/api/v1/imports/jobs";
+  return apiFetch<CsvImportJobListResponse | ErrorResponse>(path, {
+    method: "GET",
+    cookieHeader,
+  });
+}
+
+export async function getImportJob(
+  jobId: string,
+  cookieHeader?: string,
+): Promise<ApiResult<CsvImportJobDetailResponse | ErrorResponse>> {
+  return apiFetch<CsvImportJobDetailResponse | ErrorResponse>(
+    `/api/v1/imports/${encodeURIComponent(jobId)}`,
+    {
+      method: "GET",
+      cookieHeader,
+    },
+  );
+}
+
+export async function dryRunCsvImport(
+  importType: ImportType,
+  file: File,
+): Promise<ApiResult<CsvImportJobDetailResponse | ErrorResponse>> {
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const path = `/api/v1/imports/${encodeURIComponent(importType.toLowerCase())}/dry-run`;
+  const url = `${getApiBaseUrl()}${path}`;
+  const response = await fetch(url, {
+    method: "POST",
+    credentials: "include",
+    cache: "no-store",
+    headers: {
+      Accept: "application/json",
+    },
+    body: formData,
+  });
+
+  const data = (await response.json()) as
+    | CsvImportJobDetailResponse
+    | ErrorResponse;
+  return {
+    ok: response.ok,
+    status: response.status,
+    data,
+  };
+}
+
+export async function commitCsvImport(
+  jobId: string,
+  payload: CommitImportRequest,
+): Promise<ApiResult<CommitImportResponse | ApiErrorResponse>> {
+  return apiFetch<CommitImportResponse | ApiErrorResponse>(
+    `/api/v1/imports/${encodeURIComponent(jobId)}/commit`,
+    {
+      method: "POST",
+      body: payload,
+    },
+  );
+}
+
+// ---------------------------------------------------------------------------
+// M5: Holidays, Holiday-Aware Schedules, CSV Exports & Audit Logs
+// ---------------------------------------------------------------------------
+
+export interface ListHolidaysFilters {
+  from?: string;
+  to?: string;
+  category?: HolidayCategory;
+}
+
+export async function listHolidays(
+  filters: ListHolidaysFilters = {},
+  cookieHeader?: string,
+): Promise<ApiResult<HolidayListResponse | ErrorResponse>> {
+  const params = new URLSearchParams();
+  if (filters.from && filters.from.trim()) {
+    params.set("from", filters.from.trim());
+  }
+  if (filters.to && filters.to.trim()) {
+    params.set("to", filters.to.trim());
+  }
+  if (filters.category) {
+    params.set("category", filters.category);
+  }
+  const query = params.toString();
+  const path = query ? `/api/v1/holidays?${query}` : "/api/v1/holidays";
+  return apiFetch<HolidayListResponse | ErrorResponse>(path, {
+    method: "GET",
+    cookieHeader,
+  });
+}
+
+export async function createHoliday(
+  payload: CreateHolidayRequest,
+): Promise<ApiResult<HolidayResponse | ApiErrorResponse>> {
+  return apiFetch<HolidayResponse | ApiErrorResponse>("/api/v1/holidays", {
+    method: "POST",
+    body: payload,
+  });
+}
+
+export async function updateHoliday(
+  holidayId: string,
+  payload: UpdateHolidayRequest,
+): Promise<ApiResult<HolidayResponse | ApiErrorResponse>> {
+  return apiFetch<HolidayResponse | ApiErrorResponse>(
+    `/api/v1/holidays/${encodeURIComponent(holidayId)}`,
+    {
+      method: "PATCH",
+      body: payload,
+    },
+  );
+}
+
+export async function deleteHoliday(
+  holidayId: string,
+): Promise<ApiResult<HolidayDeleteResponse | ErrorResponse>> {
+  return apiFetch<HolidayDeleteResponse | ErrorResponse>(
+    `/api/v1/holidays/${encodeURIComponent(holidayId)}`,
+    {
+      method: "DELETE",
+    },
+  );
+}
+
+export interface ScheduleFilters {
+  date?: string;
+  semester_id?: string;
+}
+
+function buildScheduleQuery(filters: ScheduleFilters): string {
+  const params = new URLSearchParams();
+  if (filters.date && filters.date.trim()) {
+    params.set("date", filters.date.trim());
+  }
+  if (filters.semester_id && filters.semester_id.trim()) {
+    params.set("semester_id", filters.semester_id.trim());
+  }
+  return params.toString();
+}
+
+export async function getInstructorSchedule(
+  filters: ScheduleFilters = {},
+  cookieHeader?: string,
+): Promise<ApiResult<WeeklyScheduleResponse | ErrorResponse>> {
+  const query = buildScheduleQuery(filters);
+  const path = query
+    ? `/api/v1/instructor/me/schedule?${query}`
+    : "/api/v1/instructor/me/schedule";
+  return apiFetch<WeeklyScheduleResponse | ErrorResponse>(path, {
+    method: "GET",
+    cookieHeader,
+  });
+}
+
+export async function getStudentSchedule(
+  filters: ScheduleFilters = {},
+  cookieHeader?: string,
+): Promise<ApiResult<WeeklyScheduleResponse | ErrorResponse>> {
+  const query = buildScheduleQuery(filters);
+  const path = query
+    ? `/api/v1/student/me/schedule?${query}`
+    : "/api/v1/student/me/schedule";
+  return apiFetch<WeeklyScheduleResponse | ErrorResponse>(path, {
+    method: "GET",
+    cookieHeader,
+  });
+}
+
+export type StudentsExportFilters = Omit<
+  ListStudentsFilters,
+  "page" | "page_size"
+>;
+
+export function getStudentsExportCsvUrl(
+  filters: StudentsExportFilters = {},
+): string {
+  const params = new URLSearchParams();
+  if (filters.q && filters.q.trim()) {
+    params.set("q", filters.q.trim());
+  }
+  if (filters.faculty_id && filters.faculty_id.trim()) {
+    params.set("faculty_id", filters.faculty_id.trim());
+  }
+  if (filters.major_id && filters.major_id.trim()) {
+    params.set("major_id", filters.major_id.trim());
+  }
+  if (filters.degree_level) {
+    params.set("degree_level", filters.degree_level);
+  }
+  if (filters.generation !== undefined) {
+    params.set("generation", String(filters.generation));
+  }
+  if (filters.student_type) {
+    params.set("student_type", filters.student_type);
+  }
+  if (filters.foundation_year_status) {
+    params.set("foundation_year_status", filters.foundation_year_status);
+  }
+  if (filters.study_shift) {
+    params.set("study_shift", filters.study_shift);
+  }
+  if (filters.enrollment_status) {
+    params.set("enrollment_status", filters.enrollment_status);
+  }
+  const query = params.toString();
+  return query
+    ? `/api/v1/exports/students.csv?${query}`
+    : "/api/v1/exports/students.csv";
+}
+
+export function getSectionRosterExportCsvUrl(
+  sectionId: string,
+  options: { include_dropped?: boolean } = {},
+): string {
+  const basePath = `/api/v1/exports/sections/${encodeURIComponent(sectionId)}/roster.csv`;
+  if (options.include_dropped) {
+    return `${basePath}?include_dropped=true`;
+  }
+  return basePath;
+}
+
+export function getSectionGradesExportCsvUrl(sectionId: string): string {
+  return `/api/v1/exports/sections/${encodeURIComponent(sectionId)}/grades.csv`;
+}
+
+export interface ListAuditLogsFilters {
+  page?: number;
+  page_size?: number;
+  from?: string;
+  to?: string;
+  actor_user_id?: string;
+  action?: string;
+  entity_type?: string;
+  student_id?: string;
+  q?: string;
+}
+
+export async function listAuditLogs(
+  filters: ListAuditLogsFilters = {},
+  cookieHeader?: string,
+): Promise<ApiResult<AuditLogListResponse | ErrorResponse>> {
+  const params = new URLSearchParams();
+  if (filters.page !== undefined) {
+    params.set("page", String(filters.page));
+  }
+  if (filters.page_size !== undefined) {
+    params.set("page_size", String(filters.page_size));
+  }
+  if (filters.from && filters.from.trim()) {
+    params.set("from", filters.from.trim());
+  }
+  if (filters.to && filters.to.trim()) {
+    params.set("to", filters.to.trim());
+  }
+  if (filters.actor_user_id && filters.actor_user_id.trim()) {
+    params.set("actor_user_id", filters.actor_user_id.trim());
+  }
+  if (filters.action && filters.action.trim()) {
+    params.set("action", filters.action.trim());
+  }
+  if (filters.entity_type && filters.entity_type.trim()) {
+    params.set("entity_type", filters.entity_type.trim());
+  }
+  if (filters.student_id && filters.student_id.trim()) {
+    params.set("student_id", filters.student_id.trim());
+  }
+  if (filters.q && filters.q.trim()) {
+    params.set("q", filters.q.trim());
+  }
+  const query = params.toString();
+  const path = query ? `/api/v1/audit-logs?${query}` : "/api/v1/audit-logs";
+  return apiFetch<AuditLogListResponse | ErrorResponse>(path, {
     method: "GET",
     cookieHeader,
   });

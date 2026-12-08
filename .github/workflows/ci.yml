@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   api-test:
-    name: API Tests (PostgreSQL 18 + Pytest)
+    name: API Tests (PostgreSQL 18 + Pytest + OpenAPI Parity)
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -44,6 +44,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Install WeasyPrint system libraries and Khmer Noto fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libpango-1.0-0 \
+            libpangoft2-1.0-0 \
+            libharfbuzz0b \
+            libcairo2 \
+            libgdk-pixbuf-2.0-0 \
+            libffi-dev \
+            shared-mime-info \
+            fontconfig \
+            fonts-noto-core
+          fc-cache -f
+
       - name: Set up Python 3.12
         uses: actions/setup-python@v5
         with:
@@ -54,17 +69,19 @@ jobs:
       - name: Install API dependencies
         run: pip install -r requirements.txt
 
-      - name: Run Alembic migrations
-        run: alembic upgrade head
+      - name: Run Alembic migrations and verify zero schema drift
+        run: |
+          alembic upgrade head
+          alembic check
 
       - name: Seed Phnom Penh campus
         run: python -m app.seed
 
-      - name: Run pytest
+      - name: Run pytest (including OpenAPI spec parity)
         run: pytest
 
   web-check:
-    name: Web Checks (OpenAPI Types, Typecheck, Lint)
+    name: Web Checks (i18n, OpenAPI Parity, Typecheck, Lint, Build)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -83,14 +100,26 @@ jobs:
       - name: Install web dependencies
         run: npm ci
 
-      - name: Generate OpenAPI TypeScript types
+      - name: Check EN/KM translation key and placeholder parity
+        run: npm run check:i18n
+
+      - name: Regenerate OpenAPI TypeScript types
         run: npm run gen:api-types
+
+      - name: Assert zero OpenAPI-to-TypeScript drift
+        working-directory: .
+        run: git diff --exit-code web/src/lib/api-types.d.ts
 
       - name: Typecheck
         run: npm run typecheck
 
       - name: Lint
         run: npm run lint
+
+      - name: Production Next.js build
+        env:
+          INTERNAL_API_URL: http://localhost:5000
+        run: npm run build
 
   docker-build:
     name: Docker Image Builds (API & Web)

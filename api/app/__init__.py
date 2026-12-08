@@ -43,6 +43,10 @@ def create_app(test_config: Mapping[str, Any] | None = None) -> Flask:
         COOKIE_SECURE=config.COOKIE_SECURE,
         ACCESS_TOKEN_TTL_MINUTES=config.ACCESS_TOKEN_TTL_MINUTES,
         REFRESH_TOKEN_TTL_DAYS=config.REFRESH_TOKEN_TTL_DAYS,
+        LOGIN_RATE_LIMIT_ENABLED=config.LOGIN_RATE_LIMIT_ENABLED,
+        LOGIN_RATE_LIMIT_MAX_ATTEMPTS=config.LOGIN_RATE_LIMIT_MAX_ATTEMPTS,
+        LOGIN_RATE_LIMIT_WINDOW_SECONDS=config.LOGIN_RATE_LIMIT_WINDOW_SECONDS,
+        LOG_LEVEL=config.LOG_LEVEL,
         SQLALCHEMY_ECHO=config.SQLALCHEMY_ECHO,
         TESTING=config.TESTING,
     )
@@ -51,6 +55,15 @@ def create_app(test_config: Mapping[str, Any] | None = None) -> Flask:
 
     # Preserve native Khmer UTF-8 characters in JSON responses.
     app.json.ensure_ascii = False
+
+    from app.logging_config import configure_logging
+    from app.security.rate_limit import SlidingWindowRateLimiter
+
+    configure_logging(app)
+    app.extensions["login_rate_limiter"] = SlidingWindowRateLimiter(
+        max_attempts=int(app.config["LOGIN_RATE_LIMIT_MAX_ATTEMPTS"]),
+        window_seconds=int(app.config["LOGIN_RATE_LIMIT_WINDOW_SECONDS"]),
+    )
 
     engine = create_engine(
         app.config["DATABASE_URL"],
@@ -74,19 +87,29 @@ def create_app(test_config: Mapping[str, Any] | None = None) -> Flask:
 
     from app.blueprints.academic import academic_bp
     from app.blueprints.admin_users import admin_users_bp
+    from app.blueprints.audit_logs import audit_logs_bp
     from app.blueprints.auth import auth_bp
     from app.blueprints.enrollments import enrollments_bp
+    from app.blueprints.exports import exports_bp
     from app.blueprints.grading import grading_bp
     from app.blueprints.health import health_bp
+    from app.blueprints.holidays import holidays_bp
+    from app.blueprints.imports import imports_bp
+    from app.blueprints.schedules import schedules_bp
     from app.blueprints.students import students_bp
     from app.blueprints.transcripts import transcripts_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_users_bp)
+    app.register_blueprint(audit_logs_bp)
     app.register_blueprint(academic_bp)
     app.register_blueprint(students_bp)
     app.register_blueprint(enrollments_bp)
+    app.register_blueprint(holidays_bp)
+    app.register_blueprint(schedules_bp)
+    app.register_blueprint(exports_bp)
+    app.register_blueprint(imports_bp)
     app.register_blueprint(grading_bp)
     app.register_blueprint(transcripts_bp)
 

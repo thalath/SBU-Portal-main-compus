@@ -629,6 +629,246 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/imports/templates/{import_type}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download UTF-8 BOM CSV import template (ADMIN only) */
+        get: operations["downloadImportTemplate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{import_type}/dry-run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Upload a UTF-8/UTF-8-BOM CSV file for dry-run validation & staging (ADMIN only) */
+        post: operations["dryRunCsvImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List recent campus CSV import jobs (ADMIN only) */
+        get: operations["listImportJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{job_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieve CSV import job summary and bilingual row-level errors (ADMIN only) */
+        get: operations["getImportJob"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{job_id}/errors.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download UTF-8 BOM, formula-escaped row-level error report CSV (ADMIN only) */
+        get: operations["downloadImportErrorsCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/imports/{job_id}/commit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Atomically commit staged rows in ALL_OR_NOTHING or VALID_ONLY mode (ADMIN only, audited) */
+        post: operations["commitCsvImport"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/holidays": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List campus holidays with optional date-range overlap and category filters */
+        get: operations["listHolidays"];
+        put?: never;
+        /** Create a campus holiday (ADMIN only) */
+        post: operations["createHoliday"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/holidays/{holiday_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Delete a campus holiday (ADMIN only) */
+        delete: operations["deleteHoliday"];
+        options?: never;
+        head?: never;
+        /** Update a campus holiday (ADMIN only) */
+        patch: operations["updateHoliday"];
+        trace?: never;
+    };
+    "/api/v1/instructor/me/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get holiday-aware Mon–Sat weekly schedule for the authenticated instructor */
+        get: operations["getInstructorSchedule"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/me/schedule": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get holiday-aware Mon–Sat weekly schedule for the authenticated student */
+        get: operations["getStudentSchedule"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exports/students.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export filtered campus students as UTF-8 BOM formula-escaped CSV (ADMIN only) */
+        get: operations["exportStudentsCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exports/sections/{section_id}/roster.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export section roster as UTF-8 BOM formula-escaped CSV (ADMIN or assigned INSTRUCTOR) */
+        get: operations["exportSectionRosterCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/exports/sections/{section_id}/grades.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export section grade sheet as UTF-8 BOM formula-escaped CSV (ADMIN or assigned INSTRUCTOR) */
+        get: operations["exportSectionGradesCsv"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read-only paginated campus audit log viewer (ADMIN only) */
+        get: operations["listAuditLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -1431,6 +1671,214 @@ export interface components {
             section: components["schemas"]["RosterSectionHeader"];
             roster: components["schemas"]["RosterEntry"][];
             total: number;
+        };
+        /** @enum {string} */
+        ImportType: "STUDENTS" | "COURSES" | "ENROLLMENTS";
+        /** @enum {string} */
+        ImportJobStatus: "DRY_RUN" | "COMMITTED" | "EXPIRED";
+        /** @enum {string} */
+        ImportCommitMode: "ALL_OR_NOTHING" | "VALID_ONLY";
+        ImportRowError: {
+            row_number: number;
+            field: string;
+            error_message_en: string;
+            error_message_kh: string;
+        };
+        CsvImportJobSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            /** Format: uuid */
+            actor_user_id: string | null;
+            import_type: components["schemas"]["ImportType"];
+            status: components["schemas"]["ImportJobStatus"];
+            total_rows: number;
+            valid_rows: number;
+            error_rows: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            committed_at: string | null;
+            /** Format: date-time */
+            expires_at: string;
+        };
+        CsvImportJobDetail: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            /** Format: uuid */
+            actor_user_id: string | null;
+            import_type: components["schemas"]["ImportType"];
+            status: components["schemas"]["ImportJobStatus"];
+            total_rows: number;
+            valid_rows: number;
+            error_rows: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            committed_at: string | null;
+            /** Format: date-time */
+            expires_at: string;
+            errors: components["schemas"]["ImportRowError"][];
+        };
+        CsvImportJobDetailResponse: {
+            job: components["schemas"]["CsvImportJobDetail"];
+        };
+        CsvImportJobListResponse: {
+            items: components["schemas"]["CsvImportJobSummary"][];
+            total: number;
+        };
+        CommitImportRequest: {
+            mode: components["schemas"]["ImportCommitMode"];
+        };
+        CommitImportResponse: {
+            job: components["schemas"]["CsvImportJobSummary"];
+            mode: components["schemas"]["ImportCommitMode"];
+            inserted_count: number;
+            skipped_error_rows: number;
+        };
+        /** @enum {string} */
+        HolidayCategory: "NATIONAL" | "BUDDHIST" | "INTERNATIONAL";
+        Holiday: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            name_kh: string;
+            name_en: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            category: components["schemas"]["HolidayCategory"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        HolidayResponse: {
+            holiday: components["schemas"]["Holiday"];
+        };
+        HolidayListResponse: {
+            items: components["schemas"]["Holiday"][];
+            total: number;
+        };
+        HolidayDeleteResponse: {
+            deleted: boolean;
+            /** Format: uuid */
+            id: string;
+        };
+        CreateHolidayRequest: {
+            name_kh: string;
+            name_en: string;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            category: components["schemas"]["HolidayCategory"];
+        };
+        UpdateHolidayRequest: {
+            name_kh?: string;
+            name_en?: string;
+            /** Format: date */
+            start_date?: string;
+            /** Format: date */
+            end_date?: string;
+            category?: components["schemas"]["HolidayCategory"];
+        };
+        /** @enum {string} */
+        ScheduleRole: "INSTRUCTOR" | "STUDENT";
+        ScheduleSemesterBrief: {
+            /** Format: uuid */
+            id: string;
+            academic_year: string;
+            /** @enum {integer} */
+            term_number: 1 | 2;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            status: components["schemas"]["SemesterStatus"];
+        };
+        ScheduleSlot: {
+            /** Format: uuid */
+            section_id: string;
+            course_code: string;
+            title_kh: string;
+            title_en: string;
+            credits: string;
+            section_code: string;
+            shift: components["schemas"]["StudyShift"];
+            days_of_week: components["schemas"]["TeachingDay"][];
+            start_time: string;
+            end_time: string;
+            room: string | null;
+            grade_status: components["schemas"]["GradeStatus"];
+            instructor_name_kh: string | null;
+            instructor_name_en: string | null;
+            enrolled_count: number;
+            is_paused_holiday: boolean;
+            holidays: components["schemas"]["Holiday"][];
+        };
+        ScheduleDay: {
+            day: components["schemas"]["TeachingDay"];
+            /** Format: date */
+            date: string;
+            is_paused_holiday: boolean;
+            holidays: components["schemas"]["Holiday"][];
+            slots: components["schemas"]["ScheduleSlot"][];
+        };
+        WeeklyScheduleResponse: {
+            role: components["schemas"]["ScheduleRole"];
+            /** Format: date */
+            target_date: string;
+            /** Format: date */
+            week_start: string;
+            /** Format: date */
+            week_end: string;
+            semester: components["schemas"]["ScheduleSemesterBrief"] | null;
+            available_semesters: components["schemas"]["ScheduleSemesterBrief"][];
+            days: components["schemas"]["ScheduleDay"][];
+            upcoming_holidays: components["schemas"]["Holiday"][];
+        };
+        AuditActorSummary: {
+            /** Format: uuid */
+            id: string;
+            email: string;
+            role: components["schemas"]["UserRole"];
+            full_name_kh: string;
+            full_name_en: string;
+        };
+        AuditLogItem: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            /** Format: uuid */
+            actor_user_id: string | null;
+            actor_role: string;
+            actor: components["schemas"]["AuditActorSummary"] | null;
+            action: string;
+            entity_type: string;
+            /** Format: uuid */
+            entity_id: string | null;
+            before_data: {
+                [key: string]: unknown;
+            } | null;
+            after_data: {
+                [key: string]: unknown;
+            } | null;
+            reason: string | null;
+            ip_address: string | null;
+            /** Format: date-time */
+            created_at: string;
+        };
+        AuditLogListResponse: {
+            items: components["schemas"]["AuditLogItem"][];
+            total: number;
+            page: number;
+            page_size: number;
+            total_pages: number;
         };
     };
     responses: never;
@@ -3989,6 +4437,889 @@ export interface operations {
                 };
             };
             /** @description Invalid query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    downloadImportTemplate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_type: "students" | "courses" | "enrollments";
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description UTF-8 BOM CSV template attachment. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unknown import template type. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dryRunCsvImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_type: "students" | "courses" | "enrollments";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Dry-run validation completed and staged in csv_import_jobs. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportJobDetailResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unknown import type. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Uploaded CSV exceeds maximum size limit. */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Missing file, invalid UTF-8 encoding, or missing required CSV columns. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listImportJobs: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Recent CSV import jobs retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportJobListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid limit parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getImportJob: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Import job detail retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CsvImportJobDetailResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Import job not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    downloadImportErrorsCsv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description UTF-8 BOM CSV error report attachment. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Import job not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    commitCsvImport: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                job_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CommitImportRequest"];
+            };
+        };
+        responses: {
+            /** @description Staged rows committed atomically and recorded in audit_logs. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommitImportResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Import job not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Job already committed, expired, has validation errors in ALL_OR_NOTHING mode, or conflicts with DB. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid commit mode or zero valid staged rows. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    listHolidays: {
+        parameters: {
+            query?: {
+                /** @description Inclusive start ISO date (YYYY-MM-DD) for overlap filtering. */
+                from?: string;
+                /** @description Inclusive end ISO date (YYYY-MM-DD) for overlap filtering. */
+                to?: string;
+                category?: components["schemas"]["HolidayCategory"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Campus holidays matching filters. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid date, date range, or category query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createHoliday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateHolidayRequest"];
+            };
+        };
+        responses: {
+            /** @description Holiday created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error (e.g. end_date < start_date or invalid category). */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    deleteHoliday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                holiday_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Holiday deleted. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayDeleteResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Holiday not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    updateHoliday: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                holiday_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateHolidayRequest"];
+            };
+        };
+        responses: {
+            /** @description Holiday updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HolidayResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Holiday not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation error. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    getInstructorSchedule: {
+        parameters: {
+            query?: {
+                /** @description Target ISO date (YYYY-MM-DD); defaults to today in Asia/Phnom_Penh. */
+                date?: string;
+                semester_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Weekly Mon–Sat instructor schedule with holiday pause overlays. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyScheduleResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description INSTRUCTOR role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Requested semester not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid date or semester_id query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getStudentSchedule: {
+        parameters: {
+            query?: {
+                /** @description Target ISO date (YYYY-MM-DD); defaults to today in Asia/Phnom_Penh. */
+                date?: string;
+                semester_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Weekly Mon–Sat student schedule with holiday pause overlays. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WeeklyScheduleResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description STUDENT role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Student profile not linked or requested semester not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid date or semester_id query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportStudentsCsv: {
+        parameters: {
+            query?: {
+                q?: string;
+                faculty_id?: string;
+                major_id?: string;
+                degree_level?: components["schemas"]["DegreeLevel"];
+                generation?: number;
+                student_type?: components["schemas"]["StudentType"];
+                foundation_year_status?: components["schemas"]["FoundationYearStatus"];
+                study_shift?: components["schemas"]["StudyShift"];
+                enrollment_status?: components["schemas"]["StudentEnrollmentStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description UTF-8 BOM CSV file of matching students. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid filter parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportSectionRosterCsv: {
+        parameters: {
+            query?: {
+                include_dropped?: boolean;
+            };
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description UTF-8 BOM CSV file of section roster. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN or assigned INSTRUCTOR role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    exportSectionGradesCsv: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description UTF-8 BOM CSV file of section grades. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN or assigned INSTRUCTOR role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listAuditLogs: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                /** @description Inclusive lower bound ISO date (YYYY-MM-DD) or ISO timestamp. */
+                from?: string;
+                /** @description Inclusive upper bound ISO date (YYYY-MM-DD) or ISO timestamp. */
+                to?: string;
+                actor_user_id?: string;
+                action?: string;
+                entity_type?: string;
+                student_id?: string;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated read-only audit log entries with actor summaries and JSON diffs. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditLogListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid pagination, UUID, or date range parameter. */
             422: {
                 headers: {
                     [name: string]: unknown;

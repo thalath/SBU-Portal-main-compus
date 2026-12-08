@@ -18,6 +18,10 @@ from app.schemas.auth import (
     format_validation_error,
     serialize_user,
 )
+from app.security.rate_limit import (
+    SlidingWindowRateLimiter,
+    build_login_rate_limit_key,
+)
 from app.security.rbac import get_current_user, require_auth
 from app.security.tokens import (
     ACCESS_COOKIE_NAME,
@@ -87,6 +91,29 @@ def login() -> tuple[Response, int]:
         body = LoginRequest.model_validate(payload)
     except ValidationError as exc:
         return jsonify(format_validation_error(exc)), 422
+
+    if current_app.config.get("LOGIN_RATE_LIMIT_ENABLED", True):
+        limiter: SlidingWindowRateLimiter | None = current_app.extensions.get(
+            "login_rate_limiter"
+        )
+        if limiter is not None:
+            rate_key = build_login_rate_limit_key(
+                audit_service.get_client_ip(),
+                body.email,
+            )
+            decision = limiter.check_and_record(rate_key)
+            if not decision.allowed:
+                resp = jsonify(
+                    {
+                        "error": "rate_limit_exceeded",
+                        "message": "Too many login attempts. Please try again later.",
+                        "retry_after": decision.retry_after,
+                    }
+                )
+                resp.headers["Retry-After"] = str(decision.retry_after)
+                resp.headers["X-RateLimit-Limit"] = str(decision.limit)
+                resp.headers["X-RateLimit-Remaining"] = str(decision.remaining)
+                return resp, 429
 
     db = get_db_session()
     user = db.scalar(select(User).where(User.email == body.email))

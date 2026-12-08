@@ -1,10 +1,23 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { AlertCircle, ArrowLeft, LogIn } from "lucide-react";
 import { z } from "zod";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { login, type UserRole } from "@/lib/api-client";
 
 function getRoleHomePath(role: UserRole): string {
@@ -87,100 +100,117 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md">
-      <section className="rounded-2xl border border-amber-200/80 bg-white p-6 shadow-xs sm:p-8">
-        <div className="mb-6 space-y-1.5 text-center">
-          <div
-            aria-hidden="true"
-            className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-amber-800 text-base font-bold tracking-wide text-amber-50 shadow-xs"
-          >
-            SBU
-          </div>
-          <p className="text-xs font-semibold tracking-wider text-amber-800 uppercase">
+    <div className="mx-auto max-w-md py-2 sm:py-4">
+      <Card className="overflow-hidden border-amber-200/90 py-0 shadow-sm">
+        <div className="h-1.5 w-full bg-gradient-to-r from-amber-700 via-amber-500 to-amber-800" />
+
+        <CardHeader className="items-center gap-2.5 pt-7 pb-2 text-center">
+          <Image
+            src="/sbu-crest.svg"
+            alt={tUniversity("title")}
+            width={72}
+            height={72}
+            unoptimized
+            priority
+            className="mx-auto h-18 w-18 drop-shadow-xs"
+          />
+          <Badge variant="warning" className="mx-auto">
             {tUniversity("campusSubtitle")}
+          </Badge>
+          <p className="text-xs font-semibold text-amber-900">
+            {tUniversity("title")}
           </p>
-          <h1 className="text-xl font-bold text-stone-900 sm:text-2xl">
+          <CardTitle className="text-xl font-bold text-stone-900 sm:text-2xl">
             {tAuth("loginTitle")}
-          </h1>
-          <p className="text-sm text-stone-600">{tAuth("loginSubtitle")}</p>
-        </div>
+          </CardTitle>
+          <CardDescription className="text-sm text-stone-600">
+            {tAuth("loginSubtitle")}
+          </CardDescription>
+        </CardHeader>
 
-        {formError ? (
-          <div
-            role="alert"
-            className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
-          >
-            {formError}
-          </div>
-        ) : null}
-
-        <form onSubmit={handleSubmit} noValidate className="space-y-4">
-          <div>
-            <label
-              htmlFor="login-email"
-              className="mb-1.5 block text-sm font-medium text-stone-800"
+        <CardContent className="pt-4 pb-6">
+          {formError ? (
+            <div
+              role="alert"
+              className="mb-5 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
             >
-              {tAuth("emailLabel")}
-            </label>
-            <input
-              id="login-email"
-              name="email"
-              type="email"
-              autoComplete="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={tAuth("emailPlaceholder")}
-              aria-invalid={Boolean(fieldErrors.email)}
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:ring-2 focus:ring-amber-200 focus:outline-none"
-            />
-            {fieldErrors.email ? (
-              <p className="mt-1 text-xs text-red-700">{fieldErrors.email}</p>
-            ) : null}
-          </div>
+              <AlertCircle className="mt-0.5 size-4 shrink-0 text-red-700" />
+              <span>{formError}</span>
+            </div>
+          ) : null}
 
-          <div>
-            <label
-              htmlFor="login-password"
-              className="mb-1.5 block text-sm font-medium text-stone-800"
+          <form onSubmit={handleSubmit} noValidate className="space-y-4">
+            <div>
+              <label
+                htmlFor="login-email"
+                className="mb-1.5 block text-sm font-medium text-stone-800"
+              >
+                {tAuth("emailLabel")}
+              </label>
+              <input
+                id="login-email"
+                name="email"
+                type="email"
+                autoComplete="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder={tAuth("emailPlaceholder")}
+                aria-invalid={Boolean(fieldErrors.email)}
+                className="w-full rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:ring-2 focus:ring-amber-200 focus:outline-none"
+              />
+              {fieldErrors.email ? (
+                <p className="mt-1 text-xs text-red-700">{fieldErrors.email}</p>
+              ) : null}
+            </div>
+
+            <div>
+              <label
+                htmlFor="login-password"
+                className="mb-1.5 block text-sm font-medium text-stone-800"
+              >
+                {tAuth("passwordLabel")}
+              </label>
+              <input
+                id="login-password"
+                name="password"
+                type="password"
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder={tAuth("passwordPlaceholder")}
+                aria-invalid={Boolean(fieldErrors.password)}
+                className="w-full rounded-xl border border-input bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:ring-2 focus:ring-amber-200 focus:outline-none"
+              />
+              {fieldErrors.password ? (
+                <p className="mt-1 text-xs text-red-700">
+                  {fieldErrors.password}
+                </p>
+              ) : null}
+            </div>
+
+            <Button
+              type="submit"
+              size="lg"
+              disabled={submitting}
+              className="mt-2 w-full"
             >
-              {tAuth("passwordLabel")}
-            </label>
-            <input
-              id="login-password"
-              name="password"
-              type="password"
-              autoComplete="current-password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={tAuth("passwordPlaceholder")}
-              aria-invalid={Boolean(fieldErrors.password)}
-              className="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm text-stone-900 placeholder:text-stone-400 focus:border-amber-700 focus:ring-2 focus:ring-amber-200 focus:outline-none"
-            />
-            {fieldErrors.password ? (
-              <p className="mt-1 text-xs text-red-700">
-                {fieldErrors.password}
-              </p>
-            ) : null}
-          </div>
+              <LogIn className="size-4" />
+              {submitting ? tAuth("signingIn") : tAuth("signInButton")}
+            </Button>
+          </form>
+        </CardContent>
 
-          <button
-            type="submit"
-            disabled={submitting}
-            className="w-full rounded-xl bg-amber-800 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-amber-900 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            {submitting ? tAuth("signingIn") : tAuth("signInButton")}
-          </button>
-        </form>
+        <Separator />
 
-        <div className="mt-6 border-t border-stone-200 pt-4 text-center">
-          <Link
-            href={`/${locale}`}
-            className="text-xs font-medium text-amber-800 hover:underline"
-          >
-            {tAuth("backToPortal")}
-          </Link>
-        </div>
-      </section>
+        <CardFooter className="justify-center bg-stone-50/70 py-4">
+          <Button asChild variant="link" size="sm">
+            <Link href={`/${locale}`}>
+              <ArrowLeft className="size-3.5" />
+              {tAuth("backToPortal")}
+            </Link>
+          </Button>
+        </CardFooter>
+      </Card>
     </div>
   );
 }

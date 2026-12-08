@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { z } from "zod";
 import {
   getSectionGrades,
+  getSectionGradesExportCsvUrl,
   overrideGrade,
   publishLockSectionGrades,
   returnSectionGrades,
@@ -70,6 +71,7 @@ export function AdminGradesClient({
   const router = useRouter();
   const t = useTranslations("adminGrades");
   const tAcademic = useTranslations("academic");
+  const tExports = useTranslations("csvExports");
 
   const [sections, setSections] = useState<SectionSummary[]>(initialSections);
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
@@ -493,6 +495,14 @@ export function AdminGradesClient({
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
+                    <a
+                      href={getSectionGradesExportCsvUrl(section.id)}
+                      download
+                      title={tExports("utf8BomNotice")}
+                      className="rounded-lg border border-stone-300 bg-white px-3 py-1.5 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
+                    >
+                      {tExports("exportGradesCsv")}
+                    </a>
                     {section.grade_status === "SUBMITTED" && (
                       <>
                         <button

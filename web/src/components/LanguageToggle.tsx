@@ -48,13 +48,12 @@ export function LanguageToggle() {
       // Unauthenticated visitors get 401 or network error; still switch UI locale cleanly.
     }
     router.push(href);
-    router.refresh();
   }
 
   return (
     <nav
       aria-label={t("languageLabel")}
-      className="inline-flex items-center rounded-lg border border-amber-200 bg-amber-50/80 p-1"
+      className="inline-flex items-center rounded-lg border border-amber-200 bg-amber-50/80 p-1 dark:border-amber-800/60 dark:bg-amber-950/50"
     >
       {options.map((opt) => {
         const isActive = locale === opt.code;
@@ -63,12 +62,13 @@ export function LanguageToggle() {
           <Link
             key={opt.code}
             href={href}
+            prefetch={false}
             onClick={(event) => handleSelect(event, opt.code, href)}
             aria-current={isActive ? "page" : undefined}
             className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
               isActive
-                ? "bg-amber-800 text-white shadow-xs"
-                : "text-amber-950 hover:bg-amber-100"
+                ? "bg-amber-800 text-white shadow-xs dark:bg-amber-600 dark:text-white"
+                : "text-amber-950 hover:bg-amber-100 dark:text-amber-200 dark:hover:bg-amber-900/50"
             }`}
           >
             {opt.label}

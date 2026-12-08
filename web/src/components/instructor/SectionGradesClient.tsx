@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { z } from "zod";
 import {
+  getSectionGradesExportCsvUrl,
   saveDraftGrades,
   submitSectionGrades,
   type GradeStatus,
@@ -117,6 +118,7 @@ export function SectionGradesClient({
   const router = useRouter();
   const t = useTranslations("instructorGrades");
   const tAcademic = useTranslations("academic");
+  const tExports = useTranslations("csvExports");
 
   const [sheet, setSheet] = useState<SectionGradeSheetResponse | null>(
     initialSheet,
@@ -318,12 +320,22 @@ export function SectionGradesClient({
   return (
     <section className="space-y-6 rounded-2xl border border-stone-200 bg-white p-6 shadow-xs sm:p-8">
       <div className="space-y-3">
-        <Link
-          href={`/${locale}/instructor/sections`}
-          className="inline-flex items-center text-sm font-medium text-amber-800 hover:underline"
-        >
-          ← {t("backToSections")}
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href={`/${locale}/instructor/sections`}
+            className="inline-flex items-center text-sm font-medium text-amber-800 hover:underline"
+          >
+            ← {t("backToSections")}
+          </Link>
+          <a
+            href={getSectionGradesExportCsvUrl(section.id)}
+            download
+            title={tExports("utf8BomNotice")}
+            className="rounded-lg border border-stone-300 bg-white px-3.5 py-1.5 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-100"
+          >
+            {tExports("exportGradesCsv")}
+          </a>
+        </div>
 
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>

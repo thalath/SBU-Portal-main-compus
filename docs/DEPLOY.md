@@ -113,3 +113,72 @@ curl -sSI https://<staging-url>/ | grep -iE "^(HTTP/|location:)"
    - Confirm *Preah Sīhanouk Rāja Buddhist University* + `DB: ok` + `PP-MAIN` on `/en`.
    - Click `ខ្មែរ` in the top navigation bar and confirm `/km` renders *ពុទ្ធិកសាកលវិទ្យាល័យព្រះសីហនុរាជ* with unclipped Khmer subscripts (*ជើងអក្សរ*).
    - Confirm zero browser console or failed network requests in DevTools.
+
+---
+
+## 6. Production Docker Compose & Security Hardening Checklist
+
+For self-hosted VPS or campus-server deployments, use [`docker-compose.prod.yml`](../docker-compose.prod.yml) paired with a production `.env` file (never committed to Git).
+
+### Mandatory Production Environment Hardening
+- **`POSTGRES_PASSWORD`**: Strong unique database password (required by `docker-compose.prod.yml`).
+- **`JWT_SECRET_KEY`**: Cryptographically random string of **at least 32 characters** (`openssl rand -hex 32`). Flask refuses to start in `FLASK_ENV=production` if unset, shorter than 32 chars, or left at the dev default.
+- **`COOKIE_SECURE=true`**: Enforces `Secure` cookies over HTTPS/TLS.
+- **`FLASK_ENV=production`**: Enables production cookie defaults and strict secret validation.
+- **Login rate limiting**: `LOGIN_RATE_LIMIT_ENABLED=true`, `LOGIN_RATE_LIMIT_MAX_ATTEMPTS=10`, `LOGIN_RATE_LIMIT_WINDOW_SECONDS=300`.
+- **Gunicorn tuning**: `GUNICORN_WORKERS=2`, `GUNICORN_THREADS=4`, `GUNICORN_TIMEOUT=60`, `GUNICORN_GRACEFUL_TIMEOUT=30`.
+- **Nginx security headers (`nginx/nginx.conf`)**: Strips `X-Powered-By`, hides `server_tokens`, and sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and `Content-Security-Policy` on every response (`always`).
+
+```bash
+# Validate production compose config before starting
+docker compose -f docker-compose.prod.yml config --quiet
+
+# Build and start all production services (db, api, web, proxy, db-backup)
+docker compose -f docker-compose.prod.yml up -d --build
+
+# Verify live Nginx security headers
+curl -sSI http://localhost/api/v1/health
+```
+
+---
+
+## 7. Automated Daily `pg_dump` Backups & Verified Restore Drill
+
+`docker-compose.prod.yml` runs a dedicated `db-backup` (`postgres:18-alpine`) cron service storing compressed custom-format PostgreSQL 18 dumps **outside the database container** in `${BACKUP_HOST_DIR:-./backups}/sbu_YYYY-MM-DD.dump` with **30-day automatic retention** (`BACKUP_RETENTION_DAYS=30`, RPO ≤ 24h, RTO ≤ 4h).
+
+### Manual On-Demand Backup
+```bash
+# Host shell (auto-detects Docker Compose or direct pg_dump)
+./ops/backup.sh --output-dir ./backups
+
+# Or inside the production stack directly
+docker compose -f docker-compose.prod.yml exec db-backup sh /ops/backup.sh
+```
+
+### Safe Verification Restore Drill (Non-Destructive)
+Test backup recoverability against a temporary clean database (`sbu_restore_verify`) without modifying the live `sbu_portal` database:
+
+```bash
+# 1. Create a fresh backup archive
+./ops/backup.sh --output-dir ./backups
+
+# 2. Restore into a clean verification database (--create-target-db + --yes)
+./ops/restore.sh \
+  --target-db sbu_restore_verify \
+  --create-target-db \
+  --yes \
+  ./backups/sbu_$(date -u +%Y-%m-%d).dump
+
+# 3. Drop the temporary verification database after confirming row counts
+docker compose exec -T db psql -U sbu -d postgres -c "DROP DATABASE sbu_restore_verify;"
+```
+
+### Production Recovery (Destructive Overwrite)
+When recovering `sbu_portal` during an incident, stop `api` first so active sessions disconnect cleanly, then run `ops/restore.sh` (confirming interactively or passing `--yes`):
+
+```bash
+docker compose -f docker-compose.prod.yml stop api
+./ops/restore.sh --compose-file docker-compose.prod.yml --target-db sbu_portal ./backups/sbu_YYYY-MM-DD.dump
+docker compose -f docker-compose.prod.yml start api
+```
+

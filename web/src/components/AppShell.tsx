@@ -45,8 +45,11 @@ export function AppShell({
       },
       { href: `/${locale}/admin/semesters`, label: tShell("semesters") },
       { href: `/${locale}/admin/sections`, label: tShell("sections") },
+      { href: `/${locale}/admin/holidays`, label: tShell("holidays") },
       { href: `/${locale}/admin/enrollments`, label: tShell("enrollments") },
+      { href: `/${locale}/admin/imports`, label: tShell("imports") },
       { href: `/${locale}/admin/grades`, label: tShell("grades") },
+      { href: `/${locale}/admin/audit-logs`, label: tShell("auditLogs") },
       { href: `/${locale}/admin/users`, label: tShell("users") },
     );
   } else if (user.role === "INSTRUCTOR") {
@@ -57,11 +60,13 @@ export function AppShell({
         exact: true,
       },
       { href: `/${locale}/instructor/sections`, label: tShell("sections") },
+      { href: `/${locale}/instructor/schedule`, label: tShell("schedule") },
     );
   } else {
     navItems.push(
       { href: `/${locale}/student`, label: tShell("overview"), exact: true },
       { href: `/${locale}/student/profile`, label: tShell("profile") },
+      { href: `/${locale}/student/schedule`, label: tShell("schedule") },
       { href: `/${locale}/student/grades`, label: tShell("grades") },
     );
   }
@@ -123,7 +128,7 @@ export function AppShell({
                 aria-current={isActive ? "page" : undefined}
                 className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? "bg-amber-800 text-white"
+                    ? "bg-amber-800 text-white dark:bg-amber-600"
                     : "text-stone-700 hover:bg-stone-100"
                 }`}
               >

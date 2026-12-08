@@ -1,9 +1,9 @@
-# Tasks: SBU Academic Portal (`M0`–`M4`)
+# Tasks: SBU Academic Portal (`M0`–`M7`)
 
-**Milestones:** [PLAN M0 — Walking Skeleton](./PLAN.md#m0--walking-skeleton-week-1--days-14) (Complete) · [PLAN M1 — Auth, RBAC, Bilingual Preferences & Immutable Audit Spine](./PLAN.md#m1--auth-rbac-bilingual-preferences--immutable-audit-spine-week-2) (Complete) · [PLAN M2 — Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34) (Complete) · [PLAN M3 — SBU Academic Catalog, Monastic/Lay Student Profiles & Registrar Enrollments](./PLAN.md#m3--sbu-academic-catalog-monasticlay-student-profiles--registrar-enrollments-week-5) (Complete) · [PLAN M4 — CSV Bulk Import with Dry-Run Validation](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)  
-**Scope:** M0 (complete) + M1 (complete) + M2 (complete) + M3 (complete) + M4 (CSV Bulk Import with Dry-Run Validation, Bilingual Error Reports & 5,000-Row Atomic Commits)  
+**Milestones:** [PLAN M0 — Walking Skeleton](./PLAN.md#m0--walking-skeleton-week-1--days-14) (Complete) · [PLAN M1 — Auth, RBAC, Bilingual Preferences & Immutable Audit Spine](./PLAN.md#m1--auth-rbac-bilingual-preferences--immutable-audit-spine-week-2) (Complete) · [PLAN M2 — Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34) (Complete) · [PLAN M3 — SBU Academic Catalog, Monastic/Lay Student Profiles & Registrar Enrollments](./PLAN.md#m3--sbu-academic-catalog-monasticlay-student-profiles--registrar-enrollments-week-5) (Complete) · [PLAN M4 — CSV Bulk Import with Dry-Run Validation](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6) (Complete) · [PLAN M5 — Holiday-Aware Schedules, UTF-8 BOM CSV Exports & Audit Log Viewer](./PLAN.md#m5--holiday-aware-schedules-utf-8-bom-csv-exports--audit-log-viewer-week-7) (Complete) · [PLAN M6 — shadcn/ui Role Overviews, Hardening, Backups & Production Launch](./PLAN.md#m6--hardening-real-sbu-migration-dry-run-backups--production-launch-week-8) (Complete) · [PLAN M7 — Class Attendance Tracking (v2.1)](./PLAN.md#m7--class-attendance-tracking-v21--week-9)  
+**Scope:** M0–M6 (complete) + M7 (Class Attendance Tracking: Holiday-Aware Mon–Sat Roll Call, Absence Summaries & Alerts, UTF-8 BOM CSV Exports)  
 **Locked Choices:** Plain Flask + `pip` + `requirements.txt` + manual `api/openapi.yaml` · GitHub Actions CI · Managed Docker PaaS (Render / Railway / Fly.io)  
-**Total Estimate:** M0 ~8.25h (9 tasks · complete) · M1 ~8.5h (9 tasks · complete) · M2 ~10.5h (11 tasks · complete) · M3 ~11.5h (12 tasks · complete) · M4 ~8.5h (9 tasks · 45–60 min each)
+**Total Estimate:** M0 ~8.25h (9 tasks · complete) · M1 ~8.5h (9 tasks · complete) · M2 ~10.5h (11 tasks · complete) · M3 ~11.5h (12 tasks · complete) · M4 ~8.5h (9 tasks · complete) · M5 ~9.5h (11 tasks · complete) · M6 ~9.25h (10 tasks · complete) · M7 ~9.25h (10 tasks · 45–60 min each)
 
 ---
 
@@ -556,7 +556,7 @@
 
 ---
 
-## M4 — 2nd Riskiest Flow: CSV Bulk Import with Dry-Run Validation
+## M4 — 2nd Riskiest Flow: CSV Bulk Import with Dry-Run Validation (Complete)
 
 **Milestone:** [PLAN M4 — 2nd Riskiest Flow: CSV Bulk Import with Dry-Run Validation (Week 6)](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)  
 **PRD Coverage:** `FR-06` (CSV Bulk Import: Students, Courses, Enrollments — UTF-8 BOM Excel Khmer parsing, Dry-Run staging, Row-Level Error Report CSV, All-or-Nothing / Valid-Only atomic commits, <15s for 5,000 rows), `FR-10` (Batched `CSV_IMPORT_COMMITTED` Audit Entry)  
@@ -564,7 +564,7 @@
 
 ---
 
-### M4-T1: `CsvImportJob` ORM Model, Migration `0005_csv_import_jobs` & Constraint Tests
+### [x] M4-T1: `CsvImportJob` ORM Model, Migration `0005_csv_import_jobs` & Constraint Tests
 - **Estimate:** 45 min
 - **Files (4):** `api/app/models/csv_import.py`, `api/app/models/__init__.py`, `api/migrations/versions/0005_csv_import_jobs.py`, `api/tests/test_csv_import_model.py`
 - **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [DESIGN §4.2](./DESIGN.md#42-core-tables--key-constraints) · [PLAN M4](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)
@@ -576,7 +576,7 @@
 
 ---
 
-### M4-T2: CSV Parsing, Khmer NFC Sanitizer, UTF-8 BOM Templates & Formula Escaping (`csv_utils.py`)
+### [x] M4-T2: CSV Parsing, Khmer NFC Sanitizer, UTF-8 BOM Templates & Formula Escaping (`csv_utils.py`)
 - **Estimate:** 50 min
 - **Files (3):** `api/app/services/csv_utils.py`, `api/app/services/__init__.py`, `api/tests/test_csv_utils.py`
 - **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [DESIGN §5.4](./DESIGN.md#54-csv-bulk-import--utf-8-bom-exports-import_servicepy-export_servicepy) · [AGENTS.md](../AGENTS.md)
@@ -589,7 +589,7 @@
 
 ---
 
-### M4-T3: Dry-Run Validation Engine (`import_service.py` — Students, Courses, Enrollments) & Tests
+### [x] M4-T3: Dry-Run Validation Engine (`import_service.py` — Students, Courses, Enrollments) & Tests
 - **Estimate:** 60 min
 - **Files (3):** `api/app/schemas/imports.py`, `api/app/services/import_service.py`, `api/tests/test_import_dry_run.py`
 - **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [DESIGN §5.4](./DESIGN.md#54-csv-bulk-import--utf-8-bom-exports-import_servicepy-export_servicepy)
@@ -604,7 +604,7 @@
 
 ---
 
-### M4-T4: Atomic Bulk Commit (`ALL_OR_NOTHING` / `VALID_ONLY`), Expiration Guard & 5,000-Row Benchmark
+### [x] M4-T4: Atomic Bulk Commit (`ALL_OR_NOTHING` / `VALID_ONLY`), Expiration Guard & 5,000-Row Benchmark
 - **Estimate:** 60 min
 - **Files (2):** `api/app/services/import_service.py`, `api/tests/test_import_commit_and_benchmark.py`
 - **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [PRD FR-10](./PRD.md#fr-10-automated-audit-log) · [PLAN M4](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)
@@ -618,7 +618,7 @@
 
 ---
 
-### M4-T5: CSV Import HTTP API Blueprint (`/api/v1/imports/*`) & RBAC Integration Tests
+### [x] M4-T5: CSV Import HTTP API Blueprint (`/api/v1/imports/*`) & RBAC Integration Tests
 - **Estimate:** 55 min
 - **Files (4):** `api/app/blueprints/imports.py`, `api/app/blueprints/__init__.py`, `api/app/__init__.py`, `api/tests/test_imports_api.py`
 - **Links:** [DESIGN §2](./DESIGN.md#2-requirement-traceability-matrix-prd--screen--api--data) · [DESIGN §5.1](./DESIGN.md#51-authentication--rbac-enforcement)
@@ -634,7 +634,7 @@
 
 ---
 
-### M4-T6: OpenAPI 3.1 Spec Sync (`0.5.0`), Regenerated Web Types & Typed Import Client
+### [x] M4-T6: OpenAPI 3.1 Spec Sync (`0.5.0`), Regenerated Web Types & Typed Import Client
 - **Estimate:** 50 min
 - **Files (3):** `api/openapi.yaml`, `web/src/lib/api-types.d.ts`, `web/src/lib/api-client.ts`
 - **Links:** [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off) · [AGENTS.md](../AGENTS.md)
@@ -646,7 +646,7 @@
 
 ---
 
-### M4-T7: Bilingual M4 Dictionary Parity (`en.json` / `km.json`) & Admin `Imports` Nav Link
+### [x] M4-T7: Bilingual M4 Dictionary Parity (`en.json` / `km.json`) & Admin `Imports` Nav Link
 - **Estimate:** 45 min
 - **Files (3):** `web/messages/en.json`, `web/messages/km.json`, `web/src/components/AppShell.tsx`
 - **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
@@ -657,7 +657,7 @@
 
 ---
 
-### M4-T8: Admin CSV Bulk Import UI — Templates, Upload Dropzone & Dry-Run Error Preview (`/[locale]/admin/imports`)
+### [x] M4-T8: Admin CSV Bulk Import UI — Templates, Upload Dropzone & Dry-Run Error Preview (`/[locale]/admin/imports`)
 - **Estimate:** 60 min
 - **Files (3):** `web/src/app/[locale]/admin/imports/page.tsx`, `web/src/components/admin/ImportsClient.tsx`, `web/src/components/admin/ImportErrorTable.tsx`
 - **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
@@ -670,7 +670,7 @@
 
 ---
 
-### M4-T9: Commit Workflow (`All-or-Nothing` / `Valid Only`), Import History & M4 Exit Demo
+### [x] M4-T9: Commit Workflow (`All-or-Nothing` / `Valid Only`), Import History & M4 Exit Demo
 - **Estimate:** 60 min
 - **Files (2):** `web/src/components/admin/ImportsClient.tsx`, `web/src/components/admin/ImportHistoryTable.tsx`
 - **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [PLAN M4 Demo](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)
@@ -684,3 +684,442 @@
 
 ### M4 Milestone Exit Demo
 > **Demo:** Admin downloads the Students CSV template, uploads an Excel-saved Khmer CSV containing 50 valid students and 3 intentionally invalid rows (unknown major, duplicate student code, invalid shift), downloads the row-level Error Report CSV, commits the 50 valid rows, and verifies all 50 students are immediately searchable in `/admin/students` with a single batched audit log entry.
+
+---
+
+## M5 — Holiday-Aware Schedules, UTF-8 BOM CSV Exports & Audit Log Viewer (Complete)
+
+**Milestone:** [PLAN M5 — Holiday-Aware Schedules, UTF-8 BOM CSV Exports & Audit Log Viewer (Week 7)](./PLAN.md#m5--holiday-aware-schedules-utf-8-bom-csv-exports--audit-log-viewer-week-7)  
+**PRD Coverage:** `FR-04` (Holiday Calendar CRUD & holiday-paused Mon–Sat schedules), `FR-05` (Up-to-date Instructor & Student schedules), `FR-09` (UTF-8 BOM + formula-escaped CSV Exports for Students, Rosters, Grade Sheets), `FR-10` (Read-only filterable Admin Audit Log Viewer with before/after JSON diff)  
+**New Dependencies:** None (reuses `csv_utils.py`, SQLAlchemy 2.x, Pydantic v2, Next.js App Router, Zod, and Tailwind CSS)
+
+---
+
+### [x] M5-T1: `Holiday` ORM Model, Migration `0006_holidays_and_audit_indexes` & Cambodian Holiday Seed
+- **Estimate:** 45 min
+- **Files (5):** `api/app/models/holiday.py`, `api/app/models/__init__.py`, `api/migrations/versions/0006_holidays_and_audit_indexes.py`, `api/app/seed.py`, `api/tests/test_holiday_model.py`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [DESIGN §4.2](./DESIGN.md#42-core-tables--key-constraints) · [PLAN M5](./PLAN.md#m5--holiday-aware-schedules-utf-8-bom-csv-exports--audit-log-viewer-week-7)
+- **Work:**
+  - Define `Holiday` SQLAlchemy 2.x model (`holidays` table): `id` (`uuidv7()`), `campus_id` (FK `campuses.id`), `name_kh`, `name_en`, `start_date DATE`, `end_date DATE CHECK (end_date >= start_date)`, `category` (`CHECK IN ('NATIONAL', 'BUDDHIST', 'INTERNATIONAL')`), `created_at`, plus index `ix_holidays_campus_dates` on `(campus_id, start_date, end_date)`.
+  - Author migration `0006_holidays_and_audit_indexes.py` (revising `0005_csv_import_jobs`) creating `holidays` and composite index `ix_audit_logs_campus_created_entity` on `audit_logs(campus_id, created_at DESC, entity_type)`.
+  - Add idempotent Cambodian National, Buddhist, and International holiday seeding to `api/app/seed.py` (Khmer New Year, Visak Bochea, Meak Bochea, Pchum Ben, Water Festival, Independence Day, International New Year).
+  - Write `api/tests/test_holiday_model.py` verifying zero-drift schema, `CHECK` constraint rejections (`end_date < start_date`, invalid category), and idempotent seeding.
+- **Done when:** `docker compose exec api sh -c "alembic upgrade head && alembic check && python -m app.seed && pytest tests/test_holiday_model.py"` exits `0`.
+
+---
+
+### [x] M5-T2: Holiday Calendar CRUD API (`/api/v1/holidays`) & RBAC Tests
+- **Estimate:** 45 min
+- **Files (5):** `api/app/schemas/holidays.py`, `api/app/services/holiday_service.py`, `api/app/blueprints/holidays.py`, `api/app/__init__.py`, `api/tests/test_holidays_api.py`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [DESIGN §5.1](./DESIGN.md#51-authentication--rbac-enforcement)
+- **Work:**
+  - Define Pydantic v2 schemas (`CreateHolidayRequest`, `UpdateHolidayRequest`, `serialize_holiday`) enforcing `end_date >= start_date` and `category in ('NATIONAL', 'BUDDHIST', 'INTERNATIONAL')`.
+  - Implement campus-scoped `holiday_service.py` and `holidays_bp` (`/api/v1/holidays`):
+    - `GET /api/v1/holidays?from=&to=&category=` (accessible to authenticated campus users; supports date-range overlap filtering `start_date <= to AND end_date >= from`).
+    - `POST /api/v1/holidays`, `PATCH /api/v1/holidays/<id>`, `DELETE /api/v1/holidays/<id>` (`ADMIN`-only).
+  - Write `api/tests/test_holidays_api.py` covering CRUD, date-range overlap filtering, invalid date range (`422`), and RBAC (`401` unauthenticated, `403` for `INSTRUCTOR`/`STUDENT` mutations).
+- **Done when:** `docker compose exec api pytest tests/test_holidays_api.py` passes green.
+
+---
+
+### [x] M5-T3: Holiday-Aware Instructor & Student Mon–Sat Schedule API (`/api/v1/{instructor,student}/me/schedule`)
+- **Estimate:** 55 min
+- **Files (4):** `api/app/services/schedule_service.py`, `api/app/blueprints/schedules.py`, `api/app/__init__.py`, `api/tests/test_schedules_api.py`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [PRD FR-05](./PRD.md#fr-05-registrar-managed-course-enrollments) · [PLAN M5](./PLAN.md#m5--holiday-aware-schedules-utf-8-bom-csv-exports--audit-log-viewer-week-7)
+- **Work:**
+  - Implement `schedule_service.py` resolving the target week (`MON`–`SAT` in `Asia/Phnom_Penh` around optional `?date=YYYY-MM-DD`, never Sunday) and target semester (optional `?semester_id=`, defaulting to `ACTIVE` semester).
+  - Build `GET /api/v1/instructor/me/schedule` (`INSTRUCTOR` role, strictly `sections.instructor_id == current_user.id`) and `GET /api/v1/student/me/schedule` (`STUDENT` role, strictly `ENROLLED` sections for `students.user_id == current_user.id`).
+  - Overlay campus `holidays` onto each day (`MON`–`SAT`) and each scheduled class slot (`is_paused_holiday: true` + matched holiday objects), plus return upcoming semester holidays.
+  - Write `api/tests/test_schedules_api.py` verifying holiday date-overlap pausing (single-day Visak Bochea & multi-day Khmer New Year), Morning/Afternoon Mon–Sat structure, and strict RBAC/ownership isolation.
+- **Done when:** `docker compose exec api pytest tests/test_schedules_api.py` passes green.
+
+---
+
+### [x] M5-T4: UTF-8 BOM CSV Exports API (`/api/v1/exports/*`) & Formula-Escaping Tests
+- **Estimate:** 55 min
+- **Files (4):** `api/app/services/export_service.py`, `api/app/blueprints/exports.py`, `api/app/__init__.py`, `api/tests/test_exports_api.py`
+- **Links:** [PRD FR-09](./PRD.md#fr-09-csv-exports) · [DESIGN §5.4](./DESIGN.md#54-csv-bulk-import--utf-8-bom-exports-import_servicepy-export_servicepy) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Implement `export_service.py` reusing `encode_utf8_bom_csv` / `escape_csv_cell` (`\xef\xbb\xbf` UTF-8 BOM + prefixing `=`, `+`, `-`, `@`, `\t`, `\r` with `'`):
+    - `GET /api/v1/exports/students.csv` (`ADMIN`-only; honors the exact same search & multi-facet filters as `GET /api/v1/students`).
+    - `GET /api/v1/exports/sections/<section_id>/roster.csv` (`ADMIN` or assigned `INSTRUCTOR`).
+    - `GET /api/v1/exports/sections/<section_id>/grades.csv` (`ADMIN` or assigned `INSTRUCTOR`; exports student code, bilingual names, letter grade, grade points, section grade status, and publish status).
+  - Write `api/tests/test_exports_api.py` verifying UTF-8 BOM prefix bytes, Khmer script fidelity, formula-injection escaping (`=HYPERLINK(...)`, `+cmd`, `-1`, `@evil`), student filter parity, and RBAC (`403` for unassigned instructor or student).
+- **Done when:** `docker compose exec api pytest tests/test_exports_api.py` passes green.
+
+---
+
+### [x] M5-T5: Admin Read-Only Audit Log Viewer API (`GET /api/v1/audit-logs`) & Filter/RBAC Tests
+- **Estimate:** 50 min
+- **Files (4):** `api/app/services/audit_service.py`, `api/app/blueprints/audit_logs.py`, `api/app/__init__.py`, `api/tests/test_audit_logs_api.py`
+- **Links:** [PRD FR-10](./PRD.md#fr-10-automated-audit-log) · [DESIGN §4.3](./DESIGN.md#43-audit-log-immutability-trigger-postgresql-18)
+- **Work:**
+  - Extend `api/app/services/audit_service.py` with campus-scoped paginated `list_audit_logs(...)` supporting filters: `from` / `to` (ISO date/timestamp), `actor_user_id`, `action` (e.g. `GRADE_OVERRIDDEN`, `CSV_IMPORT_COMMITTED`), `entity_type`, `student_id` (matching student or related enrollment/grade entity), and `q` (reason/action/entity search), returning actor summary (`full_name_kh`, `full_name_en`, `email`, `role`), `before_data`, `after_data`, `reason`, `ip_address`, and `created_at`.
+  - Expose strictly read-only `ADMIN` endpoint `GET /api/v1/audit-logs` in `api/app/blueprints/audit_logs.py` (no mutation routes).
+  - Write `api/tests/test_audit_logs_api.py` covering RBAC (`401`/`403` for `INSTRUCTOR`/`STUDENT`), filtering by `action=GRADE_OVERRIDDEN`, date range, `entity_type`, and pagination.
+- **Done when:** `docker compose exec api pytest tests/test_audit_logs_api.py` and the full backend suite pass green.
+
+---
+
+### [x] M5-T6: OpenAPI 3.1 Spec Sync (`0.6.0`), Regenerated Web Types & Typed M5 Client
+- **Estimate:** 50 min
+- **Files (3):** `api/openapi.yaml`, `web/src/lib/api-types.d.ts`, `web/src/lib/api-client.ts`
+- **Links:** [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Bump `api/openapi.yaml` to `0.6.0` and document `/api/v1/holidays*`, `/api/v1/instructor/me/schedule`, `/api/v1/student/me/schedule`, `/api/v1/exports/*`, and `/api/v1/audit-logs` with full request/response schemas.
+  - Regenerate `web/src/lib/api-types.d.ts` via `npm --prefix web run gen:api-types`.
+  - Add typed client functions & export URL builders in `web/src/lib/api-client.ts` (`listHolidays`, `createHoliday`, `updateHoliday`, `deleteHoliday`, `getInstructorSchedule`, `getStudentSchedule`, `listAuditLogs`, `getStudentsExportCsvUrl`, `getSectionRosterExportCsvUrl`, `getSectionGradesExportCsvUrl`).
+- **Done when:** `npm --prefix web run gen:api-types && npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [x] M5-T7: Bilingual M5 Dictionary Parity (`en.json` / `km.json`) & Role Navigation Links
+- **Estimate:** 45 min
+- **Files (3):** `web/messages/en.json`, `web/messages/km.json`, `web/src/components/AppShell.tsx`
+- **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Add 100%-matched English and Khmer keys under `shell.{holidays,auditLogs,schedule}`, `adminHolidays`, `scheduleView`, `csvExports`, and `adminAuditLogs`.
+  - Wire new navigation items into `web/src/components/AppShell.tsx`:
+    - `ADMIN`: `Holidays` (`/[locale]/admin/holidays`) and `Audit Logs` (`/[locale]/admin/audit-logs`).
+    - `INSTRUCTOR`: `Schedule` (`/[locale]/instructor/schedule`).
+    - `STUDENT`: `Schedule` (`/[locale]/student/schedule`).
+- **Done when:** EN/KM key & placeholder parity script reports `0` mismatches and `npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [x] M5-T8: Admin Holiday Calendar CRUD UI (`/[locale]/admin/holidays`)
+- **Estimate:** 55 min
+- **Files (2):** `web/src/app/[locale]/admin/holidays/page.tsx`, `web/src/components/admin/HolidaysClient.tsx`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Build `ADMIN`-guarded SSR page `/[locale]/admin/holidays` preloading campus holidays.
+  - Build `HolidaysClient.tsx` with category filter tabs (`ALL`, `NATIONAL`, `BUDDHIST`, `INTERNATIONAL`), color-coded category badges, bilingual Create/Edit modal with Zod validation (`end_date >= start_date`), and Delete confirmation.
+- **Done when:** Admin can create, filter, edit, and delete bilingual holidays in `/en/admin/holidays` and `/km/admin/holidays`, with `npm --prefix web run typecheck && npm --prefix web run lint` exiting `0`.
+
+---
+
+### [x] M5-T9: Holiday-Aware Mon–Sat Schedules UI (`/[locale]/instructor/schedule` & `/[locale]/student/schedule`)
+- **Estimate:** 60 min
+- **Files (3):** `web/src/components/schedule/ScheduleGrid.tsx`, `web/src/app/[locale]/instructor/schedule/page.tsx`, `web/src/app/[locale]/student/schedule/page.tsx`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts) · [PLAN M5](./PLAN.md#m5--holiday-aware-schedules-utf-8-bom-csv-exports--audit-log-viewer-week-7)
+- **Work:**
+  - Build reusable `ScheduleGrid.tsx` displaying a responsive **Mon–Sat** timetable (grouped by `MORNING` and `AFTERNOON` shifts — never Sunday), week navigation controls (*Previous Week* / *This Week* / *Next Week* + date picker), automatic **Paused — Holiday** banners/badges on celebration dates with localized holiday names, and an upcoming semester holidays sidebar/list.
+  - Build `INSTRUCTOR`-guarded `/[locale]/instructor/schedule` and `STUDENT`-guarded `/[locale]/student/schedule` SSR pages preloading the current `Asia/Phnom_Penh` week.
+- **Done when:** Both Instructor and Student see their Mon–Sat Morning/Afternoon sections and automatic **Paused — Holiday** banners on Cambodian holiday dates in `/en` and `/km`, with `typecheck` & `lint` exiting `0`.
+
+---
+
+### [x] M5-T10: One-Click UTF-8 BOM CSV Export Buttons (Students, Rosters & Grade Sheets)
+- **Estimate:** 40 min
+- **Files (4):** `web/src/components/admin/StudentsDirectoryClient.tsx`, `web/src/components/roster/SectionRosterView.tsx`, `web/src/components/instructor/GradeEntryClient.tsx`, `web/src/components/admin/AdminGradesClient.tsx`
+- **Links:** [PRD FR-09](./PRD.md#fr-09-csv-exports) · [PLAN M5](./PLAN.md#m5--holiday-aware-schedules-utf-8-bom-csv-exports--audit-log-viewer-week-7)
+- **Work:**
+  - Add bilingual **Export CSV** download buttons using the typed URL builders from `api-client.ts`:
+    - Filtered Student Directory (`/api/v1/exports/students.csv` reflecting active search & facet filters).
+    - Section Roster (`/api/v1/exports/sections/{id}/roster.csv`) for both Admin and Instructor views.
+    - Section Grade Sheet (`/api/v1/exports/sections/{id}/grades.csv`) for Instructor grade entry and Admin grade review views.
+- **Done when:** Clicking Export CSV downloads UTF-8 BOM Khmer CSV files directly from all 3 views with `npm --prefix web run typecheck && npm --prefix web run lint` exiting `0`.
+
+---
+
+### [x] M5-T11: Admin Audit Log Viewer UI (`/[locale]/admin/audit-logs`), Diff Drawer & M5 Exit Demo
+- **Estimate:** 60 min
+- **Files (3):** `web/src/app/[locale]/admin/audit-logs/page.tsx`, `web/src/components/admin/AuditLogsClient.tsx`, `web/src/components/admin/AuditDiffDrawer.tsx`
+- **Links:** [PRD FR-10](./PRD.md#fr-10-automated-audit-log) · [PLAN M5 Demo](./PLAN.md#m5--holiday-aware-schedules-utf-8-bom-csv-exports--audit-log-viewer-week-7)
+- **Work:**
+  - Build `ADMIN`-guarded SSR page `/[locale]/admin/audit-logs` preloading recent campus audit entries.
+  - Build `AuditLogsClient.tsx` with read-only filters (date range, action selector including `GRADE_OVERRIDDEN` / `GRADE_LOCKED` / `CSV_IMPORT_COMMITTED`, entity type, search query, pagination) and timestamps in `Asia/Phnom_Penh`.
+  - Build `AuditDiffDrawer.tsx` inspecting `before_data` vs. `after_data` JSON diffs side-by-side along with actor, IP address, and override `reason`.
+  - Run full verification (`gen:api-types`, `typecheck`, `lint`, `docker compose up -d --build`, `alembic upgrade head && alembic check && pytest -v`) and execute the full **M5 Milestone Exit Demo** end-to-end.
+- **Done when:** Admin adds Visak Bochea to the Holiday Calendar → Student & Instructor Mon–Sat schedules automatically show classes paused on that date → Instructor exports a UTF-8 BOM Khmer grade sheet CSV cleanly → Admin opens `/admin/audit-logs`, filters by `GRADE_OVERRIDDEN`, and inspects the before/after JSON diff and reason, with all backend & frontend checks green.
+
+---
+
+### M5 Milestone Exit Demo
+> **Demo:** Admin adds Visak Bochea to the Holiday Calendar and opens the Student and Instructor Mon–Sat schedules to show classes automatically marked paused on that date; Instructor exports a Khmer grade sheet CSV and opens it cleanly in Excel with zero garbled characters; Admin opens `/admin/audit-logs`, filters by `GRADE_OVERRIDDEN`, and inspects the before/after JSON diff and reason.
+
+---
+
+## M6 — shadcn/ui Role Overviews, Hardening, Backups & Production Launch (Complete)
+
+**Milestone:** [PLAN M6 — Hardening, Real SBU Migration Dry Run, Backups & Production Launch (Week 8)](./PLAN.md#m6--hardening-real-sbu-migration-dry-run-backups--production-launch-week-8)  
+**PRD Coverage:** `FR-02` (100% EN/KM i18n Parity & SBU Branding), `NFRs` (Security Headers, Auth Rate Limiting, JSON Logging, 5,000-Student p95 < 500 ms Benchmark, Automated Daily `pg_dump` Backups & Restore Drill, Responsive Mobile/Desktop QA, Launch Readiness), Role Overview Dashboards (`/admin`, `/instructor`, `/student`) with **shadcn/ui**  
+**New Dependencies (confirm before M6-T1):** Frontend `clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-react`, `@radix-ui/react-slot` (for shadcn/ui primitives under Tailwind CSS v4)
+
+---
+
+### [x] M6-T1: shadcn/ui Foundation Setup (`web/` Tailwind v4 Theme, `cn()` & Core UI Primitives)
+- **Estimate:** 50 min
+- **Files (7):** `web/package.json`, `web/components.json`, `web/src/app/globals.css`, `web/src/lib/utils.ts`, `web/src/components/ui/card.tsx`, `web/src/components/ui/badge.tsx`, `web/src/components/ui/button.tsx`, `web/src/components/ui/separator.tsx`
+- **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.2](./DESIGN.md#62-bilingual-khmer--english-ux-rules)
+- **Work:**
+  - Confirm and install shadcn/ui core frontend dependencies (`clsx`, `tailwind-merge`, `class-variance-authority`, `lucide-react`, `@radix-ui/react-slot`) in `web/package.json`.
+  - Add `web/components.json` and `web/src/lib/utils.ts` (`cn()`).
+  - Configure Tailwind CSS v4 shadcn design tokens in `web/src/app/globals.css` harmonized with SBU's saffron/amber & warm stone institutional theme while preserving `.font-khmer` (`line-height: 1.65`).
+  - Add reusable shadcn/ui primitives in `web/src/components/ui/`: `Card` (`CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`), `Badge`, `Button` (with `asChild` via `@radix-ui/react-slot`), and `Separator`.
+- **Done when:** `npm --prefix web run typecheck && npm --prefix web run lint` exits `0` and all shadcn/ui primitives compile cleanly with Khmer-safe typography.
+
+---
+
+### [x] M6-T2: Bilingual Overview Dictionary Parity (`en.json` / `km.json`) & Automated i18n Parity Script
+- **Estimate:** 45 min
+- **Files (4):** `web/messages/en.json`, `web/messages/km.json`, `web/scripts/check-i18n-parity.mjs`, `web/package.json`
+- **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [PLAN M6](./PLAN.md#m6--hardening-real-sbu-migration-dry-run-backups--production-launch-week-8)
+- **Work:**
+  - Add 100%-matched English and Khmer keys under `overview.admin`, `overview.instructor`, and `overview.student` (replacing the stale M1 `comingSoonNotice` with live KPI card labels, quick-action module titles/descriptions, holiday/grade alerts, and empty states).
+  - Create `web/scripts/check-i18n-parity.mjs` validating 100% key parity, non-empty strings, and identical ICU `{placeholder}` sets across `en.json` and `km.json`, and wire `"check:i18n"` in `web/package.json`.
+- **Done when:** `npm --prefix web run check:i18n && npm --prefix web run typecheck && npm --prefix web run lint` exits `0` with `0` mismatches.
+
+---
+
+### [x] M6-T3: Admin Overview Dashboard Upgrade with shadcn/ui (`/[locale]/admin`)
+- **Estimate:** 60 min
+- **Files (2):** `web/src/app/[locale]/admin/page.tsx`, `web/src/components/admin/AdminOverviewView.tsx`
+- **Links:** [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts) · [PRD §2.1](./PRD.md#21-user-personas)
+- **Work:**
+  - Upgrade `web/src/app/[locale]/admin/page.tsx` to fetch live Phnom Penh Main Campus data in parallel via SSR (`listStudents`, `listSemesters`, `listAdminSections`, `listHolidays`, `listAuditLogs`, `listUsers`) and pass structured KPIs + recent items into `AdminOverviewView.tsx`.
+  - Build `AdminOverviewView.tsx` using shadcn/ui `Card`, `Badge`, `Button`, `Separator`, and `lucide-react` icons:
+    - Top KPI stat cards: Active Students, Active Semester, Sections Pending Grade Review (`SUBMITTED`), and Upcoming Campus Holidays.
+    - Quick-action module launcher grid covering all Registrar workflows (Students, Academic Catalog, Semesters & Sections, Holiday Calendar, Enrollments, CSV Bulk Import, Grade Publishing, Audit Logs, Users).
+    - Recent Audit Activity & Pending Grade Review summary panels with direct drill-down links.
+- **Done when:** `/en/admin` and `/km/admin` display live campus KPIs and shadcn/ui quick-action cards (no `comingSoonNotice`), and `npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [x] M6-T4: Instructor & Student Overview Dashboards Upgrade with shadcn/ui (`/[locale]/instructor` & `/[locale]/student`)
+- **Estimate:** 60 min
+- **Files (4):** `web/src/app/[locale]/instructor/page.tsx`, `web/src/components/instructor/InstructorOverviewView.tsx`, `web/src/app/[locale]/student/page.tsx`, `web/src/components/student/StudentOverviewView.tsx`
+- **Links:** [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts) · [PRD §7 Responsive UX](./PRD.md#7-non-functional-requirements-nfrs)
+- **Work:**
+  - Upgrade `web/src/app/[locale]/instructor/page.tsx` + `InstructorOverviewView.tsx` using shadcn/ui components: live KPIs (Assigned Sections, Draft / Submitted / Locked grade counts, Total Enrolled Students, Holiday Pause indicator this week), upcoming Mon–Sat class cards, and direct links to Schedule, Rosters, and Grade Sheets.
+  - Upgrade `web/src/app/[locale]/student/page.tsx` + `StudentOverviewView.tsx` (mobile-first `360px+`) using shadcn/ui components: bilingual student identity banner (Student ID, Monk/Lay badge, Faculty/Major, Study Shift, Foundation Year badge), live KPIs (Cumulative GPA, Earned vs. Attempted Credits, Weekly Classes), upcoming holiday notice, and one-click links to Profile, Mon–Sat Schedule, Published Grades, and Unofficial PDF Transcript.
+- **Done when:** `/en/instructor`, `/km/instructor`, `/en/student`, and `/km/student` render live role dashboards cleanly on mobile and desktop with `npm --prefix web run typecheck && npm --prefix web run lint` exiting `0`.
+
+---
+
+### [x] M6-T5: Auth Login Rate Limiting, Structured JSON Request Logging & Production Gunicorn Tuning
+- **Estimate:** 60 min
+- **Files (5):** `api/app/security/rate_limit.py`, `api/app/logging_config.py`, `api/app/blueprints/auth.py`, `api/app/__init__.py`, `api/entrypoint.sh`, `api/tests/test_rate_limit_and_logging.py`
+- **Links:** [PRD §7 Security & Observability](./PRD.md#7-non-functional-requirements-nfrs) · [PLAN M6](./PLAN.md#m6--hardening-real-sbu-migration-dry-run-backups--production-launch-week-8)
+- **Work:**
+  - Implement sliding-window login rate limiting on `POST /api/v1/auth/login` (keyed by client IP + normalized email, returning `429 Too Many Requests` + `Retry-After` header; configurable thresholds via `Config`).
+  - Add structured JSON request/error logging (`timestamp`, `level`, `request_id`, `method`, `path`, `status`, `duration_ms`, `actor_role`, `campus_id`, `ip`) in `api/app/logging_config.py` wired into `create_app()`.
+  - Tune `api/entrypoint.sh` Gunicorn defaults (`--workers`, `--threads`, `--timeout`, `--graceful-timeout`, `--access-logfile -`, `--error-logfile -`).
+  - Write `api/tests/test_rate_limit_and_logging.py` verifying `429` rate-limit behavior, window reset, and structured JSON log formatting.
+- **Done when:** `docker compose exec api pytest tests/test_rate_limit_and_logging.py` passes green.
+
+---
+
+### [x] M6-T6: Nginx Security Headers, `docker-compose.prod.yml` & Automated `pg_dump` Backup/Restore Scripts
+- **Estimate:** 60 min
+- **Files (5):** `nginx/nginx.conf`, `docker-compose.prod.yml`, `ops/backup.sh`, `ops/restore.sh`, `docs/DEPLOY.md`
+- **Links:** [PRD §7 Backup & Recovery](./PRD.md#7-non-functional-requirements-nfrs) · [DESIGN §7.2](./DESIGN.md#72-backup--deployment)
+- **Work:**
+  - Add security headers in `nginx/nginx.conf` (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, `Content-Security-Policy`, `proxy_hide_header X-Powered-By`).
+  - Author `docker-compose.prod.yml` mounting a persistent backup volume and running a daily `pg_dump -Fc` cron backup service (`/backups/sbu_YYYY-MM-DD.dump` with 30-day retention).
+  - Write executable `ops/backup.sh` and `ops/restore.sh` (with safety prompts/flags) and document the full backup/restore drill & production env hardening checklist in `docs/DEPLOY.md`.
+- **Done when:** Running `ops/backup.sh` produces a non-empty PostgreSQL 18 custom-format `.dump` archive and restoring it with `ops/restore.sh` into a clean verification database preserves all tables and seeded Phnom Penh records.
+
+---
+
+### [x] M6-T7: 5,000-Student Performance Benchmark & PostgreSQL 18 `EXPLAIN ANALYZE` Verification
+- **Estimate:** 55 min
+- **Files (2):** `api/scripts/benchmark_5k_students.py`, `api/tests/test_performance_benchmark.py`
+- **Links:** [PRD §7 Scale & Performance](./PRD.md#7-non-functional-requirements-nfrs) · [PLAN M6](./PLAN.md#m6--hardening-real-sbu-migration-dry-run-backups--production-launch-week-8)
+- **Work:**
+  - Build `api/scripts/benchmark_5k_students.py` generating a synthetic 5,000-student Phnom Penh dataset (Khmer & English names, `MONK_NOVICE` + `LAY`, 4 faculties, 2 shifts) inside an isolated transaction/test schema, capturing PostgreSQL 18 `EXPLAIN ANALYZE` plans for `pg_trgm` substring searches and multi-facet queries, and measuring p95 read latency (**< 500 ms**) plus WeasyPrint PDF transcript render latency (**< 3 seconds**).
+  - Add `api/tests/test_performance_benchmark.py` asserting p95 search/facet read latency **< 500 ms** and index usage on PostgreSQL 18.
+- **Done when:** `docker compose exec api pytest tests/test_performance_benchmark.py` passes green with p95 reads **< 500 ms** and PDF transcript render **< 3 seconds**.
+
+---
+
+### [x] M6-T8: Official SBU Institutional Crest/Seal & Bilingual Branding Polish (Login, Header & Transcript PDF)
+- **Estimate:** 50 min
+- **Files (4):** `web/public/sbu-crest.svg`, `web/src/app/[locale]/layout.tsx`, `web/src/app/[locale]/login/page.tsx`, `api/app/templates/transcript.html`
+- **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [PRD FR-08](./PRD.md#fr-08-printable-bilingual-pdf-unofficial-transcripts) · [PLAN M6](./PLAN.md#m6--hardening-real-sbu-migration-dry-run-backups--production-launch-week-8)
+- **Work:**
+  - Create a clean vector SBU Phnom Penh institutional crest SVG (`web/public/sbu-crest.svg`) and embed matching vector emblem + refined Khmer serif header styling in `api/app/templates/transcript.html`.
+  - Integrate the crest and polished bilingual identity into the global header (`web/src/app/[locale]/layout.tsx`) and `/[locale]/login` (upgraded with shadcn/ui `Card` + `Button`) while preserving Khmer `line-height: 1.65` and zero clipped subscripts.
+- **Done when:** `/en/login`, `/km/login`, global header, and generated PDF transcript render the SBU crest and bilingual Khmer/English typography cleanly, and `docker compose exec api pytest tests/test_transcript_pdf.py` passes in **< 3 seconds**.
+
+---
+
+### [x] M6-T9: CI Parity Gates (`check:i18n`, OpenAPI ↔ TypeScript Sync & Production Build)
+- **Estimate:** 45 min
+- **Files (2):** `.github/workflows/ci.yml`, `api/tests/test_openapi_spec.py`
+- **Links:** [PLAN Definition of Done](./PLAN.md#definition-of-done-applied-to-every-milestone) · [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off)
+- **Work:**
+  - Update `.github/workflows/ci.yml` `web-check` job to run `npm run check:i18n`, `npm run gen:api-types` + `git diff --exit-code web/src/lib/api-types.d.ts` (blocking drifted OpenAPI specs), `npm run typecheck`, `npm run lint`, and `npm run build`.
+  - Add `api/tests/test_openapi_spec.py` validating `api/openapi.yaml` parses cleanly as OpenAPI 3.1 and documents every registered `/api/v1/*` blueprint route.
+- **Done when:** `docker compose exec api pytest tests/test_openapi_spec.py` passes green and all `web-check` CI steps (`check:i18n`, `gen:api-types` zero-diff, `typecheck`, `lint`, `build`) exit `0`.
+
+---
+
+### [x] M6-T10: Realistic SBU Migration Dry Run, Backup-Restore Drill, Responsive QA & M6 Launch Exit Demo
+- **Estimate:** 60 min
+- **Files (2):** `ops/sbu_migration_dry_run.py`, `docs/LAUNCH_CHECKLIST.md`
+- **Links:** [PLAN M6 Demo](./PLAN.md#m6--hardening-real-sbu-migration-dry-run-backups--production-launch-week-8) · [PRD §1.4](./PRD.md#14-measurable-v1-success-criteria)
+- **Work:**
+  - Write `ops/sbu_migration_dry_run.py` generating anonymized Excel UTF-8 BOM Khmer SBU Phnom Penh migration CSVs (Courses, Students — both Monks/Novices & Lay, and Enrollments) and verifying the full dry-run → error report → commit flow end-to-end against the live stack.
+  - Execute the backup-and-restore drill (`ops/backup.sh` → `ops/restore.sh`), verify responsive mobile (`360px`) & registrar desktop (`1280px+`) rendering across all 3 shadcn/ui Overviews and core screens in both `/en` and `/km`, document launch sign-off in `docs/LAUNCH_CHECKLIST.md`, and run the complete **M6 Production Launch Exit Demo**.
+- **Done when:** Backup/restore drill passes, SBU CSV migration dry-run + commit passes, full Admin → Instructor → Student bilingual walkthrough (including shadcn/ui Overviews and PDF transcript < 3s) passes on desktop & mobile, and the entire backend/frontend/Docker CI suite is green.
+
+---
+
+### M6 Milestone Exit Demo
+> **Demo:** Run a verified backup-and-restore drill on the production Docker Compose stack, import a full batch of realistic anonymized SBU Phnom Penh student/course/enrollment spreadsheets, walk through the complete Admin → Instructor → Student flow (starting from the new shadcn/ui live Overview dashboards) in both Khmer and English on desktop and mobile (including PDF transcript download in < 3s), and confirm all CI checks (pytest, OpenAPI parity, i18n parity, typecheck, lint, Docker builds) and health monitors are green.
+
+---
+
+## M7 — Class Attendance Tracking (v2.1: Holiday-Aware Mon–Sat Roll Call, Absence Alerts & CSV Exports)
+
+**Milestone:** [PLAN M7 — Class Attendance Tracking (v2.1 · Week 9)](./PLAN.md#m7--class-attendance-tracking-v21--week-9)  
+**PRD Coverage:** [PRD §5 v2 Roadmap](./PRD.md#5-out-of-scope-v1--future-roadmap) (`Class Attendance Tracking`), built on SBU's Mon–Sat Morning/Afternoon schedule (`FR-04`), Holiday Pause calendar (`FR-04c`), UTF-8 BOM CSV Exports (`FR-09`), and Immutable Audit Log (`FR-10`)  
+**New Dependencies:** None (reuses SQLAlchemy 2.x, Alembic, Pydantic v2, Zod, `next-intl`, and existing M6 shadcn/ui primitives)
+
+---
+
+### [ ] M7-T1: Attendance ORM Models (`attendance_sessions`, `attendance_records`), Migration `0007` & Sample Seed Sessions
+- **Estimate:** 60 min
+- **Files (5):** `api/app/models/attendance.py`, `api/app/models/__init__.py`, `api/migrations/versions/0007_attendance_tracking.py`, `api/app/seed.py`, `api/tests/test_attendance_model.py`
+- **Links:** [PRD §5 v2 Roadmap](./PRD.md#5-out-of-scope-v1--future-roadmap) · [DESIGN §4.1](./DESIGN.md#41-conventions) · [PLAN M7](./PLAN.md#m7--class-attendance-tracking-v21--week-9)
+- **Work:**
+  - Define SQLAlchemy 2.x models in `api/app/models/attendance.py` with `uuidv7()` PKs and mandatory `campus_id` FKs:
+    - `AttendanceSession`: `campus_id`, `section_id`, `session_date` (`DATE`), `topic_kh`, `topic_en`, `notes`, `recorded_by` (FK `users.id`), `created_at`, `updated_at`; `UNIQUE (section_id, session_date)` and composite index `(campus_id, section_id, session_date DESC)`.
+    - `AttendanceRecord`: `campus_id`, `attendance_session_id` (FK `attendance_sessions.id` `ON DELETE CASCADE`), `enrollment_id` (FK `enrollments.id`), `student_id` (FK `students.id`), `status` (`CHECK IN ('PRESENT','LATE','ABSENT','EXCUSED')`), `note`, `marked_by` (FK `users.id`), `marked_at`; `UNIQUE (attendance_session_id, enrollment_id)` and reporting indexes on `(campus_id, student_id, status)` and `(campus_id, enrollment_id)`.
+  - Author migration `0007_attendance_tracking.py` and export both models in `api/app/models/__init__.py`.
+  - Extend idempotent `api/app/seed.py` with 3 realistic Mon–Sat attendance sessions on the active Phnom Penh section (mixing `PRESENT`, `LATE`, `EXCUSED` for a monastic ceremony, and `ABSENT` so both normal and at-risk attendance states are immediately testable).
+  - Write `api/tests/test_attendance_model.py` verifying DB `CHECK` constraints, `UNIQUE` constraints, cascade deletion, and idempotent seed counts.
+- **Done when:** `docker compose exec api sh -c "alembic upgrade head && alembic check && python -m app.seed && python -m app.seed && pytest tests/test_attendance_model.py"` exits `0` with zero schema drift.
+
+---
+
+### [ ] M7-T2: Attendance Service (`attendance_service.py`) — Holiday/Mon–Sat Guards, `Decimal` Rates & Audit Trail + Unit Tests
+- **Estimate:** 60 min
+- **Files (3):** `api/app/services/attendance_service.py`, `api/app/services/__init__.py`, `api/tests/test_attendance_service.py`
+- **Links:** [PRD §3.4](./PRD.md#34-study-shifts-weekly-schedule--holiday-calendar) · [PRD FR-10](./PRD.md#fr-10-automated-audit-log) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Implement core domain logic in `api/app/services/attendance_service.py` (all queries strictly scoped by `campus_id`):
+    - **Schedule & Holiday Guards:** Validate `session_date` is never Sunday (`422 sunday_forbidden`), matches `section.days_of_week` (`422 not_a_teaching_day`), falls within `semester.start_date..end_date` (`422 outside_semester_dates`), is not paused by an active `Holiday` (`409 holiday_paused` returning the blocking holiday details), and blocks `INSTRUCTOR` edits on `CLOSED` semesters (`409 semester_closed`, while permitting audited `ADMIN` corrections).
+    - **Roll-Call Sheet Loader & Bulk Upsert:** `get_section_attendance_sheet(...)` returning date eligibility, active holiday pause info, session metadata, and active `ENROLLED` roster rows; `save_section_attendance_sheet(...)` atomically creating/updating `AttendanceSession` + `AttendanceRecord` rows inside one transaction and recording `ATTENDANCE_RECORDED` or `ATTENDANCE_UPDATED` in `audit_logs` with before/after diffs.
+    - **Exact `Decimal` Rate & Alert Engine:** Calculate `attendance_rate` using `Decimal` (`ROUND_HALF_UP` to 2 decimals: `((PRESENT + LATE + EXCUSED) / total_sessions) * 100`, `None` when 0 sessions) and flag `at_risk = True` when `attendance_rate < Decimal("80.00")` or `absent_count >= 3`. Implement `get_section_attendance_summary(...)`, `get_student_attendance(...)`, and `list_attendance_alerts(...)`.
+  - Write unit & service integration tests in `api/tests/test_attendance_service.py` covering Sunday rejection, off-day rejection, holiday-pause blocking, exact `Decimal` half-up percentages, at-risk flagging, closed-semester lock, and immutable audit entries.
+- **Done when:** `docker compose exec api pytest tests/test_attendance_service.py` passes green.
+
+---
+
+### [ ] M7-T3: Attendance Roll-Call, Summary & At-Risk Alerts API (`blueprints/attendance.py`) + RBAC Tests
+- **Estimate:** 60 min
+- **Files (5):** `api/app/schemas/attendance.py`, `api/app/blueprints/attendance.py`, `api/app/blueprints/__init__.py`, `api/app/__init__.py`, `api/tests/test_attendance_api.py`
+- **Links:** [PRD §2.2 RBAC](./PRD.md#22-rbac-permissions-matrix) · [PLAN M7](./PLAN.md#m7--class-attendance-tracking-v21--week-9)
+- **Work:**
+  - Create Pydantic v2 validation & serialization schemas in `api/app/schemas/attendance.py` (`SaveAttendanceSheetRequest`, `AttendanceRecordInput`, status enum validation, `NFC` text normalization for Khmer topics/notes, duplicate `enrollment_id` rejection).
+  - Implement and register `attendance_bp` under `/api/v1`:
+    - `GET /api/v1/sections/{section_id}/attendance/sessions` (`ADMIN` or assigned `INSTRUCTOR`)
+    - `GET /api/v1/sections/{section_id}/attendance/sheet?date=YYYY-MM-DD` (`ADMIN` or assigned `INSTRUCTOR`)
+    - `PUT /api/v1/sections/{section_id}/attendance/sheet` (`ADMIN` or assigned `INSTRUCTOR`)
+    - `GET /api/v1/sections/{section_id}/attendance/summary` (`ADMIN` or assigned `INSTRUCTOR`)
+    - `GET /api/v1/student/me/attendance` (`STUDENT`, strictly resolved from `students.user_id == g.current_user.id`)
+    - `GET /api/v1/students/{student_id}/attendance` (`ADMIN`)
+    - `GET /api/v1/admin/attendance/alerts` (`ADMIN`, paginated + filterable by `semester_id`, `faculty_id`, `major_id`, `study_shift`, `max_rate`, `min_absences`, `q`)
+  - Write `api/tests/test_attendance_api.py` covering full RBAC matrix (`401` unauthenticated, `403` cross-instructor / student-calling-admin / instructor-calling-other-section), holiday-pause `409`, roll-call update diff in `audit_logs`, student self-service scoping, and admin at-risk filtering.
+- **Done when:** `docker compose exec api pytest tests/test_attendance_api.py` passes green.
+
+---
+
+### [ ] M7-T4: Attendance UTF-8 BOM CSV Exports (Section Attendance Matrix & At-Risk Alerts) + Tests
+- **Estimate:** 50 min
+- **Files (3):** `api/app/services/export_service.py`, `api/app/blueprints/exports.py`, `api/tests/test_exports_api.py`
+- **Links:** [PRD FR-09](./PRD.md#fr-09-csv-exports) · [DESIGN §5.4](./DESIGN.md#54-csv-bulk-import--utf-8-bom-exports-import_servicepy-export_servicepy)
+- **Work:**
+  - Extend `api/app/services/export_service.py` with:
+    - `export_section_attendance_csv(...)`: exports one row per enrolled student (`student_code`, `full_name_kh`, `full_name_en`, `student_type`, dynamic chronological `YYYY-MM-DD` columns, `present_count`, `late_count`, `excused_count`, `absent_count`, `total_sessions`, `attendance_rate_pct`, `at_risk`) encoded with UTF-8 BOM (`\xef\xbb\xbf`) and CSV formula-injection escaping (`=`, `+`, `-`, `@`, `\t`, `\r`).
+    - `export_attendance_alerts_csv(...)`: exports filtered campus at-risk students with course/section, faculty/major, absence counts, and attendance rate.
+  - Expose `GET /api/v1/exports/sections/{section_id}/attendance.csv` (`ADMIN` or assigned `INSTRUCTOR`) and `GET /api/v1/exports/attendance/alerts.csv` (`ADMIN`) in `api/app/blueprints/exports.py`.
+  - Extend `api/tests/test_exports_api.py` verifying UTF-8 BOM bytes, Khmer names, formula escaping, RBAC (`403` for unassigned instructors and students), and accurate `Decimal` percentages.
+- **Done when:** `docker compose exec api pytest tests/test_exports_api.py` passes green.
+
+---
+
+### [ ] M7-T5: OpenAPI 3.1 Spec Sync, Parity Test, Generated Web Types & Typed Attendance Client
+- **Estimate:** 50 min
+- **Files (3):** `api/openapi.yaml`, `web/src/lib/api-types.d.ts`, `web/src/lib/api-client.ts`
+- **Links:** [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Document all 9 new M7 attendance & attendance-export endpoints and schemas in `api/openapi.yaml`.
+  - Regenerate `web/src/lib/api-types.d.ts` via `npm --prefix web run gen:api-types` and verify `api/tests/test_openapi_spec.py` passes two-way route parity.
+  - Add typed helpers and export URL builders in `web/src/lib/api-client.ts` (`listSectionAttendanceSessions`, `getSectionAttendanceSheet`, `saveSectionAttendanceSheet`, `getSectionAttendanceSummary`, `getMyAttendance`, `getStudentAttendance`, `listAttendanceAlerts`, `getSectionAttendanceExportUrl`, `getAttendanceAlertsExportUrl`).
+- **Done when:** `docker compose exec api pytest tests/test_openapi_spec.py` passes green and `npm --prefix web run gen:api-types && npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [ ] M7-T6: Bilingual M7 Dictionary Parity (`en.json` / `km.json`) & Role Navigation Updates
+- **Estimate:** 45 min
+- **Files (3):** `web/messages/en.json`, `web/messages/km.json`, `web/src/components/AppShell.tsx`
+- **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Add 100%-matched English and Khmer keys under `shell.attendance`, `attendance` (statuses `PRESENT`/`LATE`/`ABSENT`/`EXCUSED`, holiday-pause alerts, Sunday/off-day messages, at-risk badges, roll-call actions, CSV export labels), `studentAttendance`, and `adminAttendance`.
+  - Wire M7 navigation items in `web/src/components/AppShell.tsx`:
+    - `ADMIN`: `Attendance` (`/[locale]/admin/attendance`)
+    - `STUDENT`: `Attendance` (`/[locale]/student/attendance`)
+- **Done when:** `npm --prefix web run check:i18n && npm --prefix web run typecheck && npm --prefix web run lint` exits `0` with `0` key or ICU placeholder mismatches.
+
+---
+
+### [ ] M7-T7: Mobile-First Instructor Roll-Call & Section Summary UI (`/[locale]/instructor/sections/[id]/attendance`)
+- **Estimate:** 60 min
+- **Files (4):** `web/src/components/attendance/SectionAttendanceClient.tsx`, `web/src/app/[locale]/instructor/sections/[id]/attendance/page.tsx`, `web/src/app/[locale]/instructor/sections/page.tsx`, `web/src/components/schedule/ScheduleGrid.tsx`
+- **Links:** [PRD §7 Responsive UX](./PRD.md#7-non-functional-requirements-nfrs) · [PLAN M7](./PLAN.md#m7--class-attendance-tracking-v21--week-9)
+- **Work:**
+  - Build reusable `SectionAttendanceClient.tsx` using shadcn/ui `Card`, `Badge`, `Button`, `Separator` (usable by both Instructor and Admin routes):
+    - **Take Roll Call tab:** Date picker (defaulting to `Asia/Phnom_Penh` today), clear **Paused — Holiday** or **Non-Teaching Day** warning banner disabling submission when date is ineligible, bilingual session topic & notes inputs (Zod-validated), one-tap **Mark All Present** action, mobile-friendly student cards (`360px+`) / desktop table (`1280px+`) with 4-state segmented status toggles (`Present` / `Late` / `Absent` / `Excused`) and per-student optional note.
+    - **Summary & History tab:** Recorded session list (click any past date to inspect/edit), per-student attendance summary table with `at_risk` badges, and one-click **Export Attendance CSV** button.
+  - Build `INSTRUCTOR`-guarded SSR page `/[locale]/instructor/sections/[id]/attendance` and add direct **Attendance** action buttons on `/[locale]/instructor/sections` and Instructor `ScheduleGrid.tsx` cards.
+- **Done when:** `instructor@sbu.edu.kh` can open an assigned section's attendance screen on `/en` and `/km`, see holiday dates blocked with a bilingual Holiday Pause banner, record/update roll call on a valid Mon–Sat teaching day, and download the section attendance CSV cleanly, with `typecheck` & `lint` exiting `0`.
+
+---
+
+### [ ] M7-T8: Student Personal Attendance History & Rate UI (`/[locale]/student/attendance`)
+- **Estimate:** 55 min
+- **Files (2):** `web/src/app/[locale]/student/attendance/page.tsx`, `web/src/components/student/StudentAttendanceClient.tsx`
+- **Links:** [PRD §2.1](./PRD.md#21-user-personas) · [PRD §7 Responsive UX](./PRD.md#7-non-functional-requirements-nfrs)
+- **Work:**
+  - Build `STUDENT`-guarded SSR page `/[locale]/student/attendance` preloading `/api/v1/student/me/attendance` for the active semester (with semester selector).
+  - Build mobile-first `StudentAttendanceClient.tsx` using shadcn/ui `Card`, `Badge`, `Separator`:
+    - Top KPI cards: Overall Attendance Rate (`%`), Present + Late, Excused, and Unexcused Absences (with clear warning callout if any course is flagged `at_risk`).
+    - Per-section attendance breakdown cards (course code, bilingual title, Morning/Afternoon Mon–Sat schedule, percentage bar/badge, counts).
+    - Chronological session-by-session attendance history list with localized status badges and instructor notes (e.g., monastic ceremony excuse).
+- **Done when:** `student@sbu.edu.kh` can view live attendance percentages and session history in `/en/student/attendance` and `/km/student/attendance` cleanly on mobile (`360px`) and desktop, with `typecheck` & `lint` exiting `0`.
+
+---
+
+### [ ] M7-T9: Admin Absence Alerts Dashboard & Section Attendance Oversight UI (`/[locale]/admin/attendance*`)
+- **Estimate:** 60 min
+- **Files (4):** `web/src/app/[locale]/admin/attendance/page.tsx`, `web/src/components/admin/AdminAttendanceAlertsClient.tsx`, `web/src/app/[locale]/admin/sections/[id]/attendance/page.tsx`, `web/src/components/admin/SectionsClient.tsx`
+- **Links:** [PRD §2.1](./PRD.md#21-user-personas) · [PLAN M7](./PLAN.md#m7--class-attendance-tracking-v21--week-9)
+- **Work:**
+  - Build `ADMIN`-guarded `/[locale]/admin/attendance` + `AdminAttendanceAlertsClient.tsx` using shadcn/ui primitives:
+    - Top KPI cards: Total At-Risk Enrollments, Distinct At-Risk Students, Critical Absences (`≥ 3`), and Active Semester context.
+    - Multi-facet filter bar (Semester, Faculty, Study Shift `MORNING`/`AFTERNOON`, Max Attendance Rate `%` threshold, Min Absences, Khmer/English search) + one-click **Export Alerts CSV** button (`/api/v1/exports/attendance/alerts.csv`).
+    - Dense registrar desktop table linking directly to each Student profile and Section Attendance oversight sheet.
+  - Build `ADMIN`-guarded `/[locale]/admin/sections/[id]/attendance` reusing `SectionAttendanceClient.tsx` (allowing audited Admin attendance entry/corrections including on closed semesters) and add an **Attendance** link in `SectionsClient.tsx`.
+- **Done when:** `admin@sbu.edu.kh` can filter at-risk students on `/en/admin/attendance` and `/km/admin/attendance`, export the filtered alerts CSV, and drill into `/admin/sections/[id]/attendance` to record/correct attendance with an immutable audit entry, with `typecheck` & `lint` exiting `0`.
+
+---
+
+### [ ] M7-T10: Role Overview Attendance KPI Integration & Full M7 Exit Demo Verification
+- **Estimate:** 55 min
+- **Files (6):** `web/src/app/[locale]/admin/page.tsx`, `web/src/components/admin/AdminOverviewView.tsx`, `web/src/app/[locale]/instructor/page.tsx`, `web/src/components/instructor/InstructorOverviewView.tsx`, `web/src/app/[locale]/student/page.tsx`, `web/src/components/student/StudentOverviewView.tsx`
+- **Links:** [PLAN M7 Demo](./PLAN.md#m7--class-attendance-tracking-v21--week-9) · [PLAN Definition of Done](./PLAN.md#definition-of-done-applied-to-every-milestone)
+- **Work:**
+  - Surface live M7 attendance widgets & quick links inside the M6 shadcn/ui Overview dashboards:
+    - **Admin Overview:** At-Risk Attendance Alerts count KPI + Attendance quick-action launcher card.
+    - **Instructor Overview:** Direct **Take Attendance** action on each assigned Mon–Sat section card.
+    - **Student Overview:** Live Overall Attendance Rate (`%`) KPI badge + one-click **View Attendance** link.
+  - Run full verification across the entire stack (`docker compose up -d --build`, `alembic upgrade head && alembic check`, `docker compose exec api pytest -v`, `npm --prefix web run check:i18n`, `npm --prefix web run gen:api-types` zero-diff, `npm --prefix web run typecheck`, `npm --prefix web run lint`, `npm --prefix web run build`) and execute the **M7 Milestone Exit Demo** end-to-end.
+- **Done when:** All backend tests, OpenAPI parity, i18n parity, frontend checks, and Docker builds pass green, and the complete Instructor → Student → Admin bilingual attendance walkthrough succeeds on mobile and desktop.
+
+---
+
+### M7 Milestone Exit Demo
+> **Demo:** Instructor opens a Morning Mon–Sat section on mobile, verifies roll call is automatically blocked on a Cambodian holiday date (e.g., Visak Bochea) with a bilingual Holiday Pause banner, records roll call on a valid teaching day (marking one student Absent), and exports the UTF-8 BOM section attendance matrix CSV; Student opens `/km/student/attendance` to view their live attendance percentage and session log; Admin opens `/en/admin/attendance`, filters at-risk students below 80%, drills into the section to correct an attendance entry with an audit log trail, and confirms all CI gates pass green.

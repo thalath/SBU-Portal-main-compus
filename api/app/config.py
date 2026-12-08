@@ -36,6 +36,10 @@ class Config:
     COOKIE_SECURE: bool
     ACCESS_TOKEN_TTL_MINUTES: int = 15
     REFRESH_TOKEN_TTL_DAYS: int = 7
+    LOGIN_RATE_LIMIT_ENABLED: bool = True
+    LOGIN_RATE_LIMIT_MAX_ATTEMPTS: int = 10
+    LOGIN_RATE_LIMIT_WINDOW_SECONDS: int = 300
+    LOG_LEVEL: str = "INFO"
     SQLALCHEMY_ECHO: bool = False
     TESTING: bool = False
 
@@ -67,6 +71,17 @@ class Config:
             COOKIE_SECURE=cookie_secure,
             ACCESS_TOKEN_TTL_MINUTES=int(os.environ.get("ACCESS_TOKEN_TTL_MINUTES", "15")),
             REFRESH_TOKEN_TTL_DAYS=int(os.environ.get("REFRESH_TOKEN_TTL_DAYS", "7")),
+            LOGIN_RATE_LIMIT_ENABLED=_parse_bool(
+                os.environ.get("LOGIN_RATE_LIMIT_ENABLED"),
+                default=True,
+            ),
+            LOGIN_RATE_LIMIT_MAX_ATTEMPTS=int(
+                os.environ.get("LOGIN_RATE_LIMIT_MAX_ATTEMPTS", "10")
+            ),
+            LOGIN_RATE_LIMIT_WINDOW_SECONDS=int(
+                os.environ.get("LOGIN_RATE_LIMIT_WINDOW_SECONDS", "300")
+            ),
+            LOG_LEVEL=os.environ.get("LOG_LEVEL", "INFO").strip().upper() or "INFO",
             SQLALCHEMY_ECHO=_parse_bool(os.environ.get("SQLALCHEMY_ECHO"), default=False),
             TESTING=_parse_bool(os.environ.get("TESTING"), default=False),
         )

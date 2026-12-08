@@ -14,6 +14,7 @@ from app.config import Config
 from app.models.academic import Course, Faculty, Major, Section, Semester
 from app.models.campus import Campus
 from app.models.grading import Enrollment, Grade
+from app.models.holiday import Holiday
 from app.models.student import Student
 from app.models.user import User
 from app.security.tokens import hash_password
@@ -131,6 +132,72 @@ SBU_COURSES = [
         "title_kh": "មូលដ្ឋានគ្រឹះព័ត៌មានវិទ្យា",
         "title_en": "Foundations of Computing",
         "credits": Decimal("3.0"),
+    },
+]
+
+SBU_HOLIDAYS = [
+    {
+        "name_kh": "ទិវាចូលឆ្នាំសកល",
+        "name_en": "International New Year",
+        "start_date": date(2026, 1, 1),
+        "end_date": date(2026, 1, 1),
+        "category": "INTERNATIONAL",
+    },
+    {
+        "name_kh": "ទិវាជ័យជម្នះលើរបបប្រល័យពូជសាសន៍",
+        "name_en": "Victory over Genocide Day",
+        "start_date": date(2026, 1, 7),
+        "end_date": date(2026, 1, 7),
+        "category": "NATIONAL",
+    },
+    {
+        "name_kh": "ពិធីបុណ្យមាឃបូជា",
+        "name_en": "Meak Bochea Day",
+        "start_date": date(2026, 2, 2),
+        "end_date": date(2026, 2, 2),
+        "category": "BUDDHIST",
+    },
+    {
+        "name_kh": "ពិធីបុណ្យចូលឆ្នាំថ្មីប្រពៃណីជាតិ",
+        "name_en": "Khmer New Year",
+        "start_date": date(2026, 4, 14),
+        "end_date": date(2026, 4, 16),
+        "category": "NATIONAL",
+    },
+    {
+        "name_kh": "ទិវាពលកម្មអន្តរជាតិ",
+        "name_en": "International Labor Day",
+        "start_date": date(2026, 5, 1),
+        "end_date": date(2026, 5, 1),
+        "category": "INTERNATIONAL",
+    },
+    {
+        "name_kh": "ពិធីបុណ្យវិសាខបូជា",
+        "name_en": "Visak Bochea Day",
+        "start_date": date(2026, 5, 1),
+        "end_date": date(2026, 5, 1),
+        "category": "BUDDHIST",
+    },
+    {
+        "name_kh": "ពិធីបុណ្យភ្ជុំបិណ្ឌ",
+        "name_en": "Pchum Ben",
+        "start_date": date(2026, 10, 9),
+        "end_date": date(2026, 10, 11),
+        "category": "BUDDHIST",
+    },
+    {
+        "name_kh": "ទិវាបុណ្យឯករាជ្យជាតិ",
+        "name_en": "Independence Day",
+        "start_date": date(2026, 11, 9),
+        "end_date": date(2026, 11, 9),
+        "category": "NATIONAL",
+    },
+    {
+        "name_kh": "ព្រះរាជពិធីបុណ្យអុំទូក បណ្តែតប្រទីប និងសំពះព្រះខែ អកអំបុក",
+        "name_en": "Water Festival",
+        "start_date": date(2026, 11, 23),
+        "end_date": date(2026, 11, 25),
+        "category": "NATIONAL",
     },
 ]
 
@@ -536,6 +603,25 @@ def seed_grading_demo_data(
             )
 
 
+def seed_holidays(session: Session, campus: Campus) -> list[Holiday]:
+    """Idempotently seed Cambodian National, Buddhist, and International holidays."""
+    seeded: list[Holiday] = []
+    for spec in SBU_HOLIDAYS:
+        existing = session.scalar(
+            select(Holiday).where(
+                Holiday.campus_id == campus.id,
+                Holiday.name_en == spec["name_en"],
+                Holiday.start_date == spec["start_date"],
+            )
+        )
+        if existing is None:
+            existing = Holiday(campus_id=campus.id, **spec)
+            session.add(existing)
+            session.flush()
+        seeded.append(existing)
+    return seeded
+
+
 def run_seed(database_url: str | None = None) -> None:
     """Run all idempotent seed steps against the configured database."""
     config = Config.from_env()
@@ -549,6 +635,7 @@ def run_seed(database_url: str | None = None) -> None:
         with Session(engine) as session, session.begin():
             campus = seed_campuses(session)
             faculties, majors, courses = seed_faculties_and_catalog(session, campus)
+            seed_holidays(session, campus)
             if should_seed_demo:
                 users_by_email = seed_users(session, campus)
                 seed_grading_demo_data(session, campus, users_by_email, faculties, majors, courses)
@@ -558,4 +645,6 @@ def run_seed(database_url: str | None = None) -> None:
 
 if __name__ == "__main__":
     run_seed()
-    print("Seeded campus PP-MAIN, 4 SBU faculties, users, and M2 grading demo data successfully.")
+    print(
+        "Seeded campus PP-MAIN, 4 SBU faculties, Cambodian holidays, users, and demo data successfully."
+    )

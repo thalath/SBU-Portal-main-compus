@@ -2,7 +2,7 @@
 name: implement-task
 description: Implement one task from
   docs/TASKS.md end to end. Use when asked
-  to implement or continue a task (T-12).
+  to implement or continue a task.
 ---
 1. Read the task and the docs it links 
 2. Unclear? Ask with your question picker 

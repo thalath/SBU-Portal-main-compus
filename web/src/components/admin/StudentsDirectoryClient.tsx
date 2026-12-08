@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import {
+  getStudentsExportCsvUrl,
   listStudents,
   type DegreeLevel,
   type Faculty,
@@ -15,6 +16,7 @@ import {
   type StudentListResponse,
   type StudentProfile,
   type StudentType,
+  type StudentsExportFilters,
   type StudyShift,
 } from "@/lib/api-client";
 
@@ -75,6 +77,7 @@ export function StudentsDirectoryClient({
   const router = useRouter();
   const t = useTranslations("adminStudents");
   const tAcad = useTranslations("academic");
+  const tExports = useTranslations("csvExports");
 
   const [students, setStudents] = useState<StudentProfile[]>(initialData.items);
   const [total, setTotal] = useState(initialData.total);
@@ -230,6 +233,38 @@ export function StudentsDirectoryClient({
     setPageSize(nextSize);
   }
 
+  const exportCsvUrl = useMemo(() => {
+    const filters: StudentsExportFilters = {};
+    const q = searchInput.trim();
+    if (q) filters.q = q;
+    if (facultyId) filters.faculty_id = facultyId;
+    if (majorId) filters.major_id = majorId;
+    if (degreeLevel) filters.degree_level = degreeLevel;
+    const parsedGen = Number(generationInput.trim());
+    if (
+      generationInput.trim() &&
+      Number.isInteger(parsedGen) &&
+      parsedGen > 0
+    ) {
+      filters.generation = parsedGen;
+    }
+    if (studentType) filters.student_type = studentType;
+    if (foundationStatus) filters.foundation_year_status = foundationStatus;
+    if (studyShift) filters.study_shift = studyShift;
+    if (enrollmentStatus) filters.enrollment_status = enrollmentStatus;
+    return getStudentsExportCsvUrl(filters);
+  }, [
+    searchInput,
+    facultyId,
+    majorId,
+    degreeLevel,
+    generationInput,
+    studentType,
+    foundationStatus,
+    studyShift,
+    enrollmentStatus,
+  ]);
+
   const fromIdx = total === 0 ? 0 : (page - 1) * pageSize + 1;
   const toIdx = Math.min(page * pageSize, total);
 
@@ -241,12 +276,22 @@ export function StudentsDirectoryClient({
             <h1 className="text-2xl font-bold text-stone-900">{t("title")}</h1>
             <p className="mt-1 text-sm text-stone-600">{t("subtitle")}</p>
           </div>
-          <Link
-            href={`/${locale}/admin/students/new`}
-            className="rounded-lg bg-amber-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-900"
-          >
-            + {t("newStudentButton")}
-          </Link>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              href={exportCsvUrl}
+              download
+              title={tExports("exportFilteredHint")}
+              className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition-colors hover:bg-stone-100"
+            >
+              {tExports("exportStudentsCsv")}
+            </a>
+            <Link
+              href={`/${locale}/admin/students/new`}
+              className="rounded-lg bg-amber-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-amber-900"
+            >
+              + {t("newStudentButton")}
+            </Link>
+          </div>
         </div>
 
         {error && (
