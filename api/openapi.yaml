@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: SBU Academic Portal API
-  version: 0.3.0
+  version: 0.4.0
   description: >-
     REST API for Preah Sīhanouk Rāja Buddhist University
     (ពុទ្ធិកសាកលវិទ្យាល័យព្រះសីហនុរាជ) — Phnom Penh Main Campus.
@@ -918,6 +918,1285 @@ paths:
                 $ref: "#/components/schemas/ErrorResponse"
         "404":
           description: Student profile not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/faculties:
+    get:
+      operationId: listFaculties
+      summary: List campus-scoped faculties
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: is_active
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Faculties retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FacultyListResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid query parameter.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createFaculty
+      summary: Create a faculty in the current campus (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateFacultyRequest"
+      responses:
+        "201":
+          description: Faculty created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FacultyResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Faculty code already exists in this campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/faculties/{faculty_id}:
+    patch:
+      operationId: updateFaculty
+      summary: Update a faculty in the current campus (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: faculty_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateFacultyRequest"
+      responses:
+        "200":
+          description: Faculty updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FacultyResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Faculty not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Faculty code conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/majors:
+    get:
+      operationId: listMajors
+      summary: List campus-scoped majors
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: faculty_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: is_active
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Majors retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MajorListResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid query parameter.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createMajor
+      summary: Create a major under a campus faculty (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateMajorRequest"
+      responses:
+        "201":
+          description: Major created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MajorResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Parent faculty not found in this campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Major code already exists.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/majors/{major_id}:
+    patch:
+      operationId: updateMajor
+      summary: Update a major (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: major_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateMajorRequest"
+      responses:
+        "200":
+          description: Major updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MajorResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Major or parent faculty not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Major code conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/courses:
+    get:
+      operationId: listCourses
+      summary: List campus-scoped courses
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: major_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: faculty_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: is_active
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Courses retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseListResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid query parameter.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createCourse
+      summary: Create a course under a campus major (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCourseRequest"
+      responses:
+        "201":
+          description: Course created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Parent major not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Course code already exists.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/courses/{course_id}:
+    patch:
+      operationId: updateCourse
+      summary: Update a course (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: course_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateCourseRequest"
+      responses:
+        "200":
+          description: Course updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CourseResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Course or parent major not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Course code conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/semesters:
+    get:
+      operationId: listSemesters
+      summary: List campus-scoped semesters
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/SemesterStatus"
+        - name: academic_year
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Semesters retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SemesterListResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid query parameter.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createSemester
+      summary: Create a semester (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSemesterRequest"
+      responses:
+        "201":
+          description: Semester created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SemesterResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Duplicate academic_year + term_number.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/semesters/{semester_id}:
+    patch:
+      operationId: updateSemester
+      summary: Update a semester (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: semester_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSemesterRequest"
+      responses:
+        "200":
+          description: Semester updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SemesterResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Semester not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Duplicate academic_year + term_number.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/sections:
+    get:
+      operationId: listManagedSections
+      summary: List campus-scoped course sections with filters
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: semester_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: course_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: instructor_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: shift
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/StudyShift"
+        - name: grade_status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/GradeStatus"
+      responses:
+        "200":
+          description: Sections retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedSectionListResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid filter parameter.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createSection
+      summary: Create a Mon-Sat Morning/Afternoon course section (ADMIN only)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateSectionRequest"
+      responses:
+        "201":
+          description: Section created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedSectionResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Semester or course not found in this campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Duplicate section_code for semester + course.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation or schedule guard failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/sections/{section_id}:
+    patch:
+      operationId: updateSection
+      summary: Update a course section (ADMIN only; grade_status cannot be bypassed)
+      tags:
+        - Academic
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: section_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateSectionRequest"
+      responses:
+        "200":
+          description: Section updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ManagedSectionResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Section, semester, or course not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Duplicate section_code conflict.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation or schedule guard failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/students:
+    get:
+      operationId: listStudents
+      summary: Search and filter campus students with pagination (ADMIN only)
+      tags:
+        - Students
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: faculty_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: major_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: degree_level
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/DegreeLevel"
+        - name: generation
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+        - name: student_type
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/StudentType"
+        - name: foundation_year_status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/FoundationYearStatus"
+        - name: study_shift
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/StudyShift"
+        - name: enrollment_status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/StudentEnrollmentStatus"
+      responses:
+        "200":
+          description: Paginated student directory results.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentListResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid pagination or filter parameter.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createStudent
+      summary: Create a MONK_NOVICE or LAY student profile (ADMIN only, audited)
+      tags:
+        - Students
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateStudentRequest"
+      responses:
+        "201":
+          description: Student profile created and audited.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfileResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Faculty or major not found in this campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Duplicate student_code or already-linked user_id.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation or Faculty-Major linkage error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/students/{student_id}:
+    get:
+      operationId: getStudent
+      summary: Fetch a student profile by ID (ADMIN only)
+      tags:
+        - Students
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Student profile retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfileResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Student not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    patch:
+      operationId: updateStudent
+      summary: Update a student profile (ADMIN only, audited before/after diff)
+      tags:
+        - Students
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStudentRequest"
+      responses:
+        "200":
+          description: Student profile updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfileResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Student, faculty, or major not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Duplicate student_code or already-linked user_id.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation or monastic/faculty-major error.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/student/me/profile:
+    get:
+      operationId: getMyStudentProfile
+      summary: Fetch the authenticated STUDENT's own academic profile
+      tags:
+        - Students
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          description: Authenticated student profile retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentProfileResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: STUDENT role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: No student profile is linked to this user account.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/enrollments:
+    get:
+      operationId: listEnrollments
+      summary: List paginated campus enrollments with filters (ADMIN only)
+      tags:
+        - Enrollments
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: page_size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 25
+        - name: section_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: student_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: semester_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/EnrollmentStatus"
+      responses:
+        "200":
+          description: Paginated enrollments list.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnrollmentListResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid query parameter.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createEnrollment
+      summary: Enroll a student into an active section (ADMIN only, audited)
+      tags:
+        - Enrollments
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateEnrollmentRequest"
+      responses:
+        "201":
+          description: Enrollment created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CreateEnrollmentResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Section or student not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Duplicate enrollment, closed semester, or section at capacity.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CapacityErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/enrollments/{enrollment_id}:
+    patch:
+      operationId: updateEnrollment
+      summary: Transition enrollment status (ENROLLED / DROPPED / WITHDRAWN, ADMIN only, audited)
+      tags:
+        - Enrollments
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: enrollment_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateEnrollmentRequest"
+      responses:
+        "200":
+          description: Enrollment updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EnrollmentResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: ADMIN role required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Enrollment not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Cannot modify enrollments in a CLOSED semester.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Validation failed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/sections/{section_id}/roster:
+    get:
+      operationId: getSectionRoster
+      summary: Fetch section metadata and student roster (ADMIN or assigned INSTRUCTOR)
+      tags:
+        - Enrollments
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: section_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: include_dropped
+          in: query
+          required: false
+          schema:
+            type: boolean
+            default: false
+      responses:
+        "200":
+          description: Section roster retrieved.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SectionRosterResponse"
+        "401":
+          description: Authentication required.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient role or instructor not assigned to this section.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Section not found.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid query parameter.
           content:
             application/json:
               schema:
@@ -1848,3 +3127,1488 @@ components:
           $ref: "#/components/schemas/StudentSummaryProfile"
         summary:
           $ref: "#/components/schemas/AcademicSummary"
+
+    Gender:
+      type: string
+      enum:
+        - MALE
+        - FEMALE
+        - OTHER
+
+    MutableEnrollmentStatus:
+      type: string
+      enum:
+        - ENROLLED
+        - DROPPED
+        - WITHDRAWN
+
+    Faculty:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campus_id
+        - code
+        - name_kh
+        - name_en
+        - is_active
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        campus_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name_kh:
+          type: string
+        name_en:
+          type: string
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    FacultyResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - faculty
+      properties:
+        faculty:
+          $ref: "#/components/schemas/Faculty"
+
+    FacultyListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Faculty"
+        total:
+          type: integer
+
+    CreateFacultyRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - code
+        - name_kh
+        - name_en
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        name_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        is_active:
+          type: boolean
+
+    UpdateFacultyRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        name_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        is_active:
+          type: boolean
+
+    Major:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campus_id
+        - faculty_id
+        - faculty_code
+        - faculty_name_kh
+        - faculty_name_en
+        - code
+        - name_kh
+        - name_en
+        - is_active
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        campus_id:
+          type: string
+          format: uuid
+        faculty_id:
+          type: string
+          format: uuid
+        faculty_code:
+          type: string
+        faculty_name_kh:
+          type: string
+        faculty_name_en:
+          type: string
+        code:
+          type: string
+        name_kh:
+          type: string
+        name_en:
+          type: string
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    MajorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - major
+      properties:
+        major:
+          $ref: "#/components/schemas/Major"
+
+    MajorListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Major"
+        total:
+          type: integer
+
+    CreateMajorRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - faculty_id
+        - code
+        - name_kh
+        - name_en
+      properties:
+        faculty_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        name_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        is_active:
+          type: boolean
+
+    UpdateMajorRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        faculty_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        name_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        is_active:
+          type: boolean
+
+    Course:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campus_id
+        - major_id
+        - major_code
+        - major_name_kh
+        - major_name_en
+        - faculty_id
+        - faculty_code
+        - faculty_name_kh
+        - faculty_name_en
+        - course_code
+        - title_kh
+        - title_en
+        - credits
+        - is_active
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        campus_id:
+          type: string
+          format: uuid
+        major_id:
+          type: string
+          format: uuid
+        major_code:
+          type: string
+        major_name_kh:
+          type: string
+        major_name_en:
+          type: string
+        faculty_id:
+          type: string
+          format: uuid
+        faculty_code:
+          type: string
+        faculty_name_kh:
+          type: string
+        faculty_name_en:
+          type: string
+        course_code:
+          type: string
+        title_kh:
+          type: string
+        title_en:
+          type: string
+        credits:
+          type: string
+          description: Exact decimal credits formatted to 1 decimal place (e.g. "3.0").
+        is_active:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+
+    CourseResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - course
+      properties:
+        course:
+          $ref: "#/components/schemas/Course"
+
+    CourseListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Course"
+        total:
+          type: integer
+
+    CreateCourseRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - major_id
+        - course_code
+        - title_kh
+        - title_en
+        - credits
+      properties:
+        major_id:
+          type: string
+          format: uuid
+        course_code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        title_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        title_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        credits:
+          type:
+            - string
+            - number
+          description: Exact decimal credits (> 0 and <= 12.0, max 1 decimal place).
+        is_active:
+          type: boolean
+
+    UpdateCourseRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        major_id:
+          type: string
+          format: uuid
+        course_code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        title_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        title_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        credits:
+          type:
+            - string
+            - number
+        is_active:
+          type: boolean
+
+    Semester:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campus_id
+        - academic_year
+        - term_number
+        - start_date
+        - end_date
+        - grade_submission_deadline
+        - status
+        - created_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        campus_id:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+        term_number:
+          type: integer
+          enum:
+            - 1
+            - 2
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        grade_submission_deadline:
+          type: string
+          format: date-time
+        status:
+          $ref: "#/components/schemas/SemesterStatus"
+        created_at:
+          type: string
+          format: date-time
+
+    SemesterResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - semester
+      properties:
+        semester:
+          $ref: "#/components/schemas/Semester"
+
+    SemesterListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Semester"
+        total:
+          type: integer
+
+    CreateSemesterRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - academic_year
+        - term_number
+        - start_date
+        - end_date
+        - grade_submission_deadline
+      properties:
+        academic_year:
+          type: string
+        term_number:
+          type: integer
+          enum:
+            - 1
+            - 2
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        grade_submission_deadline:
+          type: string
+          format: date-time
+        status:
+          $ref: "#/components/schemas/SemesterStatus"
+
+    UpdateSemesterRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        academic_year:
+          type: string
+        term_number:
+          type: integer
+          enum:
+            - 1
+            - 2
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        grade_submission_deadline:
+          type: string
+          format: date-time
+        status:
+          $ref: "#/components/schemas/SemesterStatus"
+
+    ManagedSection:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campus_id
+        - semester_id
+        - course_id
+        - instructor_id
+        - section_code
+        - shift
+        - days_of_week
+        - start_time
+        - end_time
+        - room
+        - max_capacity
+        - grade_status
+        - enrolled_count
+        - created_at
+        - course
+        - semester
+        - instructor
+      properties:
+        id:
+          type: string
+          format: uuid
+        campus_id:
+          type: string
+          format: uuid
+        semester_id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        instructor_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        section_code:
+          type: string
+        shift:
+          $ref: "#/components/schemas/StudyShift"
+        days_of_week:
+          type: array
+          items:
+            $ref: "#/components/schemas/TeachingDay"
+        start_time:
+          type: string
+        end_time:
+          type: string
+        room:
+          type:
+            - string
+            - "null"
+        max_capacity:
+          type: integer
+        grade_status:
+          $ref: "#/components/schemas/GradeStatus"
+        enrolled_count:
+          type: integer
+        created_at:
+          type: string
+          format: date-time
+        course:
+          $ref: "#/components/schemas/SectionCourseSummary"
+        semester:
+          $ref: "#/components/schemas/SectionSemesterSummary"
+        instructor:
+          oneOf:
+            - $ref: "#/components/schemas/SectionInstructorSummary"
+            - type: "null"
+
+    ManagedSectionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - section
+      properties:
+        section:
+          $ref: "#/components/schemas/ManagedSection"
+
+    ManagedSectionListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ManagedSection"
+        total:
+          type: integer
+
+    CreateSectionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - semester_id
+        - course_id
+        - section_code
+        - shift
+        - days_of_week
+        - start_time
+        - end_time
+        - max_capacity
+      properties:
+        semester_id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        instructor_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        section_code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        shift:
+          $ref: "#/components/schemas/StudyShift"
+        days_of_week:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/TeachingDay"
+        start_time:
+          type: string
+        end_time:
+          type: string
+        room:
+          type:
+            - string
+            - "null"
+          maxLength: 64
+        max_capacity:
+          type: integer
+          minimum: 1
+
+    UpdateSectionRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        semester_id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        instructor_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        section_code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        shift:
+          $ref: "#/components/schemas/StudyShift"
+        days_of_week:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/TeachingDay"
+        start_time:
+          type: string
+        end_time:
+          type: string
+        room:
+          type:
+            - string
+            - "null"
+          maxLength: 64
+        max_capacity:
+          type: integer
+          minimum: 1
+
+    LinkedStudentUserSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - email
+        - is_active
+      properties:
+        id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        is_active:
+          type: boolean
+
+    StudentProfile:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campus_id
+        - user_id
+        - student_code
+        - full_name_kh
+        - full_name_en
+        - gender
+        - date_of_birth
+        - phone
+        - student_type
+        - monastic_title_kh
+        - monastic_title_en
+        - pagoda_name_kh
+        - pagoda_name_en
+        - pagoda_province
+        - address_kh
+        - address_en
+        - emergency_contact_name
+        - emergency_contact_phone
+        - faculty_id
+        - major_id
+        - degree_level
+        - generation
+        - study_shift
+        - foundation_year_status
+        - enrollment_status
+        - admission_date
+        - created_at
+        - updated_at
+        - faculty
+        - major
+        - user
+      properties:
+        id:
+          type: string
+          format: uuid
+        campus_id:
+          type: string
+          format: uuid
+        user_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        student_code:
+          type: string
+        full_name_kh:
+          type: string
+        full_name_en:
+          type: string
+        gender:
+          $ref: "#/components/schemas/Gender"
+        date_of_birth:
+          type:
+            - string
+            - "null"
+          format: date
+        phone:
+          type:
+            - string
+            - "null"
+        student_type:
+          $ref: "#/components/schemas/StudentType"
+        monastic_title_kh:
+          type:
+            - string
+            - "null"
+        monastic_title_en:
+          type:
+            - string
+            - "null"
+        pagoda_name_kh:
+          type:
+            - string
+            - "null"
+        pagoda_name_en:
+          type:
+            - string
+            - "null"
+        pagoda_province:
+          type:
+            - string
+            - "null"
+        address_kh:
+          type:
+            - string
+            - "null"
+        address_en:
+          type:
+            - string
+            - "null"
+        emergency_contact_name:
+          type:
+            - string
+            - "null"
+        emergency_contact_phone:
+          type:
+            - string
+            - "null"
+        faculty_id:
+          type: string
+          format: uuid
+        major_id:
+          type: string
+          format: uuid
+        degree_level:
+          $ref: "#/components/schemas/DegreeLevel"
+        generation:
+          type: integer
+        study_shift:
+          $ref: "#/components/schemas/StudyShift"
+        foundation_year_status:
+          $ref: "#/components/schemas/FoundationYearStatus"
+        enrollment_status:
+          $ref: "#/components/schemas/StudentEnrollmentStatus"
+        admission_date:
+          type:
+            - string
+            - "null"
+          format: date
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        faculty:
+          $ref: "#/components/schemas/AcademicUnitSummary"
+        major:
+          $ref: "#/components/schemas/AcademicUnitSummary"
+        user:
+          oneOf:
+            - $ref: "#/components/schemas/LinkedStudentUserSummary"
+            - type: "null"
+
+    StudentProfileResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - student
+      properties:
+        student:
+          $ref: "#/components/schemas/StudentProfile"
+
+    StudentListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+        - page
+        - page_size
+        - total_pages
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/StudentProfile"
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        total_pages:
+          type: integer
+
+    CreateStudentRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - student_code
+        - full_name_kh
+        - full_name_en
+        - gender
+        - student_type
+        - faculty_id
+        - major_id
+        - degree_level
+        - generation
+        - study_shift
+      properties:
+        student_code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        user_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        full_name_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        full_name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        gender:
+          $ref: "#/components/schemas/Gender"
+        date_of_birth:
+          type:
+            - string
+            - "null"
+          format: date
+        phone:
+          type:
+            - string
+            - "null"
+          maxLength: 32
+        student_type:
+          $ref: "#/components/schemas/StudentType"
+        monastic_title_kh:
+          type:
+            - string
+            - "null"
+          maxLength: 128
+        monastic_title_en:
+          type:
+            - string
+            - "null"
+          maxLength: 128
+        pagoda_name_kh:
+          type:
+            - string
+            - "null"
+          maxLength: 255
+        pagoda_name_en:
+          type:
+            - string
+            - "null"
+          maxLength: 255
+        pagoda_province:
+          type:
+            - string
+            - "null"
+          maxLength: 128
+        address_kh:
+          type:
+            - string
+            - "null"
+        address_en:
+          type:
+            - string
+            - "null"
+        emergency_contact_name:
+          type:
+            - string
+            - "null"
+          maxLength: 255
+        emergency_contact_phone:
+          type:
+            - string
+            - "null"
+          maxLength: 32
+        faculty_id:
+          type: string
+          format: uuid
+        major_id:
+          type: string
+          format: uuid
+        degree_level:
+          $ref: "#/components/schemas/DegreeLevel"
+        generation:
+          type: integer
+          minimum: 1
+        study_shift:
+          $ref: "#/components/schemas/StudyShift"
+        foundation_year_status:
+          $ref: "#/components/schemas/FoundationYearStatus"
+        enrollment_status:
+          $ref: "#/components/schemas/StudentEnrollmentStatus"
+        admission_date:
+          type:
+            - string
+            - "null"
+          format: date
+
+    UpdateStudentRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        student_code:
+          type: string
+          minLength: 1
+          maxLength: 32
+        user_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        full_name_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        full_name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        gender:
+          $ref: "#/components/schemas/Gender"
+        date_of_birth:
+          type:
+            - string
+            - "null"
+          format: date
+        phone:
+          type:
+            - string
+            - "null"
+          maxLength: 32
+        student_type:
+          $ref: "#/components/schemas/StudentType"
+        monastic_title_kh:
+          type:
+            - string
+            - "null"
+          maxLength: 128
+        monastic_title_en:
+          type:
+            - string
+            - "null"
+          maxLength: 128
+        pagoda_name_kh:
+          type:
+            - string
+            - "null"
+          maxLength: 255
+        pagoda_name_en:
+          type:
+            - string
+            - "null"
+          maxLength: 255
+        pagoda_province:
+          type:
+            - string
+            - "null"
+          maxLength: 128
+        address_kh:
+          type:
+            - string
+            - "null"
+        address_en:
+          type:
+            - string
+            - "null"
+        emergency_contact_name:
+          type:
+            - string
+            - "null"
+          maxLength: 255
+        emergency_contact_phone:
+          type:
+            - string
+            - "null"
+          maxLength: 32
+        faculty_id:
+          type: string
+          format: uuid
+        major_id:
+          type: string
+          format: uuid
+        degree_level:
+          $ref: "#/components/schemas/DegreeLevel"
+        generation:
+          type: integer
+          minimum: 1
+        study_shift:
+          $ref: "#/components/schemas/StudyShift"
+        foundation_year_status:
+          $ref: "#/components/schemas/FoundationYearStatus"
+        enrollment_status:
+          $ref: "#/components/schemas/StudentEnrollmentStatus"
+        admission_date:
+          type:
+            - string
+            - "null"
+          format: date
+
+    EnrollmentStudentSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - student_code
+        - full_name_kh
+        - full_name_en
+        - student_type
+        - monastic_title_kh
+        - monastic_title_en
+        - pagoda_name_kh
+        - pagoda_name_en
+        - study_shift
+        - enrollment_status
+      properties:
+        id:
+          type: string
+          format: uuid
+        student_code:
+          type: string
+        full_name_kh:
+          type: string
+        full_name_en:
+          type: string
+        student_type:
+          $ref: "#/components/schemas/StudentType"
+        monastic_title_kh:
+          type:
+            - string
+            - "null"
+        monastic_title_en:
+          type:
+            - string
+            - "null"
+        pagoda_name_kh:
+          type:
+            - string
+            - "null"
+        pagoda_name_en:
+          type:
+            - string
+            - "null"
+        study_shift:
+          $ref: "#/components/schemas/StudyShift"
+        enrollment_status:
+          $ref: "#/components/schemas/StudentEnrollmentStatus"
+
+    EnrollmentSemesterSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - academic_year
+        - term_number
+        - status
+      properties:
+        id:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+        term_number:
+          type: integer
+          enum:
+            - 1
+            - 2
+        status:
+          $ref: "#/components/schemas/SemesterStatus"
+
+    EnrollmentSectionSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - section_code
+        - shift
+        - days_of_week
+        - start_time
+        - end_time
+        - room
+        - max_capacity
+        - grade_status
+        - course
+        - semester
+      properties:
+        id:
+          type: string
+          format: uuid
+        section_code:
+          type: string
+        shift:
+          $ref: "#/components/schemas/StudyShift"
+        days_of_week:
+          type: array
+          items:
+            $ref: "#/components/schemas/TeachingDay"
+        start_time:
+          type: string
+        end_time:
+          type: string
+        room:
+          type:
+            - string
+            - "null"
+        max_capacity:
+          type: integer
+        grade_status:
+          $ref: "#/components/schemas/GradeStatus"
+        course:
+          $ref: "#/components/schemas/SectionCourseSummary"
+        semester:
+          $ref: "#/components/schemas/EnrollmentSemesterSummary"
+
+    EnrollmentItem:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campus_id
+        - section_id
+        - student_id
+        - status
+        - enrolled_at
+        - dropped_at
+        - created_by
+        - student
+        - section
+      properties:
+        id:
+          type: string
+          format: uuid
+        campus_id:
+          type: string
+          format: uuid
+        section_id:
+          type: string
+          format: uuid
+        student_id:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/EnrollmentStatus"
+        enrolled_at:
+          type: string
+          format: date-time
+        dropped_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        created_by:
+          type:
+            - string
+            - "null"
+          format: uuid
+        student:
+          $ref: "#/components/schemas/EnrollmentStudentSummary"
+        section:
+          $ref: "#/components/schemas/EnrollmentSectionSummary"
+
+    EnrollmentResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - enrollment
+      properties:
+        enrollment:
+          $ref: "#/components/schemas/EnrollmentItem"
+
+    CreateEnrollmentResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - enrollment
+        - capacity_warning
+      properties:
+        enrollment:
+          $ref: "#/components/schemas/EnrollmentItem"
+        capacity_warning:
+          type: boolean
+
+    EnrollmentListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+        - page
+        - page_size
+        - total_pages
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/EnrollmentItem"
+        total:
+          type: integer
+        page:
+          type: integer
+        page_size:
+          type: integer
+        total_pages:
+          type: integer
+
+    CreateEnrollmentRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - section_id
+        - student_id
+      properties:
+        section_id:
+          type: string
+          format: uuid
+        student_id:
+          type: string
+          format: uuid
+        override_capacity:
+          type: boolean
+
+    UpdateEnrollmentRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+      properties:
+        status:
+          $ref: "#/components/schemas/MutableEnrollmentStatus"
+
+    CapacityErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+        enrolled_count:
+          type: integer
+        max_capacity:
+          type: integer
+
+    RosterSectionHeader:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - section_code
+        - shift
+        - days_of_week
+        - start_time
+        - end_time
+        - room
+        - max_capacity
+        - grade_status
+        - enrolled_count
+        - course
+        - semester
+        - instructor
+      properties:
+        id:
+          type: string
+          format: uuid
+        section_code:
+          type: string
+        shift:
+          $ref: "#/components/schemas/StudyShift"
+        days_of_week:
+          type: array
+          items:
+            $ref: "#/components/schemas/TeachingDay"
+        start_time:
+          type: string
+        end_time:
+          type: string
+        room:
+          type:
+            - string
+            - "null"
+        max_capacity:
+          type: integer
+        grade_status:
+          $ref: "#/components/schemas/GradeStatus"
+        enrolled_count:
+          type: integer
+        course:
+          $ref: "#/components/schemas/SectionCourseSummary"
+        semester:
+          $ref: "#/components/schemas/EnrollmentSemesterSummary"
+        instructor:
+          oneOf:
+            - $ref: "#/components/schemas/SectionInstructorSummary"
+            - type: "null"
+
+    RosterStudentDetail:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - student_code
+        - full_name_kh
+        - full_name_en
+        - gender
+        - phone
+        - student_type
+        - monastic_title_kh
+        - monastic_title_en
+        - pagoda_name_kh
+        - pagoda_name_en
+        - pagoda_province
+        - degree_level
+        - generation
+        - study_shift
+        - foundation_year_status
+        - enrollment_status
+        - faculty
+        - major
+      properties:
+        id:
+          type: string
+          format: uuid
+        student_code:
+          type: string
+        full_name_kh:
+          type: string
+        full_name_en:
+          type: string
+        gender:
+          $ref: "#/components/schemas/Gender"
+        phone:
+          type:
+            - string
+            - "null"
+        student_type:
+          $ref: "#/components/schemas/StudentType"
+        monastic_title_kh:
+          type:
+            - string
+            - "null"
+        monastic_title_en:
+          type:
+            - string
+            - "null"
+        pagoda_name_kh:
+          type:
+            - string
+            - "null"
+        pagoda_name_en:
+          type:
+            - string
+            - "null"
+        pagoda_province:
+          type:
+            - string
+            - "null"
+        degree_level:
+          $ref: "#/components/schemas/DegreeLevel"
+        generation:
+          type: integer
+        study_shift:
+          $ref: "#/components/schemas/StudyShift"
+        foundation_year_status:
+          $ref: "#/components/schemas/FoundationYearStatus"
+        enrollment_status:
+          $ref: "#/components/schemas/StudentEnrollmentStatus"
+        faculty:
+          $ref: "#/components/schemas/AcademicUnitSummary"
+        major:
+          $ref: "#/components/schemas/AcademicUnitSummary"
+
+    RosterEntry:
+      type: object
+      additionalProperties: false
+      required:
+        - enrollment_id
+        - status
+        - enrolled_at
+        - dropped_at
+        - student
+      properties:
+        enrollment_id:
+          type: string
+          format: uuid
+        status:
+          $ref: "#/components/schemas/EnrollmentStatus"
+        enrolled_at:
+          type: string
+          format: date-time
+        dropped_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        student:
+          $ref: "#/components/schemas/RosterStudentDetail"
+
+    SectionRosterResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - section
+        - roster
+        - total
+      properties:
+        section:
+          $ref: "#/components/schemas/RosterSectionHeader"
+        roster:
+          type: array
+          items:
+            $ref: "#/components/schemas/RosterEntry"
+        total:
+          type: integer

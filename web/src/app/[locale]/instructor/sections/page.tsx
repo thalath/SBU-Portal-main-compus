@@ -53,6 +53,7 @@ export default async function InstructorSectionsPage({
   const user = await requireServerUser(locale, ["INSTRUCTOR"]);
   const t = await getTranslations("instructorGrades");
   const tAcademic = await getTranslations("academic");
+  const tRoster = await getTranslations("sectionRoster");
 
   const rawStatus = resolvedSearch.grade_status?.toUpperCase() ?? "";
   const activeStatus: GradeStatus | undefined = VALID_STATUSES.includes(
@@ -227,7 +228,13 @@ export default async function InstructorSectionsPage({
                     </dl>
                   </div>
 
-                  <div className="mt-4 flex justify-end border-t border-stone-200/80 pt-3">
+                  <div className="mt-4 flex flex-wrap justify-end gap-2 border-t border-stone-200/80 pt-3">
+                    <Link
+                      href={`/${locale}/instructor/sections/${section.id}/roster`}
+                      className="inline-flex items-center rounded-lg border border-amber-300 bg-amber-50 px-3.5 py-2 text-sm font-medium text-amber-900 transition-colors hover:bg-amber-100"
+                    >
+                      {tRoster("viewRoster")}
+                    </Link>
                     <Link
                       href={`/${locale}/instructor/sections/${section.id}/grades`}
                       className="inline-flex items-center rounded-lg bg-amber-800 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-amber-900"

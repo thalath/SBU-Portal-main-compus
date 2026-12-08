@@ -1,9 +1,9 @@
-# Tasks: SBU Academic Portal (`M0`–`M2`)
+# Tasks: SBU Academic Portal (`M0`–`M4`)
 
-**Milestones:** [PLAN M0 — Walking Skeleton](./PLAN.md#m0--walking-skeleton-week-1--days-14) (Complete) · [PLAN M1 — Auth, RBAC, Bilingual Preferences & Immutable Audit Spine](./PLAN.md#m1--auth-rbac-bilingual-preferences--immutable-audit-spine-week-2) (Complete) · [PLAN M2 — Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34)  
-**Scope:** M0 (complete) + M1 (complete) + M2 (Grading Workflow, 4.0 GPA Retakes & WeasyPrint Khmer PDF Transcripts)  
+**Milestones:** [PLAN M0 — Walking Skeleton](./PLAN.md#m0--walking-skeleton-week-1--days-14) (Complete) · [PLAN M1 — Auth, RBAC, Bilingual Preferences & Immutable Audit Spine](./PLAN.md#m1--auth-rbac-bilingual-preferences--immutable-audit-spine-week-2) (Complete) · [PLAN M2 — Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34) (Complete) · [PLAN M3 — SBU Academic Catalog, Monastic/Lay Student Profiles & Registrar Enrollments](./PLAN.md#m3--sbu-academic-catalog-monasticlay-student-profiles--registrar-enrollments-week-5) (Complete) · [PLAN M4 — CSV Bulk Import with Dry-Run Validation](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)  
+**Scope:** M0 (complete) + M1 (complete) + M2 (complete) + M3 (complete) + M4 (CSV Bulk Import with Dry-Run Validation, Bilingual Error Reports & 5,000-Row Atomic Commits)  
 **Locked Choices:** Plain Flask + `pip` + `requirements.txt` + manual `api/openapi.yaml` · GitHub Actions CI · Managed Docker PaaS (Render / Railway / Fly.io)  
-**Total Estimate:** M0 ~8.25h (9 tasks · complete) · M1 ~8.5h (9 tasks · complete) · M2 ~10.5h (11 tasks · 45–60 min each)
+**Total Estimate:** M0 ~8.25h (9 tasks · complete) · M1 ~8.5h (9 tasks · complete) · M2 ~10.5h (11 tasks · complete) · M3 ~11.5h (12 tasks · complete) · M4 ~8.5h (9 tasks · 45–60 min each)
 
 ---
 
@@ -237,7 +237,7 @@
 
 ---
 
-## M2 — Riskiest Flow: Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript
+## M2 — Riskiest Flow: Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript (Complete)
 
 **Milestone:** [PLAN M2 — Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript (Weeks 3–4)](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34)  
 **PRD Coverage:** `FR-07` (Grading Workflow & 4.0 GPA Retake Engine), `FR-08` (Printable Bilingual Khmer/English PDF Unofficial Transcripts)  
@@ -387,3 +387,300 @@
 
 ### M2 Milestone Exit Demo
 > **Demo:** Instructor enters grades for a seeded section and clicks **Submit** (confirming the Student still sees no unpublished grades); Admin clicks **Publish & Lock**; Student opens `/km/student/grades`, verifies the retaken course (`F` → `B+`) replaced the earlier attempt while `W` is excluded from GPA, and downloads a properly shaped bilingual Khmer/English PDF unofficial transcript; Admin executes a post-lock grade override with a mandatory reason and confirms the transcript GPA updates and the before/after diff is recorded in `audit_logs`.
+
+---
+
+## M3 — SBU Academic Catalog, Monastic/Lay Student Profiles & Registrar Enrollments (Complete)
+
+**Milestone:** [PLAN M3 — SBU Academic Catalog, Monastic/Lay Student Profiles & Registrar Enrollments (Week 5)](./PLAN.md#m3--sbu-academic-catalog-monasticlay-student-profiles--registrar-enrollments-week-5)  
+**PRD Coverage:** `FR-03` (Student Directory & Monastic/Lay Profiles), `FR-04a/b` (Academic Catalog, Semesters & Mon–Sat Sections), `FR-05` (Registrar-Managed Enrollments & Rosters)  
+**New Dependencies:** None required by default (uses existing SQLAlchemy, Pydantic, Zod, Next.js App Router, and Tailwind CSS; if `@tanstack/react-table` is desired for `M3-T10`, ask before adding to `web/package.json`)
+
+---
+
+### [x] M3-T1: Migration `0004_student_search_indexes` (`pg_trgm` GIN & Facet Indexes)
+- **Estimate:** 45 min
+- **Files (3):** `api/migrations/versions/0004_student_search_indexes.py`, `api/app/models/student.py`, `api/tests/test_student_search_indexes.py`
+- **Links:** [PRD FR-03](./PRD.md#fr-03-student-directory--academic-profile-management) · [DESIGN §4.1](./DESIGN.md#41-conventions) · [PLAN M3](./PLAN.md#m3--sbu-academic-catalog-monasticlay-student-profiles--registrar-enrollments-week-5)
+- **Work:**
+  - Add PostgreSQL 18 `pg_trgm` GIN indexes (`gin_trgm_ops`) on `students(full_name_kh)`, `students(full_name_en)`, and `students(student_code)` for fast partial-match Khmer & English lookups.
+  - Add composite B-tree facet indexes on `students(campus_id, faculty_id, major_id, enrollment_status)` and `students(campus_id, student_type, degree_level, generation, study_shift)` in both `api/app/models/student.py` (`__table_args__`) and migration `0004_student_search_indexes.py` so `alembic check` stays zero-drift.
+  - Write `api/tests/test_student_search_indexes.py` verifying all indexes exist in `pg_indexes` and Khmer substring search returns matching students cleanly.
+- **Done when:** `docker compose exec api sh -c "alembic upgrade head && alembic check && pytest tests/test_student_search_indexes.py"` exits `0`.
+
+---
+
+### [x] M3-T2: Academic Catalog CRUD API (`Faculties`, `Majors`, `Courses`) & Tests
+- **Estimate:** 60 min
+- **Files (5):** `api/app/schemas/academic.py`, `api/app/blueprints/academic.py`, `api/app/blueprints/__init__.py`, `api/app/__init__.py`, `api/tests/test_academic_catalog_api.py`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [DESIGN §2](./DESIGN.md#2-requirement-traceability-matrix-prd--screen--api--data)
+- **Work:**
+  - Implement Pydantic v2 schemas in `api/app/schemas/academic.py` validating paired `*_kh`/`*_en` fields, code normalization, and exact `Decimal` course credits (`> 0` and `<= 12.0`).
+  - Implement `campus_id`-scoped endpoints in `academic_bp` (`/api/v1`):
+    - `GET/POST/PATCH /api/v1/faculties`
+    - `GET/POST/PATCH /api/v1/majors` (filterable by `faculty_id`, validating parent faculty belongs to campus)
+    - `GET/POST/PATCH /api/v1/courses` (filterable by `major_id`, `faculty_id`, `q`, `is_active`)
+  - Enforce `ADMIN` role on create/update (`403` for `INSTRUCTOR`/`STUDENT`), unique code conflicts (`409`), and register `academic_bp` in `api/app/__init__.py`.
+  - Write `api/tests/test_academic_catalog_api.py` covering CRUD, duplicate codes (`409`), credit bounds (`422`), Khmer Unicode storage, and RBAC.
+- **Done when:** `docker compose exec api pytest tests/test_academic_catalog_api.py` passes green.
+
+---
+
+### [x] M3-T3: Semesters & Mon–Sat Sections CRUD API (Schedule Guards) & Tests
+- **Estimate:** 60 min
+- **Files (4):** `api/app/schemas/academic.py`, `api/app/services/academic_service.py`, `api/app/blueprints/academic.py`, `api/tests/test_semesters_sections_api.py`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [DESIGN §4.2](./DESIGN.md#42-core-tables--key-constraints) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Implement `GET/POST/PATCH /api/v1/semesters` (`ADMIN` writes; validates `term_number IN (1, 2)`, `end_date >= start_date`, unique `(campus_id, academic_year, term_number)`, status `UPCOMING`/`ACTIVE`/`CLOSED`).
+  - Implement `GET/POST/PATCH /api/v1/sections` (`ADMIN` writes; filterable by `semester_id`, `course_id`, `instructor_id`, `shift`, `grade_status`) enforcing SBU academic rules:
+    - `shift` strictly `MORNING` or `AFTERNOON`.
+    - `days_of_week` non-empty unique subset of `MON`–`SAT` (never `SUN`).
+    - `end_time > start_time` and `max_capacity > 0`.
+    - Optional `instructor_id` must belong to an active `INSTRUCTOR` in the same `campus_id`.
+  - Write `api/tests/test_semesters_sections_api.py` verifying Sunday-schedule rejection (`422`), invalid shift rejection (`422`), time-range validation, duplicate section code (`409`), and RBAC.
+- **Done when:** `docker compose exec api pytest tests/test_semesters_sections_api.py` passes green.
+
+---
+
+### [x] M3-T4: Student Directory, Monastic/Lay Profiles & Search API (`/students`, `/student/me/profile`)
+- **Estimate:** 60 min
+- **Files (5):** `api/app/schemas/students.py`, `api/app/services/student_service.py`, `api/app/blueprints/students.py`, `api/app/__init__.py`, `api/tests/test_students_api.py`
+- **Links:** [PRD FR-03](./PRD.md#fr-03-student-directory--academic-profile-management) · [PRD FR-10](./PRD.md#fr-10-automated-audit-log) · [DESIGN §5.1](./DESIGN.md#51-authentication--rbac-enforcement)
+- **Work:**
+  - Implement Pydantic schemas in `api/app/schemas/students.py` covering `MONK_NOVICE` (monastic title + pagoda name/province) and `LAY` (Khmer/English address) profile attributes, Faculty → Major linkage, `degree_level`, `generation`, `study_shift`, `foundation_year_status`, and `enrollment_status`.
+  - Implement `student_service.py` & `students_bp`:
+    - `GET /api/v1/students` (`ADMIN`): paginated (`page`, `page_size` max 100) + Khmer/English/code partial search (`q`) + 8 facet filters (`faculty_id`, `major_id`, `degree_level`, `generation`, `student_type`, `foundation_year_status`, `study_shift`, `enrollment_status`).
+    - `POST /api/v1/students` (`ADMIN`): validates `major.faculty_id == faculty_id`, optional unique `user_id` link (`STUDENT` role in same campus), writes `STUDENT_CREATED` to `audit_logs`.
+    - `GET /api/v1/students/{id}` & `PATCH /api/v1/students/{id}` (`ADMIN`): updates student profile and records `STUDENT_UPDATED` before/after JSON diff in `audit_logs`.
+    - `GET /api/v1/student/me/profile` (`STUDENT`): strictly resolved from `students.user_id == current_user.id`.
+  - Write `api/tests/test_students_api.py` verifying Khmer substring search, multi-facet filtering, pagination, Monk vs Lay CRUD, cross-role RBAC, and `audit_logs` records.
+- **Done when:** `docker compose exec api pytest tests/test_students_api.py` passes green.
+
+---
+
+### [x] M3-T5: Registrar Enrollments & Section Roster API (`/enrollments`, `/sections/{id}/roster`)
+- **Estimate:** 60 min
+- **Files (5):** `api/app/schemas/enrollments.py`, `api/app/services/enrollment_service.py`, `api/app/blueprints/enrollments.py`, `api/app/__init__.py`, `api/tests/test_enrollments_api.py`
+- **Links:** [PRD FR-05](./PRD.md#fr-05-registrar-managed-course-enrollments) · [PRD FR-10](./PRD.md#fr-10-automated-audit-log) · [DESIGN §2](./DESIGN.md#2-requirement-traceability-matrix-prd--screen--api--data)
+- **Work:**
+  - Implement `enrollment_service.py` & `enrollments_bp`:
+    - `GET /api/v1/enrollments` (`ADMIN`): paginated & filterable by `section_id`, `student_id`, `semester_id`, `status`.
+    - `POST /api/v1/enrollments` (`ADMIN`): prevents duplicate `(section_id, student_id)` (`409`), rejects `CLOSED` semesters (`409`), checks section `max_capacity` (returning `409` with `error: "section_at_capacity"` unless `override_capacity: true`, and surfacing `capacity_warning: true` in the response when over-enrolled), and writes `ENROLLMENT_CREATED` to `audit_logs`.
+    - `PATCH /api/v1/enrollments/{id}` (`ADMIN`): transitions `status` (`ENROLLED`/`DROPPED`/`WITHDRAWN`), sets `dropped_at` when dropped, and writes `ENROLLMENT_UPDATED` before/after diff to `audit_logs`.
+    - `GET /api/v1/sections/{id}/roster` (`ADMIN` or assigned `INSTRUCTOR`): returns section metadata + enrolled student profiles (including `MONK_NOVICE` monastic title & pagoda for instructors).
+  - Write `api/tests/test_enrollments_api.py` covering duplicate guard, closed-semester guard, capacity warning/override, drop/withdraw audit trail, and cross-instructor `403`.
+- **Done when:** `docker compose exec api pytest tests/test_enrollments_api.py` passes green.
+
+---
+
+### [x] M3-T6: OpenAPI 3.1 Spec Sync, Regenerated Web Types & Typed M3 Client
+- **Estimate:** 55 min
+- **Files (3):** `api/openapi.yaml`, `web/src/lib/api-types.d.ts`, `web/src/lib/api-client.ts`
+- **Links:** [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Bump `api/openapi.yaml` to `0.4.0` and document all M3 catalog (`/faculties`, `/majors`, `/courses`), `/semesters`, `/sections`, `/students`, `/student/me/profile`, `/enrollments`, and `/sections/{id}/roster` endpoints & schemas.
+  - Regenerate `web/src/lib/api-types.d.ts` via `npm --prefix web run gen:api-types`.
+  - Add typed M3 client helpers and exported types in `web/src/lib/api-client.ts`.
+- **Done when:** `npm --prefix web run gen:api-types && npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [x] M3-T7: Bilingual M3 Dictionary Parity (`en.json` / `km.json`) & Role Navigation Updates
+- **Estimate:** 50 min
+- **Files (3):** `web/messages/en.json`, `web/messages/km.json`, `web/src/components/AppShell.tsx`
+- **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Add 100%-matched English and Khmer translation keys for Academic Catalog (`faculties`, `majors`, `courses`), Semesters & Sections, Student Directory & Monastic/Lay Profile Form, Enrollments & Section Rosters, and Student Profile view.
+  - Wire M3 navigation links into `AppShell.tsx`: Admin → `Students` (`/[locale]/admin/students`), `Academic` (`/[locale]/admin/academic/faculties`), `Semesters` (`/[locale]/admin/semesters`), `Sections` (`/[locale]/admin/sections`), `Enrollments` (`/[locale]/admin/enrollments`); Student → `Profile` (`/[locale]/student/profile`).
+- **Done when:** EN/KM key & placeholder parity script reports `0` mismatches and `npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [x] M3-T8: Admin Academic Catalog UI (`/[locale]/admin/academic/{faculties,majors,courses}`)
+- **Estimate:** 60 min
+- **Files (5):** `web/src/app/[locale]/admin/academic/faculties/page.tsx`, `web/src/app/[locale]/admin/academic/majors/page.tsx`, `web/src/app/[locale]/admin/academic/courses/page.tsx`, `web/src/components/admin/AcademicCatalogClient.tsx`, `web/src/components/admin/AcademicSubNav.tsx`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Build bilingual tabbed Admin Academic Catalog routes for Faculties, Majors (filtered/linked by Faculty), and Courses (filtered/linked by Major with decimal credits `0.5`–`12.0`), with Zod-validated create/edit modals and active status toggles.
+- **Done when:** `admin@sbu.edu.kh` can create and edit faculties, majors, and courses in `/en` or `/km`, and `npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [x] M3-T9: Admin Semesters & Mon–Sat Sections Management UI (`/[locale]/admin/semesters`, `/[locale]/admin/sections`)
+- **Estimate:** 60 min
+- **Files (4):** `web/src/app/[locale]/admin/semesters/page.tsx`, `web/src/app/[locale]/admin/sections/page.tsx`, `web/src/components/admin/SemestersClient.tsx`, `web/src/components/admin/SectionsClient.tsx`
+- **Links:** [PRD FR-04](./PRD.md#fr-04-academic-catalog-semesters-sections--holiday-calendar) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Build `/[locale]/admin/semesters` with Zod-validated create/edit modal (academic year, Term 1/2, start/end dates, grade submission deadline, status `UPCOMING`/`ACTIVE`/`CLOSED`).
+  - Build `/[locale]/admin/sections` with filters and create/edit modal (semester, course, active instructor selector, `MORNING`/`AFTERNOON` shift, Mon–Sat day-of-week selector — Sunday excluded, start/end time, room, max capacity) plus direct link to `/[locale]/admin/sections/[id]/roster`.
+- **Done when:** `admin@sbu.edu.kh` can create an active semester and a Morning Mon–Wed–Fri section in `/en` or `/km`, and `npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [x] M3-T10: Admin Student Directory & Multi-Facet Search UI (`/[locale]/admin/students`)
+- **Estimate:** 60 min
+- **Files (2):** `web/src/app/[locale]/admin/students/page.tsx`, `web/src/components/admin/StudentsDirectoryClient.tsx`
+- **Links:** [PRD FR-03](./PRD.md#fr-03-student-directory--academic-profile-management) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Build server-paginated `/[locale]/admin/students` (25/50/100 rows per page) with live Khmer/English/code search and all 8 facet filters (Faculty, Major, Degree Level, Generation, Monk/Novice vs. Lay, Foundation Year Status, Study Shift, Enrollment Status), monastic/lay badges, and navigation to **New Student** (`/admin/students/new`) and student detail/edit (`/admin/students/[id]`).
+- **Done when:** `admin@sbu.edu.kh` can search by Khmer or English substring, filter by `MONK_NOVICE`/`LAY` and academic facets, paginate cleanly, and `npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### [x] M3-T11: Admin Student Create/Edit & Academic Profile Detail UI (`/[locale]/admin/students/new`, `/[locale]/admin/students/[id]`)
+- **Estimate:** 60 min
+- **Files (3):** `web/src/app/[locale]/admin/students/new/page.tsx`, `web/src/app/[locale]/admin/students/[id]/page.tsx`, `web/src/components/admin/StudentFormClient.tsx`
+- **Links:** [PRD FR-03](./PRD.md#fr-03-student-directory--academic-profile-management) · [PRD FR-08](./PRD.md#fr-08-printable-bilingual-pdf-unofficial-transcripts) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Build Zod-validated bilingual Student Create & Edit form dynamically toggling Monastic fields (*ព្រះភិក្ខុ/សាមណេរ* monastic title, pagoda name, pagoda province) vs. Lay address fields based on `student_type`, cascading Faculty → Major picker, Foundation Year status, and optional user account link.
+  - On `/[locale]/admin/students/[id]`, include an Academic Summary preview card (published GPA/credits) and one-click **Download Unofficial PDF Transcript** link (`/api/v1/students/{id}/transcript.pdf`).
+- **Done when:** `admin@sbu.edu.kh` can create a `MONK_NOVICE` student profile with pagoda affiliation, edit an existing student, and download their PDF transcript, with `npm --prefix web run typecheck && npm --prefix web run lint` exiting `0`.
+
+---
+
+### [x] M3-T12: Registrar Enrollments, Section Rosters, Student Profile UI & M3 Exit Demo
+- **Estimate:** 60 min
+- **Files (5):** `web/src/app/[locale]/admin/enrollments/page.tsx`, `web/src/components/admin/EnrollmentsClient.tsx`, `web/src/app/[locale]/admin/sections/[id]/roster/page.tsx`, `web/src/app/[locale]/instructor/sections/[id]/roster/page.tsx`, `web/src/app/[locale]/student/profile/page.tsx`
+- **Links:** [PRD FR-03](./PRD.md#fr-03-student-directory--academic-profile-management) · [PRD FR-05](./PRD.md#fr-05-registrar-managed-course-enrollments) · [PLAN M3 Demo](./PLAN.md#m3--sbu-academic-catalog-monasticlay-student-profiles--registrar-enrollments-week-5)
+- **Work:**
+  - Build `/[locale]/admin/enrollments` allowing Admins to enroll students into active sections (surfacing capacity warning with explicit over-capacity confirmation checkbox), filter enrollments, and drop/withdraw enrollments.
+  - Build `/[locale]/admin/sections/[id]/roster` and `/[locale]/instructor/sections/[id]/roster` (plus add a roster link on `/[locale]/instructor/sections`) showing section schedule + enrolled monastic/lay student roster.
+  - Build mobile-first `/[locale]/student/profile` displaying the authenticated student's bilingual profile, monastic title & pagoda (when `MONK_NOVICE`), Faculty/Major, study shift, and Foundation Year status badge.
+  - Run full verification (`gen:api-types`, `typecheck`, `lint`, `docker compose up -d --build`, `docker compose exec api pytest -v`) and execute the full **M3 Exit Demo** end-to-end.
+- **Done when:** Admin creates a new course under the Faculty of Pali-Sanskrit & Foreign Languages → opens a Morning Mon–Wed–Fri section → creates a Monk student profile (*ព្រះភិក្ខុ* with pagoda affiliation and Foundation Year in progress) → enrolls them into the section → searches for them using Khmer text → confirms they appear immediately on the Instructor's roster and can view their bilingual profile on `/km/student/profile`, with all backend & frontend checks green.
+
+---
+
+### M3 Milestone Exit Demo
+> **Demo:** Admin creates a new course under the Faculty of Pali-Sanskrit & Foreign Languages, opens a Morning Mon–Wed–Fri section, creates a Monk student profile (*ព្រះភិក្ខុ* with pagoda affiliation and Foundation Year in progress), enrolls them into the section, searches for them using Khmer text, and verifies they appear immediately on the Instructor's roster and can view their own bilingual profile on mobile.
+
+---
+
+## M4 — 2nd Riskiest Flow: CSV Bulk Import with Dry-Run Validation
+
+**Milestone:** [PLAN M4 — 2nd Riskiest Flow: CSV Bulk Import with Dry-Run Validation (Week 6)](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)  
+**PRD Coverage:** `FR-06` (CSV Bulk Import: Students, Courses, Enrollments — UTF-8 BOM Excel Khmer parsing, Dry-Run staging, Row-Level Error Report CSV, All-or-Nothing / Valid-Only atomic commits, <15s for 5,000 rows), `FR-10` (Batched `CSV_IMPORT_COMMITTED` Audit Entry)  
+**New Dependencies:** None (uses Python stdlib `csv`/`unicodedata`/`io`, Pydantic v2, SQLAlchemy 2.x bulk inserts, Next.js App Router, Zod, and Tailwind CSS)
+
+---
+
+### M4-T1: `CsvImportJob` ORM Model, Migration `0005_csv_import_jobs` & Constraint Tests
+- **Estimate:** 45 min
+- **Files (4):** `api/app/models/csv_import.py`, `api/app/models/__init__.py`, `api/migrations/versions/0005_csv_import_jobs.py`, `api/tests/test_csv_import_model.py`
+- **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [DESIGN §4.2](./DESIGN.md#42-core-tables--key-constraints) · [PLAN M4](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)
+- **Work:**
+  - Define `CsvImportJob` SQLAlchemy 2.x model (`csv_import_jobs` table): `id` (`uuidv7()`), `campus_id` (FK `campuses.id`), `actor_user_id` (FK `users.id`), `import_type` (`CHECK IN ('STUDENTS', 'COURSES', 'ENROLLMENTS')`), `status` (`CHECK IN ('DRY_RUN', 'COMMITTED', 'EXPIRED')` default `'DRY_RUN'`), `total_rows`, `valid_rows`, `error_rows`, `staged_payload JSONB`, `errors_payload JSONB`, `created_at`, `committed_at`, plus composite index `ix_csv_import_jobs_campus_created` on `(campus_id, created_at)`.
+  - Export `CsvImportJob` in `api/app/models/__init__.py` and author migration `0005_csv_import_jobs.py` (revising `0004_student_search_indexes`) with clean `upgrade()` and `downgrade()`.
+  - Write `api/tests/test_csv_import_model.py` verifying zero-drift schema, `CHECK` constraint rejections, and JSONB payload round-trip with Khmer Unicode text.
+- **Done when:** `docker compose exec api sh -c "alembic upgrade head && alembic check && pytest tests/test_csv_import_model.py"` exits `0`.
+
+---
+
+### M4-T2: CSV Parsing, Khmer NFC Sanitizer, UTF-8 BOM Templates & Formula Escaping (`csv_utils.py`)
+- **Estimate:** 50 min
+- **Files (3):** `api/app/services/csv_utils.py`, `api/app/services/__init__.py`, `api/tests/test_csv_utils.py`
+- **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [DESIGN §5.4](./DESIGN.md#54-csv-bulk-import--utf-8-bom-exports-import_servicepy-export_servicepy) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Implement forgiving CSV decoding (`decode_csv_bytes`): decodes raw bytes with `utf-8-sig` (stripping Excel's UTF-8 BOM cleanly), applies Unicode `NFC` normalization and trims whitespace on headers/cells, ignores completely empty trailing rows, and enforces a safe upload size limit.
+  - Implement formula-injection sanitizer (`escape_csv_cell`) prefixing any string starting with `=`, `+`, `-`, `@`, `\t`, or `\r` with `'`, plus `encode_utf8_bom_csv(headers, rows)` prepending `\xef\xbb\xbf`.
+  - Implement UTF-8 BOM CSV template generators (`build_import_template(import_type)`) for `STUDENTS`, `COURSES`, and `ENROLLMENTS` with clear canonical column headers and bilingual Khmer/English example rows.
+  - Write unit tests in `api/tests/test_csv_utils.py` covering Excel UTF-8 BOM Khmer decoding, NFD → NFC normalization, invalid encoding errors, formula-injection escaping (`=SUM(...)`, `+1`, `-cmd`, `@evil`), and template BOM bytes.
+- **Done when:** `docker compose exec api pytest tests/test_csv_utils.py` passes green.
+
+---
+
+### M4-T3: Dry-Run Validation Engine (`import_service.py` — Students, Courses, Enrollments) & Tests
+- **Estimate:** 60 min
+- **Files (3):** `api/app/schemas/imports.py`, `api/app/services/import_service.py`, `api/tests/test_import_dry_run.py`
+- **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [DESIGN §5.4](./DESIGN.md#54-csv-bulk-import--utf-8-bom-exports-import_servicepy-export_servicepy)
+- **Work:**
+  - Define Pydantic v2 schemas in `api/app/schemas/imports.py` (`CommitImportRequest`, row-error structure with `row_number`, `field`, `error_message_en`, `error_message_kh`, and job serializers).
+  - Implement `run_dry_run(db, *, campus_id, actor, import_type, file_bytes)` in `api/app/services/import_service.py` preloading campus lookup maps in O(1) queries (avoiding per-row N+1 DB queries) and validating every row with bilingual error messages:
+    - **`STUDENTS`:** required `student_code`, `full_name_kh`, `full_name_en`, `gender`, `student_type` (`MONK_NOVICE`/`LAY`), conditional monastic title & pagoda for `MONK_NOVICE`, `major_code` resolving `(major_id, faculty_id)` in campus, `degree_level`, `generation > 0`, `study_shift` (`MORNING`/`AFTERNOON`), `foundation_year_status`, `enrollment_status`, and in-file + DB duplicate `student_code` checks.
+    - **`COURSES`:** required `course_code`, `major_code` in campus, `title_kh`, `title_en`, exact `Decimal` `credits` (`> 0` and `<= 12.0`, max 1 decimal), and in-file + DB duplicate `course_code` checks.
+    - **`ENROLLMENTS`:** required `student_code`, `academic_year`, `term_number`, `course_code`, `section_code` resolving an existing open (`status != 'CLOSED'`) section in campus, and in-file + DB duplicate `(section_id, student_id)` checks.
+  - Stage validated rows and row-level errors in `csv_import_jobs` (`status = 'DRY_RUN'`) and write comprehensive tests in `api/tests/test_import_dry_run.py`.
+- **Done when:** `docker compose exec api pytest tests/test_import_dry_run.py` passes green across valid, invalid, mixed, and Khmer UTF-8 BOM inputs for all 3 import types.
+
+---
+
+### M4-T4: Atomic Bulk Commit (`ALL_OR_NOTHING` / `VALID_ONLY`), Expiration Guard & 5,000-Row Benchmark
+- **Estimate:** 60 min
+- **Files (2):** `api/app/services/import_service.py`, `api/tests/test_import_commit_and_benchmark.py`
+- **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [PRD FR-10](./PRD.md#fr-10-automated-audit-log) · [PLAN M4](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)
+- **Work:**
+  - Implement `commit_import_job(db, *, campus_id, actor, job_id, mode)` and `render_job_errors_csv(db, *, campus_id, job_id)` in `api/app/services/import_service.py`:
+    - Enforce 24-hour job expiration (auto-mark `EXPIRED` and return `409` if `now - created_at > 24h`) and reject already-`COMMITTED` jobs (`409`).
+    - Enforce `mode == "ALL_OR_NOTHING"` (abort with `409` if `error_rows > 0`, leaving target tables untouched) vs. `mode == "VALID_ONLY"` (bulk insert all staged valid rows inside a single transaction using SQLAlchemy bulk `insert()`, rejecting re-introduced conflicts cleanly).
+    - Mark job `status = 'COMMITTED'`, `committed_at = NOW()`, and record a single batched `CSV_IMPORT_COMMITTED` entry in immutable `audit_logs` (`after_data` with `job_id`, `import_type`, `mode`, `inserted_count`, `skipped_error_rows`).
+  - Write `api/tests/test_import_commit_and_benchmark.py` testing `ALL_OR_NOTHING` rollback, `VALID_ONLY` partial commit, expiration (`409`), double-commit (`409`), `audit_logs` assertion, and a **5,000-row Khmer/English Students dry-run + commit benchmark asserting < 15 seconds**.
+- **Done when:** `docker compose exec api pytest tests/test_import_commit_and_benchmark.py` passes green with the 5,000-row import completing in **< 15 seconds**.
+
+---
+
+### M4-T5: CSV Import HTTP API Blueprint (`/api/v1/imports/*`) & RBAC Integration Tests
+- **Estimate:** 55 min
+- **Files (4):** `api/app/blueprints/imports.py`, `api/app/blueprints/__init__.py`, `api/app/__init__.py`, `api/tests/test_imports_api.py`
+- **Links:** [DESIGN §2](./DESIGN.md#2-requirement-traceability-matrix-prd--screen--api--data) · [DESIGN §5.1](./DESIGN.md#51-authentication--rbac-enforcement)
+- **Work:**
+  - Implement `ADMIN`-only `imports_bp` (`/api/v1/imports`) and register in `api/app/__init__.py`:
+    - `GET /api/v1/imports/templates/<import_type>` (`students` | `courses` | `enrollments`) returning UTF-8 BOM CSV attachment.
+    - `POST /api/v1/imports/<import_type>/dry-run` accepting `multipart/form-data` (`file`) and returning `201` with job summary + error preview.
+    - `GET /api/v1/imports/jobs` (recent campus jobs list) & `GET /api/v1/imports/<job_id>` (job summary + error rows).
+    - `GET /api/v1/imports/<job_id>/errors.csv` returning UTF-8 BOM, formula-escaped error report CSV (`row_number,field,error_message_en,error_message_kh`).
+    - `POST /api/v1/imports/<job_id>/commit` (`{"mode": "ALL_OR_NOTHING" | "VALID_ONLY"}`).
+  - Write `api/tests/test_imports_api.py` covering RBAC (`401` unauthenticated, `403` for `INSTRUCTOR`/`STUDENT`), template BOM bytes, multipart Excel Khmer CSV upload, formula-injection escaping in `errors.csv`, commit modes, and `audit_logs`.
+- **Done when:** `docker compose exec api pytest tests/test_imports_api.py` and the full backend suite pass green.
+
+---
+
+### M4-T6: OpenAPI 3.1 Spec Sync (`0.5.0`), Regenerated Web Types & Typed Import Client
+- **Estimate:** 50 min
+- **Files (3):** `api/openapi.yaml`, `web/src/lib/api-types.d.ts`, `web/src/lib/api-client.ts`
+- **Links:** [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Bump `api/openapi.yaml` to `0.5.0` and document all `/api/v1/imports/*` endpoints & schemas (`ImportType`, `ImportJobStatus`, `ImportCommitMode`, `ImportRowError`, `CsvImportJobSummary`, `CsvImportJobDetail`, `CommitImportRequest`, `CommitImportResponse`, `CsvImportJobListResponse`).
+  - Regenerate `web/src/lib/api-types.d.ts` via `npm --prefix web run gen:api-types`.
+  - Add typed import helpers in `web/src/lib/api-client.ts` (`listImportJobs`, `getImportJob`, `dryRunCsvImport` with `FormData` upload, `commitCsvImport`, `getImportTemplateUrl`, `getImportErrorsCsvUrl`).
+- **Done when:** `npm --prefix web run gen:api-types && npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### M4-T7: Bilingual M4 Dictionary Parity (`en.json` / `km.json`) & Admin `Imports` Nav Link
+- **Estimate:** 45 min
+- **Files (3):** `web/messages/en.json`, `web/messages/km.json`, `web/src/components/AppShell.tsx`
+- **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Add 100%-matched English and Khmer keys under `shell.imports` and `adminImports` covering template download cards, upload dropzone, validation KPIs (Total / Valid / Error rows), error preview table, commit modes (`All-or-Nothing` vs. `Valid Rows Only`), job status badges (`DRY_RUN` / `COMMITTED` / `EXPIRED`), recent import history, and error messages.
+  - Wire Admin → `Imports` (`/[locale]/admin/imports`) into `AppShell.tsx`.
+- **Done when:** EN/KM key & placeholder parity script reports `0` mismatches and `npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### M4-T8: Admin CSV Bulk Import UI — Templates, Upload Dropzone & Dry-Run Error Preview (`/[locale]/admin/imports`)
+- **Estimate:** 60 min
+- **Files (3):** `web/src/app/[locale]/admin/imports/page.tsx`, `web/src/components/admin/ImportsClient.tsx`, `web/src/components/admin/ImportErrorTable.tsx`
+- **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Build `ADMIN`-guarded SSR page `/[locale]/admin/imports` preloading recent campus import jobs.
+  - Build 3 bilingual **Download CSV Template** cards (`Students`, `Courses`, `Enrollments`) pointing to `/api/v1/imports/templates/{type}`.
+  - Build import-type selector + drag-and-drop / file picker `.csv` upload zone calling `dryRunCsvImport(...)` with clear loading and file-validation feedback.
+  - Render dry-run KPI summary cards (*Total Rows*, *Valid Rows*, *Error Rows*), interactive `ImportErrorTable.tsx` displaying localized `error_message_kh` / `error_message_en` by row and field, and a one-click **Download Error Report CSV** button (`/api/v1/imports/{job_id}/errors.csv`).
+- **Done when:** `admin@sbu.edu.kh` can download a UTF-8 BOM template, upload a mixed valid/invalid Khmer CSV in `/en` or `/km`, inspect row-level errors, and download the error report CSV, with `npm --prefix web run typecheck && npm --prefix web run lint` exiting `0`.
+
+---
+
+### M4-T9: Commit Workflow (`All-or-Nothing` / `Valid Only`), Import History & M4 Exit Demo
+- **Estimate:** 60 min
+- **Files (2):** `web/src/components/admin/ImportsClient.tsx`, `web/src/components/admin/ImportHistoryTable.tsx`
+- **Links:** [PRD FR-06](./PRD.md#fr-06-csv-bulk-import-students-courses-enrollments) · [PLAN M4 Demo](./PLAN.md#m4--2nd-riskiest-flow-csv-bulk-import-with-dry-run-validation-week-6)
+- **Work:**
+  - Add the **Confirm & Commit** panel inside `ImportsClient.tsx` with radio selector (`ALL_OR_NOTHING` vs. `VALID_ONLY`), disabling `ALL_OR_NOTHING` cleanly with explanation when `error_rows > 0`, displaying committed counts + direct link to view imported records (`/admin/students`, `/admin/academic/courses`, or `/admin/enrollments`), and refreshing history.
+  - Build `ImportHistoryTable.tsx` listing recent campus import jobs (`import_type`, `status`, Total/Valid/Error counts, timestamp in `Asia/Phnom_Penh`, and action to inspect a `DRY_RUN` job or download `errors.csv`).
+  - Run full verification (`gen:api-types`, `typecheck`, `lint`, `docker compose up -d --build`, `docker compose exec api sh -c "alembic upgrade head && alembic check && pytest -v"`) and execute the full **M4 Exit Demo** end-to-end.
+- **Done when:** Admin downloads the Students CSV template → uploads an Excel UTF-8 BOM Khmer CSV with 50 valid students and 3 invalid rows (unknown major, duplicate student code, invalid shift) → downloads the row-level Error Report CSV → commits the 50 valid rows (`VALID_ONLY`) → verifies all 50 students are immediately searchable in `/km/admin/students` with a single batched `CSV_IMPORT_COMMITTED` audit log entry, and all backend/frontend checks pass green.
+
+---
+
+### M4 Milestone Exit Demo
+> **Demo:** Admin downloads the Students CSV template, uploads an Excel-saved Khmer CSV containing 50 valid students and 3 intentionally invalid rows (unknown major, duplicate student code, invalid shift), downloads the row-level Error Report CSV, commits the 50 valid rows, and verifies all 50 students are immediately searchable in `/admin/students` with a single batched audit log entry.

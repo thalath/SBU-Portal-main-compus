@@ -10,6 +10,7 @@ interface NavItem {
   href: string;
   label: string;
   exact?: boolean;
+  matchPrefix?: string;
 }
 
 export function AppShell({
@@ -36,8 +37,17 @@ export function AppShell({
   if (user.role === "ADMIN") {
     navItems.push(
       { href: `/${locale}/admin`, label: tShell("overview"), exact: true },
-      { href: `/${locale}/admin/users`, label: tShell("users") },
+      { href: `/${locale}/admin/students`, label: tShell("students") },
+      {
+        href: `/${locale}/admin/academic/faculties`,
+        matchPrefix: `/${locale}/admin/academic`,
+        label: tShell("academic"),
+      },
+      { href: `/${locale}/admin/semesters`, label: tShell("semesters") },
+      { href: `/${locale}/admin/sections`, label: tShell("sections") },
+      { href: `/${locale}/admin/enrollments`, label: tShell("enrollments") },
       { href: `/${locale}/admin/grades`, label: tShell("grades") },
+      { href: `/${locale}/admin/users`, label: tShell("users") },
     );
   } else if (user.role === "INSTRUCTOR") {
     navItems.push(
@@ -51,6 +61,7 @@ export function AppShell({
   } else {
     navItems.push(
       { href: `/${locale}/student`, label: tShell("overview"), exact: true },
+      { href: `/${locale}/student/profile`, label: tShell("profile") },
       { href: `/${locale}/student/grades`, label: tShell("grades") },
     );
   }
@@ -101,9 +112,10 @@ export function AppShell({
 
         <nav className="mt-4 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
           {navItems.map((item) => {
+            const prefix = item.matchPrefix ?? item.href;
             const isActive = item.exact
               ? pathname === item.href
-              : pathname === item.href || pathname.startsWith(`${item.href}/`);
+              : pathname === prefix || pathname.startsWith(`${prefix}/`);
             return (
               <Link
                 key={item.href}

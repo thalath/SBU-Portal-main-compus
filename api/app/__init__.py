@@ -72,15 +72,21 @@ def create_app(test_config: Mapping[str, Any] | None = None) -> Flask:
         if session is not None:
             session.close()
 
+    from app.blueprints.academic import academic_bp
     from app.blueprints.admin_users import admin_users_bp
     from app.blueprints.auth import auth_bp
+    from app.blueprints.enrollments import enrollments_bp
     from app.blueprints.grading import grading_bp
     from app.blueprints.health import health_bp
+    from app.blueprints.students import students_bp
     from app.blueprints.transcripts import transcripts_bp
 
     app.register_blueprint(health_bp)
     app.register_blueprint(auth_bp)
     app.register_blueprint(admin_users_bp)
+    app.register_blueprint(academic_bp)
+    app.register_blueprint(students_bp)
+    app.register_blueprint(enrollments_bp)
     app.register_blueprint(grading_bp)
     app.register_blueprint(transcripts_bp)
 

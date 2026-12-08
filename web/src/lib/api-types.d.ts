@@ -349,6 +349,286 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/faculties": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List campus-scoped faculties */
+        get: operations["listFaculties"];
+        put?: never;
+        /** Create a faculty in the current campus (ADMIN only) */
+        post: operations["createFaculty"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/faculties/{faculty_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a faculty in the current campus (ADMIN only) */
+        patch: operations["updateFaculty"];
+        trace?: never;
+    };
+    "/api/v1/majors": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List campus-scoped majors */
+        get: operations["listMajors"];
+        put?: never;
+        /** Create a major under a campus faculty (ADMIN only) */
+        post: operations["createMajor"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/majors/{major_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a major (ADMIN only) */
+        patch: operations["updateMajor"];
+        trace?: never;
+    };
+    "/api/v1/courses": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List campus-scoped courses */
+        get: operations["listCourses"];
+        put?: never;
+        /** Create a course under a campus major (ADMIN only) */
+        post: operations["createCourse"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/courses/{course_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a course (ADMIN only) */
+        patch: operations["updateCourse"];
+        trace?: never;
+    };
+    "/api/v1/semesters": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List campus-scoped semesters */
+        get: operations["listSemesters"];
+        put?: never;
+        /** Create a semester (ADMIN only) */
+        post: operations["createSemester"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/semesters/{semester_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a semester (ADMIN only) */
+        patch: operations["updateSemester"];
+        trace?: never;
+    };
+    "/api/v1/sections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List campus-scoped course sections with filters */
+        get: operations["listManagedSections"];
+        put?: never;
+        /** Create a Mon-Sat Morning/Afternoon course section (ADMIN only) */
+        post: operations["createSection"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sections/{section_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a course section (ADMIN only; grade_status cannot be bypassed) */
+        patch: operations["updateSection"];
+        trace?: never;
+    };
+    "/api/v1/students": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search and filter campus students with pagination (ADMIN only) */
+        get: operations["listStudents"];
+        put?: never;
+        /** Create a MONK_NOVICE or LAY student profile (ADMIN only, audited) */
+        post: operations["createStudent"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students/{student_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fetch a student profile by ID (ADMIN only) */
+        get: operations["getStudent"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Update a student profile (ADMIN only, audited before/after diff) */
+        patch: operations["updateStudent"];
+        trace?: never;
+    };
+    "/api/v1/student/me/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fetch the authenticated STUDENT's own academic profile */
+        get: operations["getMyStudentProfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/enrollments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List paginated campus enrollments with filters (ADMIN only) */
+        get: operations["listEnrollments"];
+        put?: never;
+        /** Enroll a student into an active section (ADMIN only, audited) */
+        post: operations["createEnrollment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/enrollments/{enrollment_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Transition enrollment status (ENROLLED / DROPPED / WITHDRAWN, ADMIN only, audited) */
+        patch: operations["updateEnrollment"];
+        trace?: never;
+    };
+    "/api/v1/sections/{section_id}/roster": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fetch section metadata and student roster (ADMIN or assigned INSTRUCTOR) */
+        get: operations["getSectionRoster"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -652,6 +932,505 @@ export interface components {
         StudentAcademicSummaryResponse: {
             student: components["schemas"]["StudentSummaryProfile"];
             summary: components["schemas"]["AcademicSummary"];
+        };
+        /** @enum {string} */
+        Gender: "MALE" | "FEMALE" | "OTHER";
+        /** @enum {string} */
+        MutableEnrollmentStatus: "ENROLLED" | "DROPPED" | "WITHDRAWN";
+        Faculty: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            code: string;
+            name_kh: string;
+            name_en: string;
+            is_active: boolean;
+            /** Format: date-time */
+            created_at: string;
+        };
+        FacultyResponse: {
+            faculty: components["schemas"]["Faculty"];
+        };
+        FacultyListResponse: {
+            items: components["schemas"]["Faculty"][];
+            total: number;
+        };
+        CreateFacultyRequest: {
+            code: string;
+            name_kh: string;
+            name_en: string;
+            is_active?: boolean;
+        };
+        UpdateFacultyRequest: {
+            code?: string;
+            name_kh?: string;
+            name_en?: string;
+            is_active?: boolean;
+        };
+        Major: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            /** Format: uuid */
+            faculty_id: string;
+            faculty_code: string;
+            faculty_name_kh: string;
+            faculty_name_en: string;
+            code: string;
+            name_kh: string;
+            name_en: string;
+            is_active: boolean;
+            /** Format: date-time */
+            created_at: string;
+        };
+        MajorResponse: {
+            major: components["schemas"]["Major"];
+        };
+        MajorListResponse: {
+            items: components["schemas"]["Major"][];
+            total: number;
+        };
+        CreateMajorRequest: {
+            /** Format: uuid */
+            faculty_id: string;
+            code: string;
+            name_kh: string;
+            name_en: string;
+            is_active?: boolean;
+        };
+        UpdateMajorRequest: {
+            /** Format: uuid */
+            faculty_id?: string;
+            code?: string;
+            name_kh?: string;
+            name_en?: string;
+            is_active?: boolean;
+        };
+        Course: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            /** Format: uuid */
+            major_id: string;
+            major_code: string;
+            major_name_kh: string;
+            major_name_en: string;
+            /** Format: uuid */
+            faculty_id: string;
+            faculty_code: string;
+            faculty_name_kh: string;
+            faculty_name_en: string;
+            course_code: string;
+            title_kh: string;
+            title_en: string;
+            /** @description Exact decimal credits formatted to 1 decimal place (e.g. "3.0"). */
+            credits: string;
+            is_active: boolean;
+            /** Format: date-time */
+            created_at: string;
+        };
+        CourseResponse: {
+            course: components["schemas"]["Course"];
+        };
+        CourseListResponse: {
+            items: components["schemas"]["Course"][];
+            total: number;
+        };
+        CreateCourseRequest: {
+            /** Format: uuid */
+            major_id: string;
+            course_code: string;
+            title_kh: string;
+            title_en: string;
+            /** @description Exact decimal credits (> 0 and <= 12.0, max 1 decimal place). */
+            credits: string | number;
+            is_active?: boolean;
+        };
+        UpdateCourseRequest: {
+            /** Format: uuid */
+            major_id?: string;
+            course_code?: string;
+            title_kh?: string;
+            title_en?: string;
+            credits?: string | number;
+            is_active?: boolean;
+        };
+        Semester: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            academic_year: string;
+            /** @enum {integer} */
+            term_number: 1 | 2;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            /** Format: date-time */
+            grade_submission_deadline: string;
+            status: components["schemas"]["SemesterStatus"];
+            /** Format: date-time */
+            created_at: string;
+        };
+        SemesterResponse: {
+            semester: components["schemas"]["Semester"];
+        };
+        SemesterListResponse: {
+            items: components["schemas"]["Semester"][];
+            total: number;
+        };
+        CreateSemesterRequest: {
+            academic_year: string;
+            /** @enum {integer} */
+            term_number: 1 | 2;
+            /** Format: date */
+            start_date: string;
+            /** Format: date */
+            end_date: string;
+            /** Format: date-time */
+            grade_submission_deadline: string;
+            status?: components["schemas"]["SemesterStatus"];
+        };
+        UpdateSemesterRequest: {
+            academic_year?: string;
+            /** @enum {integer} */
+            term_number?: 1 | 2;
+            /** Format: date */
+            start_date?: string;
+            /** Format: date */
+            end_date?: string;
+            /** Format: date-time */
+            grade_submission_deadline?: string;
+            status?: components["schemas"]["SemesterStatus"];
+        };
+        ManagedSection: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            /** Format: uuid */
+            semester_id: string;
+            /** Format: uuid */
+            course_id: string;
+            /** Format: uuid */
+            instructor_id: string | null;
+            section_code: string;
+            shift: components["schemas"]["StudyShift"];
+            days_of_week: components["schemas"]["TeachingDay"][];
+            start_time: string;
+            end_time: string;
+            room: string | null;
+            max_capacity: number;
+            grade_status: components["schemas"]["GradeStatus"];
+            enrolled_count: number;
+            /** Format: date-time */
+            created_at: string;
+            course: components["schemas"]["SectionCourseSummary"];
+            semester: components["schemas"]["SectionSemesterSummary"];
+            instructor: components["schemas"]["SectionInstructorSummary"] | null;
+        };
+        ManagedSectionResponse: {
+            section: components["schemas"]["ManagedSection"];
+        };
+        ManagedSectionListResponse: {
+            items: components["schemas"]["ManagedSection"][];
+            total: number;
+        };
+        CreateSectionRequest: {
+            /** Format: uuid */
+            semester_id: string;
+            /** Format: uuid */
+            course_id: string;
+            /** Format: uuid */
+            instructor_id?: string | null;
+            section_code: string;
+            shift: components["schemas"]["StudyShift"];
+            days_of_week: components["schemas"]["TeachingDay"][];
+            start_time: string;
+            end_time: string;
+            room?: string | null;
+            max_capacity: number;
+        };
+        UpdateSectionRequest: {
+            /** Format: uuid */
+            semester_id?: string;
+            /** Format: uuid */
+            course_id?: string;
+            /** Format: uuid */
+            instructor_id?: string | null;
+            section_code?: string;
+            shift?: components["schemas"]["StudyShift"];
+            days_of_week?: components["schemas"]["TeachingDay"][];
+            start_time?: string;
+            end_time?: string;
+            room?: string | null;
+            max_capacity?: number;
+        };
+        LinkedStudentUserSummary: {
+            /** Format: uuid */
+            id: string;
+            /** Format: email */
+            email: string;
+            is_active: boolean;
+        };
+        StudentProfile: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            /** Format: uuid */
+            user_id: string | null;
+            student_code: string;
+            full_name_kh: string;
+            full_name_en: string;
+            gender: components["schemas"]["Gender"];
+            /** Format: date */
+            date_of_birth: string | null;
+            phone: string | null;
+            student_type: components["schemas"]["StudentType"];
+            monastic_title_kh: string | null;
+            monastic_title_en: string | null;
+            pagoda_name_kh: string | null;
+            pagoda_name_en: string | null;
+            pagoda_province: string | null;
+            address_kh: string | null;
+            address_en: string | null;
+            emergency_contact_name: string | null;
+            emergency_contact_phone: string | null;
+            /** Format: uuid */
+            faculty_id: string;
+            /** Format: uuid */
+            major_id: string;
+            degree_level: components["schemas"]["DegreeLevel"];
+            generation: number;
+            study_shift: components["schemas"]["StudyShift"];
+            foundation_year_status: components["schemas"]["FoundationYearStatus"];
+            enrollment_status: components["schemas"]["StudentEnrollmentStatus"];
+            /** Format: date */
+            admission_date: string | null;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+            faculty: components["schemas"]["AcademicUnitSummary"];
+            major: components["schemas"]["AcademicUnitSummary"];
+            user: components["schemas"]["LinkedStudentUserSummary"] | null;
+        };
+        StudentProfileResponse: {
+            student: components["schemas"]["StudentProfile"];
+        };
+        StudentListResponse: {
+            items: components["schemas"]["StudentProfile"][];
+            total: number;
+            page: number;
+            page_size: number;
+            total_pages: number;
+        };
+        CreateStudentRequest: {
+            student_code: string;
+            /** Format: uuid */
+            user_id?: string | null;
+            full_name_kh: string;
+            full_name_en: string;
+            gender: components["schemas"]["Gender"];
+            /** Format: date */
+            date_of_birth?: string | null;
+            phone?: string | null;
+            student_type: components["schemas"]["StudentType"];
+            monastic_title_kh?: string | null;
+            monastic_title_en?: string | null;
+            pagoda_name_kh?: string | null;
+            pagoda_name_en?: string | null;
+            pagoda_province?: string | null;
+            address_kh?: string | null;
+            address_en?: string | null;
+            emergency_contact_name?: string | null;
+            emergency_contact_phone?: string | null;
+            /** Format: uuid */
+            faculty_id: string;
+            /** Format: uuid */
+            major_id: string;
+            degree_level: components["schemas"]["DegreeLevel"];
+            generation: number;
+            study_shift: components["schemas"]["StudyShift"];
+            foundation_year_status?: components["schemas"]["FoundationYearStatus"];
+            enrollment_status?: components["schemas"]["StudentEnrollmentStatus"];
+            /** Format: date */
+            admission_date?: string | null;
+        };
+        UpdateStudentRequest: {
+            student_code?: string;
+            /** Format: uuid */
+            user_id?: string | null;
+            full_name_kh?: string;
+            full_name_en?: string;
+            gender?: components["schemas"]["Gender"];
+            /** Format: date */
+            date_of_birth?: string | null;
+            phone?: string | null;
+            student_type?: components["schemas"]["StudentType"];
+            monastic_title_kh?: string | null;
+            monastic_title_en?: string | null;
+            pagoda_name_kh?: string | null;
+            pagoda_name_en?: string | null;
+            pagoda_province?: string | null;
+            address_kh?: string | null;
+            address_en?: string | null;
+            emergency_contact_name?: string | null;
+            emergency_contact_phone?: string | null;
+            /** Format: uuid */
+            faculty_id?: string;
+            /** Format: uuid */
+            major_id?: string;
+            degree_level?: components["schemas"]["DegreeLevel"];
+            generation?: number;
+            study_shift?: components["schemas"]["StudyShift"];
+            foundation_year_status?: components["schemas"]["FoundationYearStatus"];
+            enrollment_status?: components["schemas"]["StudentEnrollmentStatus"];
+            /** Format: date */
+            admission_date?: string | null;
+        };
+        EnrollmentStudentSummary: {
+            /** Format: uuid */
+            id: string;
+            student_code: string;
+            full_name_kh: string;
+            full_name_en: string;
+            student_type: components["schemas"]["StudentType"];
+            monastic_title_kh: string | null;
+            monastic_title_en: string | null;
+            pagoda_name_kh: string | null;
+            pagoda_name_en: string | null;
+            study_shift: components["schemas"]["StudyShift"];
+            enrollment_status: components["schemas"]["StudentEnrollmentStatus"];
+        };
+        EnrollmentSemesterSummary: {
+            /** Format: uuid */
+            id: string;
+            academic_year: string;
+            /** @enum {integer} */
+            term_number: 1 | 2;
+            status: components["schemas"]["SemesterStatus"];
+        };
+        EnrollmentSectionSummary: {
+            /** Format: uuid */
+            id: string;
+            section_code: string;
+            shift: components["schemas"]["StudyShift"];
+            days_of_week: components["schemas"]["TeachingDay"][];
+            start_time: string;
+            end_time: string;
+            room: string | null;
+            max_capacity: number;
+            grade_status: components["schemas"]["GradeStatus"];
+            course: components["schemas"]["SectionCourseSummary"];
+            semester: components["schemas"]["EnrollmentSemesterSummary"];
+        };
+        EnrollmentItem: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            campus_id: string;
+            /** Format: uuid */
+            section_id: string;
+            /** Format: uuid */
+            student_id: string;
+            status: components["schemas"]["EnrollmentStatus"];
+            /** Format: date-time */
+            enrolled_at: string;
+            /** Format: date-time */
+            dropped_at: string | null;
+            /** Format: uuid */
+            created_by: string | null;
+            student: components["schemas"]["EnrollmentStudentSummary"];
+            section: components["schemas"]["EnrollmentSectionSummary"];
+        };
+        EnrollmentResponse: {
+            enrollment: components["schemas"]["EnrollmentItem"];
+        };
+        CreateEnrollmentResponse: {
+            enrollment: components["schemas"]["EnrollmentItem"];
+            capacity_warning: boolean;
+        };
+        EnrollmentListResponse: {
+            items: components["schemas"]["EnrollmentItem"][];
+            total: number;
+            page: number;
+            page_size: number;
+            total_pages: number;
+        };
+        CreateEnrollmentRequest: {
+            /** Format: uuid */
+            section_id: string;
+            /** Format: uuid */
+            student_id: string;
+            override_capacity?: boolean;
+        };
+        UpdateEnrollmentRequest: {
+            status: components["schemas"]["MutableEnrollmentStatus"];
+        };
+        CapacityErrorResponse: {
+            error: string;
+            message: string;
+            enrolled_count?: number;
+            max_capacity?: number;
+        };
+        RosterSectionHeader: {
+            /** Format: uuid */
+            id: string;
+            section_code: string;
+            shift: components["schemas"]["StudyShift"];
+            days_of_week: components["schemas"]["TeachingDay"][];
+            start_time: string;
+            end_time: string;
+            room: string | null;
+            max_capacity: number;
+            grade_status: components["schemas"]["GradeStatus"];
+            enrolled_count: number;
+            course: components["schemas"]["SectionCourseSummary"];
+            semester: components["schemas"]["EnrollmentSemesterSummary"];
+            instructor: components["schemas"]["SectionInstructorSummary"] | null;
+        };
+        RosterStudentDetail: {
+            /** Format: uuid */
+            id: string;
+            student_code: string;
+            full_name_kh: string;
+            full_name_en: string;
+            gender: components["schemas"]["Gender"];
+            phone: string | null;
+            student_type: components["schemas"]["StudentType"];
+            monastic_title_kh: string | null;
+            monastic_title_en: string | null;
+            pagoda_name_kh: string | null;
+            pagoda_name_en: string | null;
+            pagoda_province: string | null;
+            degree_level: components["schemas"]["DegreeLevel"];
+            generation: number;
+            study_shift: components["schemas"]["StudyShift"];
+            foundation_year_status: components["schemas"]["FoundationYearStatus"];
+            enrollment_status: components["schemas"]["StudentEnrollmentStatus"];
+            faculty: components["schemas"]["AcademicUnitSummary"];
+            major: components["schemas"]["AcademicUnitSummary"];
+        };
+        RosterEntry: {
+            /** Format: uuid */
+            enrollment_id: string;
+            status: components["schemas"]["EnrollmentStatus"];
+            /** Format: date-time */
+            enrolled_at: string;
+            /** Format: date-time */
+            dropped_at: string | null;
+            student: components["schemas"]["RosterStudentDetail"];
+        };
+        SectionRosterResponse: {
+            section: components["schemas"]["RosterSectionHeader"];
+            roster: components["schemas"]["RosterEntry"][];
+            total: number;
         };
     };
     responses: never;
@@ -1769,6 +2548,1448 @@ export interface operations {
             };
             /** @description Student profile not found in the current campus. */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listFaculties: {
+        parameters: {
+            query?: {
+                is_active?: boolean;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Faculties retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacultyListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createFaculty: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateFacultyRequest"];
+            };
+        };
+        responses: {
+            /** @description Faculty created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacultyResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Faculty code already exists in this campus. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    updateFaculty: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                faculty_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateFacultyRequest"];
+            };
+        };
+        responses: {
+            /** @description Faculty updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FacultyResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Faculty not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Faculty code conflict. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    listMajors: {
+        parameters: {
+            query?: {
+                faculty_id?: string;
+                is_active?: boolean;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Majors retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MajorListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createMajor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMajorRequest"];
+            };
+        };
+        responses: {
+            /** @description Major created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MajorResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parent faculty not found in this campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Major code already exists. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    updateMajor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                major_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateMajorRequest"];
+            };
+        };
+        responses: {
+            /** @description Major updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MajorResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Major or parent faculty not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Major code conflict. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    listCourses: {
+        parameters: {
+            query?: {
+                major_id?: string;
+                faculty_id?: string;
+                is_active?: boolean;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Courses retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createCourse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCourseRequest"];
+            };
+        };
+        responses: {
+            /** @description Course created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Parent major not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Course code already exists. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    updateCourse: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                course_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCourseRequest"];
+            };
+        };
+        responses: {
+            /** @description Course updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CourseResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Course or parent major not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Course code conflict. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    listSemesters: {
+        parameters: {
+            query?: {
+                status?: components["schemas"]["SemesterStatus"];
+                academic_year?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Semesters retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemesterListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createSemester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSemesterRequest"];
+            };
+        };
+        responses: {
+            /** @description Semester created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemesterResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Duplicate academic_year + term_number. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    updateSemester: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                semester_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSemesterRequest"];
+            };
+        };
+        responses: {
+            /** @description Semester updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SemesterResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Semester not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Duplicate academic_year + term_number. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    listManagedSections: {
+        parameters: {
+            query?: {
+                semester_id?: string;
+                course_id?: string;
+                instructor_id?: string;
+                shift?: components["schemas"]["StudyShift"];
+                grade_status?: components["schemas"]["GradeStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Sections retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedSectionListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid filter parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createSection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateSectionRequest"];
+            };
+        };
+        responses: {
+            /** @description Section created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedSectionResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Semester or course not found in this campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Duplicate section_code for semester + course. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation or schedule guard failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    updateSection: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSectionRequest"];
+            };
+        };
+        responses: {
+            /** @description Section updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ManagedSectionResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section, semester, or course not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Duplicate section_code conflict. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation or schedule guard failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    listStudents: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                q?: string;
+                faculty_id?: string;
+                major_id?: string;
+                degree_level?: components["schemas"]["DegreeLevel"];
+                generation?: number;
+                student_type?: components["schemas"]["StudentType"];
+                foundation_year_status?: components["schemas"]["FoundationYearStatus"];
+                study_shift?: components["schemas"]["StudyShift"];
+                enrollment_status?: components["schemas"]["StudentEnrollmentStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated student directory results. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid pagination or filter parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createStudent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateStudentRequest"];
+            };
+        };
+        responses: {
+            /** @description Student profile created and audited. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Faculty or major not found in this campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Duplicate student_code or already-linked user_id. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation or Faculty-Major linkage error. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    getStudent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Student profile retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Student not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    updateStudent: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateStudentRequest"];
+            };
+        };
+        responses: {
+            /** @description Student profile updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Student, faculty, or major not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Duplicate student_code or already-linked user_id. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation or monastic/faculty-major error. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    getMyStudentProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Authenticated student profile retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentProfileResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description STUDENT role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description No student profile is linked to this user account. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listEnrollments: {
+        parameters: {
+            query?: {
+                page?: number;
+                page_size?: number;
+                section_id?: string;
+                student_id?: string;
+                semester_id?: string;
+                status?: components["schemas"]["EnrollmentStatus"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Paginated enrollments list. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnrollmentListResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid query parameter. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    createEnrollment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateEnrollmentRequest"];
+            };
+        };
+        responses: {
+            /** @description Enrollment created. */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateEnrollmentResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section or student not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Duplicate enrollment, closed semester, or section at capacity. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CapacityErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    updateEnrollment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                enrollment_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateEnrollmentRequest"];
+            };
+        };
+        responses: {
+            /** @description Enrollment updated. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["EnrollmentResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description ADMIN role required. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Enrollment not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Cannot modify enrollments in a CLOSED semester. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Validation failed. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    getSectionRoster: {
+        parameters: {
+            query?: {
+                include_dropped?: boolean;
+            };
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Section roster retrieved. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionRosterResponse"];
+                };
+            };
+            /** @description Authentication required. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient role or instructor not assigned to this section. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section not found. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid query parameter. */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

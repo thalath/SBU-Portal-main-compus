@@ -10,6 +10,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     ForeignKey,
+    Index,
     Integer,
     String,
     Text,
@@ -57,6 +58,39 @@ class Student(Base):
         CheckConstraint(
             "enrollment_status IN ('ACTIVE', 'ON_LEAVE', 'GRADUATED', 'SUSPENDED', 'WITHDRAWN')",
             name="ck_students_enrollment_status",
+        ),
+        Index(
+            "ix_students_full_name_kh_trgm",
+            "full_name_kh",
+            postgresql_using="gin",
+            postgresql_ops={"full_name_kh": "gin_trgm_ops"},
+        ),
+        Index(
+            "ix_students_full_name_en_trgm",
+            "full_name_en",
+            postgresql_using="gin",
+            postgresql_ops={"full_name_en": "gin_trgm_ops"},
+        ),
+        Index(
+            "ix_students_student_code_trgm",
+            "student_code",
+            postgresql_using="gin",
+            postgresql_ops={"student_code": "gin_trgm_ops"},
+        ),
+        Index(
+            "ix_students_campus_faculty_major_status",
+            "campus_id",
+            "faculty_id",
+            "major_id",
+            "enrollment_status",
+        ),
+        Index(
+            "ix_students_campus_type_degree_gen_shift",
+            "campus_id",
+            "student_type",
+            "degree_level",
+            "generation",
+            "study_shift",
         ),
     )
 
