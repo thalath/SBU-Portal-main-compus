@@ -63,6 +63,8 @@
     "signedInAs": "Signed in as",
     "overview": "Overview",
     "users": "Users",
+    "grades": "Grades",
+    "sections": "Sections",
     "changePassword": "Change Password",
     "adminTitle": "Registrar & Admin Workspace",
     "adminSubtitle": "Manage university accounts, academic catalog, enrollments, and locked grades for Phnom Penh Main Campus.",
@@ -113,5 +115,193 @@
       "submit": "Create Account",
       "submitting": "Creating..."
     }
+  },
+  "academic": {
+    "shifts": {
+      "MORNING": "Morning Shift",
+      "AFTERNOON": "Afternoon Shift"
+    },
+    "days": {
+      "MON": "Mon",
+      "TUE": "Tue",
+      "WED": "Wed",
+      "THU": "Thu",
+      "FRI": "Fri",
+      "SAT": "Sat"
+    },
+    "gradeStatus": {
+      "DRAFT": "Draft",
+      "SUBMITTED": "Submitted",
+      "PUBLISHED_LOCKED": "Published & Locked"
+    },
+    "studentTypes": {
+      "MONK_NOVICE": "Monk / Novice",
+      "LAY": "Lay Student"
+    },
+    "enrollmentStatus": {
+      "ENROLLED": "Enrolled",
+      "DROPPED": "Dropped",
+      "WITHDRAWN": "Withdrawn",
+      "COMPLETED": "Completed"
+    },
+    "degreeLevels": {
+      "ASSOCIATE": "Associate Degree",
+      "BACHELOR": "Bachelor's Degree",
+      "MASTER": "Master's Degree",
+      "PHD": "Doctoral Degree (PhD)"
+    },
+    "semesterLabel": "Academic Year {year} • Term {term}",
+    "creditsShort": "{credits} cr",
+    "roomLabel": "Room {room}",
+    "roomTba": "Room TBA",
+    "unassignedInstructor": "Unassigned"
+  },
+  "instructorGrades": {
+    "sectionsTitle": "My Teaching Sections",
+    "sectionsSubtitle": "Review your assigned Morning and Afternoon sections (Mon–Sat) and manage semester grades.",
+    "allStatuses": "All Statuses",
+    "deadlineLabel": "Submission Deadline",
+    "scheduleLabel": "Schedule",
+    "rosterProgress": "{graded} / {total} graded",
+    "openGradeSheet": "Open Grade Sheet",
+    "viewGradeSheet": "View Grade Sheet",
+    "emptySections": "No assigned sections match the current filter.",
+    "loadSectionsError": "Failed to load your assigned sections.",
+    "backToSections": "Back to Sections",
+    "gradeSheetTitle": "Section Grade Sheet",
+    "courseLabel": "Course",
+    "sectionLabel": "Section",
+    "creditsLabel": "Credits",
+    "shiftLabel": "Shift",
+    "statusLabel": "Workflow Status",
+    "columns": {
+      "studentCode": "Student ID",
+      "studentName": "Student Name",
+      "studentType": "Profile",
+      "enrollmentStatus": "Enrollment",
+      "letterGrade": "Letter Grade",
+      "gradePoints": "Grade Points",
+      "updatedAt": "Last Updated"
+    },
+    "selectGrade": "Select grade",
+    "notGraded": "Not graded",
+    "saveDraft": "Save Draft",
+    "savingDraft": "Saving...",
+    "submitFinal": "Submit Final Grades",
+    "submittingFinal": "Submitting...",
+    "draftSaved": "Draft grades saved successfully.",
+    "submittedSuccess": "Final grades submitted for registrar review.",
+    "noChangesToSave": "Select at least one grade before saving.",
+    "submittedBanner": "Grades have been submitted for registrar review and are now read-only.",
+    "lockedBanner": "Grades are published and locked. Contact the Registrar Office for an audited post-lock override.",
+    "deadlinePassedError": "The grade submission deadline for this semester has passed.",
+    "incompleteGradesError": "All enrolled students must have a letter grade before submitting.",
+    "saveError": "Unable to save grades. Please check your entries and try again.",
+    "loadSheetError": "Failed to load the section grade sheet.",
+    "emptyRoster": "There are no active students enrolled in this section.",
+    "submitModal": {
+      "title": "Submit Final Grades?",
+      "description": "Once submitted for {course} ({section}), your grade sheet becomes read-only until the Registrar reviews, returns, or publishes and locks it.",
+      "cancel": "Cancel",
+      "confirm": "Confirm Submission",
+      "confirming": "Submitting..."
+    }
+  },
+  "adminGrades": {
+    "title": "Grade Review & Publishing",
+    "subtitle": "Review submitted grade sheets, return drafts to instructors, publish and lock final grades, or execute audited post-lock overrides.",
+    "filterLabel": "Filter by Status",
+    "allStatuses": "All Statuses",
+    "instructorLabel": "Instructor",
+    "rosterProgress": "{graded} / {total} graded",
+    "expandGrades": "Review Grades",
+    "collapseGrades": "Hide Grades",
+    "loadingGrades": "Loading grade sheet...",
+    "emptySections": "No sections match the selected status filter.",
+    "loadError": "Failed to load sections for grade review.",
+    "loadSheetError": "Failed to load section grade sheet.",
+    "emptyRoster": "No active roster enrollments in this section.",
+    "columns": {
+      "studentCode": "Student ID",
+      "studentName": "Student Name",
+      "studentType": "Profile",
+      "enrollmentStatus": "Enrollment",
+      "letterGrade": "Grade",
+      "gradePoints": "Points",
+      "actions": "Actions"
+    },
+    "returnToInstructor": "Return to Instructor",
+    "publishAndLock": "Publish & Lock",
+    "overrideGrade": "Override Grade",
+    "notGraded": "Not graded",
+    "returnedSuccess": "Section grades returned to the instructor as DRAFT.",
+    "publishedSuccess": "Section grades published and locked. Students can now view them.",
+    "overrideSuccess": "Locked grade overridden and recorded in the audit log.",
+    "actionError": "Action failed. Please try again.",
+    "returnModal": {
+      "title": "Return Grades to Instructor",
+      "description": "Return {course} ({section}) to DRAFT so the instructor can revise and resubmit.",
+      "commentLabel": "Note to Instructor (Optional)",
+      "commentPlaceholder": "Explain what needs to be reviewed or corrected...",
+      "cancel": "Cancel",
+      "confirm": "Return to Draft",
+      "confirming": "Returning..."
+    },
+    "publishModal": {
+      "title": "Publish & Lock Final Grades?",
+      "description": "Publishing {course} ({section}) immediately releases all grades to enrolled students, updates their GPA and transcripts, and locks the sheet against further editing.",
+      "cancel": "Cancel",
+      "confirm": "Publish & Lock",
+      "confirming": "Publishing..."
+    },
+    "overrideModal": {
+      "title": "Post-Lock Grade Override",
+      "description": "Override the locked grade for {student} ({studentCode}). This change is permanently recorded in the append-only audit log.",
+      "currentGradeLabel": "Current Locked Grade",
+      "newGradeLabel": "New Letter Grade",
+      "reasonLabel": "Mandatory Reason (min 5 characters)",
+      "reasonPlaceholder": "State the official academic approval or clerical correction reason...",
+      "reasonMinError": "Override reason must be at least 5 characters.",
+      "auditNotice": "Before/after grade values, your admin account, timestamp, and reason will be recorded in audit_logs.",
+      "cancel": "Cancel",
+      "confirm": "Save Audited Override",
+      "confirming": "Saving Override..."
+    }
+  },
+  "studentGrades": {
+    "title": "Academic Grades & Transcript",
+    "subtitle": "View your official published semester grades, 4.0 GPA breakdown, and download your bilingual unofficial transcript.",
+    "downloadTranscript": "Download Unofficial PDF Transcript",
+    "studentCodeLabel": "Student ID",
+    "profileTypeLabel": "Student Type",
+    "monasticTitleLabel": "Monastic Title",
+    "pagodaLabel": "Pagoda",
+    "facultyLabel": "Faculty",
+    "majorLabel": "Major",
+    "shiftLabel": "Study Shift",
+    "generationLabel": "Generation",
+    "cumulativeGpa": "Cumulative GPA",
+    "attemptedCredits": "Attempted Credits",
+    "earnedCredits": "Earned Credits",
+    "termGpa": "Term GPA",
+    "termCredits": "Term Credits (Attempted / Earned)",
+    "notAvailable": "N/A",
+    "columns": {
+      "courseCode": "Code",
+      "courseTitle": "Course Title",
+      "section": "Section",
+      "credits": "Credits",
+      "letterGrade": "Grade",
+      "gradePoints": "Points",
+      "qualityPoints": "Quality Pts",
+      "notes": "Notes"
+    },
+    "retakeReplacedBadge": "Retake / Replaced",
+    "nonGpaBadge": "Excluded from GPA",
+    "effectiveNote": "Counted in GPA",
+    "emptyStateTitle": "No Published Grades Yet",
+    "emptyStateDesc": "Only grades that have been published and locked by the Registrar Office appear here and on your unofficial transcript.",
+    "loadError": "Failed to load your published grades.",
+    "unofficialNotice": "Grades shown reflect all Registrar-published and locked records. Retaken courses count only the chronologically latest GPA-bearing attempt; W and I grades are excluded from GPA."
   }
 }

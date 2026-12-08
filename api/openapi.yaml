@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: SBU Academic Portal API
-  version: 0.2.0
+  version: 0.3.0
   description: >-
     REST API for Preah Sīhanouk Rāja Buddhist University
     (ពុទ្ធិកសាកលវិទ្យាល័យព្រះសីហនុរាជ) — Phnom Penh Main Campus.
@@ -341,6 +341,588 @@ paths:
               schema:
                 $ref: "#/components/schemas/ValidationErrorResponse"
 
+  /api/v1/instructor/me/sections:
+    get:
+      operationId: listInstructorSections
+      summary: List sections assigned to the authenticated instructor (INSTRUCTOR only)
+      tags:
+        - Grading
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: grade_status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/GradeStatus"
+        - name: semester_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Assigned campus sections for the current instructor.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SectionListResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (INSTRUCTOR required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid query filter value.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/admin/sections:
+    get:
+      operationId: listAdminSections
+      summary: List all sections in the current campus (ADMIN only)
+      tags:
+        - Grading
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: grade_status
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/GradeStatus"
+        - name: semester_id
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Campus sections matching optional filters.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SectionListResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Invalid query filter value.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/sections/{section_id}/grades:
+    get:
+      operationId: getSectionGrades
+      summary: Fetch section metadata and student roster grades (ADMIN or assigned INSTRUCTOR)
+      tags:
+        - Grading
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: section_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Section grade sheet and roster entries.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SectionGradeSheetResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions or instructor not assigned to section.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Section not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      operationId: saveDraftGrades
+      summary: Bulk save draft grades for a section (ADMIN or assigned INSTRUCTOR)
+      tags:
+        - Grading
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: section_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BulkDraftGradesRequest"
+      responses:
+        "200":
+          description: Draft grades saved and updated grade sheet returned.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SectionGradeSheetResponse"
+        "400":
+          description: One or more enrollments do not belong to the section.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions or instructor not assigned to section.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Section not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Grades are submitted/locked or the submission deadline has passed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Request payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/sections/{section_id}/grades/submit:
+    post:
+      operationId: submitSectionGrades
+      summary: Transition section grades from DRAFT to SUBMITTED (ADMIN or assigned INSTRUCTOR)
+      tags:
+        - Grading
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: section_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Section grades submitted for admin review.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SectionGradeSheetResponse"
+        "400":
+          description: Empty roster or missing grades for one or more enrolled students.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions or instructor not assigned to section.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Section not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Invalid state transition or semester grade deadline passed.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/sections/{section_id}/grades/return:
+    post:
+      operationId: returnSectionGrades
+      summary: Return SUBMITTED section grades back to DRAFT for revision (ADMIN only)
+      tags:
+        - Grading
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: section_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ReturnGradesRequest"
+      responses:
+        "200":
+          description: Section grades returned to DRAFT.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SectionGradeSheetResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Section not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Section is not in SUBMITTED status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Request payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/sections/{section_id}/grades/publish-lock:
+    post:
+      operationId: publishLockSectionGrades
+      summary: Publish and lock SUBMITTED section grades so students can view them (ADMIN only)
+      tags:
+        - Grading
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: section_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Section grades published and locked.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SectionGradeSheetResponse"
+        "400":
+          description: Missing grades for one or more enrolled students.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Section not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Section is not in SUBMITTED status.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/grades/{grade_id}/override:
+    post:
+      operationId: overrideGrade
+      summary: Audited post-lock grade override requiring a non-empty reason (ADMIN only)
+      tags:
+        - Grading
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: grade_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GradeOverrideRequest"
+      responses:
+        "200":
+          description: Locked grade updated and audited.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GradeResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Grade not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Grade is not published and locked.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Request payload failed validation (e.g. reason < 5 characters).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/student/me/grades:
+    get:
+      operationId: getMyGrades
+      summary: Fetch authenticated student's published grades, term GPAs, and cumulative GPA (STUDENT only)
+      tags:
+        - Transcripts
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          description: Student profile and published academic summary.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentAcademicSummaryResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (STUDENT required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Student profile not linked to current user.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/students/{student_id}/academic-summary:
+    get:
+      operationId: getStudentAcademicSummary
+      summary: Fetch a student's published grades, term GPAs, and cumulative GPA (ADMIN only)
+      tags:
+        - Transcripts
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Student profile and published academic summary.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StudentAcademicSummaryResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Student profile not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/student/me/transcript.pdf:
+    get:
+      operationId: downloadMyTranscriptPdf
+      summary: Download bilingual Khmer/English unofficial PDF transcript for the current student (STUDENT only)
+      tags:
+        - Transcripts
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          description: Bilingual A4 unofficial transcript PDF attachment.
+          headers:
+            Content-Disposition:
+              description: Attachment filename formatted as sbu-transcript-{student_code}.pdf
+              schema:
+                type: string
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (STUDENT required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Student profile not linked to current user.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/students/{student_id}/transcript.pdf:
+    get:
+      operationId: downloadStudentTranscriptPdf
+      summary: Download bilingual Khmer/English unofficial PDF transcript for any campus student (ADMIN only)
+      tags:
+        - Transcripts
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: student_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        "200":
+          description: Bilingual A4 unofficial transcript PDF attachment.
+          headers:
+            Content-Disposition:
+              description: Attachment filename formatted as sbu-transcript-{student_code}.pdf
+              schema:
+                type: string
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Student profile not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
 components:
   securitySchemes:
     cookieAuth:
@@ -635,3 +1217,634 @@ components:
           type: string
           minLength: 8
           maxLength: 128
+
+    StudyShift:
+      type: string
+      enum:
+        - MORNING
+        - AFTERNOON
+
+    TeachingDay:
+      type: string
+      enum:
+        - MON
+        - TUE
+        - WED
+        - THU
+        - FRI
+        - SAT
+
+    GradeStatus:
+      type: string
+      enum:
+        - DRAFT
+        - SUBMITTED
+        - PUBLISHED_LOCKED
+
+    SemesterStatus:
+      type: string
+      enum:
+        - UPCOMING
+        - ACTIVE
+        - CLOSED
+
+    StudentType:
+      type: string
+      enum:
+        - MONK_NOVICE
+        - LAY
+
+    DegreeLevel:
+      type: string
+      enum:
+        - ASSOCIATE
+        - BACHELOR
+        - MASTER
+        - PHD
+
+    FoundationYearStatus:
+      type: string
+      enum:
+        - IN_PROGRESS
+        - COMPLETED
+        - EXEMPT
+
+    StudentEnrollmentStatus:
+      type: string
+      enum:
+        - ACTIVE
+        - ON_LEAVE
+        - GRADUATED
+        - SUSPENDED
+        - WITHDRAWN
+
+    EnrollmentStatus:
+      type: string
+      enum:
+        - ENROLLED
+        - DROPPED
+        - WITHDRAWN
+        - COMPLETED
+
+    LetterGrade:
+      type: string
+      enum:
+        - A
+        - A-
+        - B+
+        - B
+        - B-
+        - C+
+        - C
+        - C-
+        - D+
+        - D
+        - F
+        - W
+        - I
+
+    SectionCourseSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - course_code
+        - title_kh
+        - title_en
+        - credits
+      properties:
+        id:
+          type: string
+          format: uuid
+        course_code:
+          type: string
+        title_kh:
+          type: string
+        title_en:
+          type: string
+        credits:
+          type: string
+          description: Fixed-precision decimal credit value (e.g. "3.0").
+
+    SectionSemesterSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - academic_year
+        - term_number
+        - status
+        - grade_submission_deadline
+      properties:
+        id:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+        term_number:
+          type: integer
+          enum:
+            - 1
+            - 2
+        status:
+          $ref: "#/components/schemas/SemesterStatus"
+        grade_submission_deadline:
+          type: string
+          format: date-time
+
+    SectionInstructorSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - full_name_kh
+        - full_name_en
+        - email
+      properties:
+        id:
+          type: string
+          format: uuid
+        full_name_kh:
+          type: string
+        full_name_en:
+          type: string
+        email:
+          type: string
+          format: email
+
+    SectionSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - section_code
+        - shift
+        - days_of_week
+        - start_time
+        - end_time
+        - room
+        - max_capacity
+        - grade_status
+        - enrolled_count
+        - graded_count
+        - course
+        - semester
+        - instructor
+      properties:
+        id:
+          type: string
+          format: uuid
+        section_code:
+          type: string
+        shift:
+          $ref: "#/components/schemas/StudyShift"
+        days_of_week:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/TeachingDay"
+        start_time:
+          type: string
+          examples:
+            - "07:30"
+        end_time:
+          type: string
+          examples:
+            - "10:30"
+        room:
+          type:
+            - string
+            - "null"
+        max_capacity:
+          type: integer
+        grade_status:
+          $ref: "#/components/schemas/GradeStatus"
+        enrolled_count:
+          type: integer
+        graded_count:
+          type: integer
+        course:
+          $ref: "#/components/schemas/SectionCourseSummary"
+        semester:
+          $ref: "#/components/schemas/SectionSemesterSummary"
+        instructor:
+          oneOf:
+            - $ref: "#/components/schemas/SectionInstructorSummary"
+            - type: "null"
+
+    SectionListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/SectionSummary"
+        total:
+          type: integer
+
+    SectionRosterStudent:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - student_code
+        - full_name_kh
+        - full_name_en
+        - student_type
+      properties:
+        id:
+          type: string
+          format: uuid
+        student_code:
+          type: string
+        full_name_kh:
+          type: string
+        full_name_en:
+          type: string
+        student_type:
+          $ref: "#/components/schemas/StudentType"
+
+    SectionRosterGrade:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - letter_grade
+        - grade_points
+        - is_published
+        - submitted_at
+        - locked_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        letter_grade:
+          $ref: "#/components/schemas/LetterGrade"
+        grade_points:
+          type:
+            - string
+            - "null"
+        is_published:
+          type: boolean
+        submitted_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        locked_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    SectionRosterGradeItem:
+      type: object
+      additionalProperties: false
+      required:
+        - enrollment_id
+        - enrollment_status
+        - student
+        - grade
+      properties:
+        enrollment_id:
+          type: string
+          format: uuid
+        enrollment_status:
+          $ref: "#/components/schemas/EnrollmentStatus"
+        student:
+          $ref: "#/components/schemas/SectionRosterStudent"
+        grade:
+          oneOf:
+            - $ref: "#/components/schemas/SectionRosterGrade"
+            - type: "null"
+
+    SectionGradeSheetResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - section
+        - items
+      properties:
+        section:
+          $ref: "#/components/schemas/SectionSummary"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/SectionRosterGradeItem"
+
+    GradeEntryInput:
+      type: object
+      additionalProperties: false
+      required:
+        - enrollment_id
+        - letter_grade
+      properties:
+        enrollment_id:
+          type: string
+          format: uuid
+        letter_grade:
+          $ref: "#/components/schemas/LetterGrade"
+
+    BulkDraftGradesRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - grades
+      properties:
+        grades:
+          type: array
+          minItems: 1
+          maxItems: 500
+          items:
+            $ref: "#/components/schemas/GradeEntryInput"
+
+    ReturnGradesRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        comment:
+          type:
+            - string
+            - "null"
+          maxLength: 500
+
+    GradeOverrideRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - letter_grade
+        - reason
+      properties:
+        letter_grade:
+          $ref: "#/components/schemas/LetterGrade"
+        reason:
+          type: string
+          minLength: 5
+          maxLength: 500
+
+    GradeDetail:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - enrollment_id
+        - letter_grade
+        - grade_points
+        - is_published
+        - submitted_at
+        - locked_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        enrollment_id:
+          type: string
+          format: uuid
+        letter_grade:
+          $ref: "#/components/schemas/LetterGrade"
+        grade_points:
+          type:
+            - string
+            - "null"
+        is_published:
+          type: boolean
+        submitted_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        locked_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    GradeResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - grade
+      properties:
+        grade:
+          $ref: "#/components/schemas/GradeDetail"
+
+    AcademicUnitSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - code
+        - name_kh
+        - name_en
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        name_kh:
+          type: string
+        name_en:
+          type: string
+
+    StudentSummaryProfile:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - student_code
+        - full_name_kh
+        - full_name_en
+        - student_type
+        - monastic_title_kh
+        - monastic_title_en
+        - pagoda_name_kh
+        - pagoda_name_en
+        - degree_level
+        - generation
+        - study_shift
+        - foundation_year_status
+        - enrollment_status
+        - faculty
+        - major
+      properties:
+        id:
+          type: string
+          format: uuid
+        student_code:
+          type: string
+        full_name_kh:
+          type: string
+        full_name_en:
+          type: string
+        student_type:
+          $ref: "#/components/schemas/StudentType"
+        monastic_title_kh:
+          type:
+            - string
+            - "null"
+        monastic_title_en:
+          type:
+            - string
+            - "null"
+        pagoda_name_kh:
+          type:
+            - string
+            - "null"
+        pagoda_name_en:
+          type:
+            - string
+            - "null"
+        degree_level:
+          $ref: "#/components/schemas/DegreeLevel"
+        generation:
+          type: integer
+        study_shift:
+          $ref: "#/components/schemas/StudyShift"
+        foundation_year_status:
+          $ref: "#/components/schemas/FoundationYearStatus"
+        enrollment_status:
+          $ref: "#/components/schemas/StudentEnrollmentStatus"
+        faculty:
+          $ref: "#/components/schemas/AcademicUnitSummary"
+        major:
+          $ref: "#/components/schemas/AcademicUnitSummary"
+
+    CourseGradeResult:
+      type: object
+      additionalProperties: false
+      required:
+        - enrollment_id
+        - grade_id
+        - course_id
+        - course_code
+        - course_title_kh
+        - course_title_en
+        - section_code
+        - credits
+        - letter_grade
+        - grade_points
+        - quality_points
+        - is_effective_for_gpa
+        - is_replaced_by_retake
+        - locked_at
+      properties:
+        enrollment_id:
+          type: string
+          format: uuid
+        grade_id:
+          type: string
+          format: uuid
+        course_id:
+          type: string
+          format: uuid
+        course_code:
+          type: string
+        course_title_kh:
+          type: string
+        course_title_en:
+          type: string
+        section_code:
+          type: string
+        credits:
+          type: string
+        letter_grade:
+          $ref: "#/components/schemas/LetterGrade"
+        grade_points:
+          type:
+            - string
+            - "null"
+        quality_points:
+          type:
+            - string
+            - "null"
+        is_effective_for_gpa:
+          type: boolean
+        is_replaced_by_retake:
+          type: boolean
+        locked_at:
+          type:
+            - string
+            - "null"
+          format: date-time
+
+    SemesterSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - semester_id
+        - academic_year
+        - term_number
+        - term_attempted_credits
+        - term_earned_credits
+        - term_gpa
+        - courses
+      properties:
+        semester_id:
+          type: string
+          format: uuid
+        academic_year:
+          type: string
+        term_number:
+          type: integer
+          enum:
+            - 1
+            - 2
+        term_attempted_credits:
+          type: string
+        term_earned_credits:
+          type: string
+        term_gpa:
+          type:
+            - string
+            - "null"
+        courses:
+          type: array
+          items:
+            $ref: "#/components/schemas/CourseGradeResult"
+
+    AcademicSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - cumulative_gpa
+        - total_attempted_credits
+        - total_earned_credits
+        - semesters
+      properties:
+        cumulative_gpa:
+          type:
+            - string
+            - "null"
+        total_attempted_credits:
+          type: string
+        total_earned_credits:
+          type: string
+        semesters:
+          type: array
+          items:
+            $ref: "#/components/schemas/SemesterSummary"
+
+    StudentAcademicSummaryResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - student
+        - summary
+      properties:
+        student:
+          $ref: "#/components/schemas/StudentSummaryProfile"
+        summary:
+          $ref: "#/components/schemas/AcademicSummary"

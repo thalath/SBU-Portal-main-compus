@@ -245,7 +245,7 @@
 
 ---
 
-### M2-T1: Academic & Grading Core ORM Models (`faculties` → `grades`)
+### [x] M2-T1: Academic & Grading Core ORM Models (`faculties` → `grades`)
 - **Estimate:** 60 min
 - **Files (4):** `api/app/models/academic.py`, `api/app/models/student.py`, `api/app/models/grading.py`, `api/app/models/__init__.py`
 - **Links:** [PRD §3.2–§3.4](./PRD.md#32-academic-hierarchy) · [DESIGN §4.2](./DESIGN.md#42-core-tables--key-constraints)
@@ -259,7 +259,7 @@
 
 ---
 
-### M2-T2: Migration `0003_academic_grading_core` & Rich SBU Phnom Penh Seed Dataset
+### [x] M2-T2: Migration `0003_academic_grading_core` & Rich SBU Phnom Penh Seed Dataset
 - **Estimate:** 60 min
 - **Files (2):** `api/migrations/versions/0003_academic_grading_core.py`, `api/app/seed.py`
 - **Links:** [PRD §3.2](./PRD.md#32-academic-hierarchy) · [PRD §6.4](./PRD.md#64-key-data-integrity-constraints) · [PLAN M2](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34)
@@ -270,7 +270,7 @@
 
 ---
 
-### M2-T3: 4.0 GPA & Retake Engine (`gpa_service.py`) + Decimal Unit Test Suite
+### [x] M2-T3: 4.0 GPA & Retake Engine (`gpa_service.py`) + Decimal Unit Test Suite
 - **Estimate:** 60 min
 - **Files (3):** `api/app/services/gpa_service.py`, `api/app/services/__init__.py`, `api/tests/test_gpa_service.py`
 - **Links:** [PRD FR-07](./PRD.md#fr-07-grading-workflow--40-gpa-engine) · [DESIGN §5.2](./DESIGN.md#52-40-gpa--retake-engine-gpa_servicepy) · [AGENTS.md](../AGENTS.md)
@@ -285,7 +285,7 @@
 
 ---
 
-### M2-T4: Grading Workflow Service (`grading_service.py`) & State-Machine Rules
+### [x] M2-T4: Grading Workflow Service (`grading_service.py`) & State-Machine Rules
 - **Estimate:** 55 min
 - **Files (3):** `api/app/services/grading_service.py`, `api/app/schemas/grading.py`, `api/app/services/__init__.py`
 - **Links:** [PRD FR-07](./PRD.md#grade-submission-locking--override-state-machine) · [DESIGN §5.3](./DESIGN.md#53-grading-workflow--override-rules-grading_servicepy)
@@ -301,7 +301,7 @@
 
 ---
 
-### M2-T5: Grading & Academic Summary API Endpoints + State-Machine Integration Tests
+### [x] M2-T5: Grading & Academic Summary API Endpoints + State-Machine Integration Tests
 - **Estimate:** 60 min
 - **Files (4):** `api/app/blueprints/grading.py`, `api/app/blueprints/__init__.py`, `api/app/__init__.py`, `api/tests/test_grading_workflow.py`
 - **Links:** [DESIGN §2](./DESIGN.md#2-requirement-traceability-matrix-prd--screen--api--data) · [DESIGN §5.1](./DESIGN.md#51-authentication--rbac-enforcement)
@@ -316,7 +316,7 @@
 
 ---
 
-### M2-T6: Bilingual Khmer PDF Unofficial Transcript Service, Endpoints & Smoke Test
+### [x] M2-T6: Bilingual Khmer PDF Unofficial Transcript Service, Endpoints & Smoke Test
 - **Estimate:** 60 min
 - **Files (5):** `api/app/templates/transcript.html`, `api/app/services/transcript_service.py`, `api/app/blueprints/transcripts.py`, `api/app/__init__.py`, `api/tests/test_transcript_pdf.py`
 - **Links:** [PRD FR-08](./PRD.md#fr-08-printable-bilingual-pdf-unofficial-transcripts) · [DESIGN §5.5](./DESIGN.md#55-bilingual-khmer-pdf-transcripts-transcript_servicepy)
@@ -329,7 +329,7 @@
 
 ---
 
-### M2-T7: OpenAPI 3.1 Spec Sync, Regenerated Web Types & Typed Grading/Transcript Client
+### [x] M2-T7: OpenAPI 3.1 Spec Sync, Regenerated Web Types & Typed Grading/Transcript Client
 - **Estimate:** 50 min
 - **Files (3):** `api/openapi.yaml`, `web/src/lib/api-types.d.ts`, `web/src/lib/api-client.ts`
 - **Links:** [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off) · [AGENTS.md](../AGENTS.md)
@@ -341,7 +341,7 @@
 
 ---
 
-### M2-T8: Bilingual M2 Dictionary Parity (`en.json` / `km.json`) & Role Navigation Updates
+### [x] M2-T8: Bilingual M2 Dictionary Parity (`en.json` / `km.json`) & Role Navigation Updates
 - **Estimate:** 45 min
 - **Files (3):** `web/messages/en.json`, `web/messages/km.json`, `web/src/components/AppShell.tsx`
 - **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
@@ -352,7 +352,7 @@
 
 ---
 
-### M2-T9: Instructor Sections & Inline Grade Entry UI (`/[locale]/instructor/sections*`)
+### [x] M2-T9: Instructor Sections & Inline Grade Entry UI (`/[locale]/instructor/sections*`)
 - **Estimate:** 60 min
 - **Files (3):** `web/src/app/[locale]/instructor/sections/page.tsx`, `web/src/app/[locale]/instructor/sections/[id]/grades/page.tsx`, `web/src/components/instructor/SectionGradesClient.tsx`
 - **Links:** [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts) · [PRD FR-07](./PRD.md#fr-07-grading-workflow--40-gpa-engine)
@@ -363,7 +363,7 @@
 
 ---
 
-### M2-T10: Admin Grade Review, Publish/Lock & Audited Override UI (`/[locale]/admin/grades`)
+### [x] M2-T10: Admin Grade Review, Publish/Lock & Audited Override UI (`/[locale]/admin/grades`)
 - **Estimate:** 60 min
 - **Files (2):** `web/src/app/[locale]/admin/grades/page.tsx`, `web/src/components/admin/AdminGradesClient.tsx`
 - **Links:** [PRD FR-07](./PRD.md#grade-submission-locking--override-state-machine) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
@@ -374,7 +374,7 @@
 
 ---
 
-### M2-T11: Student Published Grades, GPA & PDF Transcript UI (`/[locale]/student/grades`) + M2 Exit Demo
+### [x] M2-T11: Student Published Grades, GPA & PDF Transcript UI (`/[locale]/student/grades`) + M2 Exit Demo
 - **Estimate:** 60 min
 - **Files (2):** `web/src/app/[locale]/student/grades/page.tsx`, `web/src/components/student/StudentGradesClient.tsx`
 - **Links:** [PRD FR-07](./PRD.md#fr-07-grading-workflow--40-gpa-engine) · [PRD FR-08](./PRD.md#fr-08-printable-bilingual-pdf-unofficial-transcripts) · [PLAN M2 Demo](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34)

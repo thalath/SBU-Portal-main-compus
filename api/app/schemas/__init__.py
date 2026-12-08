@@ -8,12 +8,24 @@ from app.schemas.auth import (
     format_validation_error,
     serialize_user,
 )
+from app.schemas.grading import (
+    BulkDraftGradesRequest,
+    GradeEntryInput,
+    GradeOverrideRequest,
+    LetterGrade,
+    ReturnGradesRequest,
+)
 
 __all__ = [
+    "BulkDraftGradesRequest",
     "ChangePasswordRequest",
     "CreateUserRequest",
+    "GradeEntryInput",
+    "GradeOverrideRequest",
+    "LetterGrade",
     "LoginRequest",
     "PreferencesUpdateRequest",
+    "ReturnGradesRequest",
     "UpdateUserRequest",
     "format_validation_error",
     "serialize_user",

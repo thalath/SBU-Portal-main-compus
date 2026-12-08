@@ -161,6 +161,194 @@ export interface paths {
         patch: operations["updateUser"];
         trace?: never;
     };
+    "/api/v1/instructor/me/sections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List sections assigned to the authenticated instructor (INSTRUCTOR only) */
+        get: operations["listInstructorSections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/sections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List all sections in the current campus (ADMIN only) */
+        get: operations["listAdminSections"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sections/{section_id}/grades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fetch section metadata and student roster grades (ADMIN or assigned INSTRUCTOR) */
+        get: operations["getSectionGrades"];
+        /** Bulk save draft grades for a section (ADMIN or assigned INSTRUCTOR) */
+        put: operations["saveDraftGrades"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sections/{section_id}/grades/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Transition section grades from DRAFT to SUBMITTED (ADMIN or assigned INSTRUCTOR) */
+        post: operations["submitSectionGrades"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sections/{section_id}/grades/return": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Return SUBMITTED section grades back to DRAFT for revision (ADMIN only) */
+        post: operations["returnSectionGrades"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/sections/{section_id}/grades/publish-lock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Publish and lock SUBMITTED section grades so students can view them (ADMIN only) */
+        post: operations["publishLockSectionGrades"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/grades/{grade_id}/override": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Audited post-lock grade override requiring a non-empty reason (ADMIN only) */
+        post: operations["overrideGrade"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/me/grades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fetch authenticated student's published grades, term GPAs, and cumulative GPA (STUDENT only) */
+        get: operations["getMyGrades"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students/{student_id}/academic-summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Fetch a student's published grades, term GPAs, and cumulative GPA (ADMIN only) */
+        get: operations["getStudentAcademicSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/student/me/transcript.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download bilingual Khmer/English unofficial PDF transcript for the current student (STUDENT only) */
+        get: operations["downloadMyTranscriptPdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/students/{student_id}/transcript.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Download bilingual Khmer/English unofficial PDF transcript for any campus student (ADMIN only) */
+        get: operations["downloadStudentTranscriptPdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -262,6 +450,208 @@ export interface components {
             preferred_locale?: components["schemas"]["LocaleCode"];
             is_active?: boolean;
             temporary_password?: string;
+        };
+        /** @enum {string} */
+        StudyShift: "MORNING" | "AFTERNOON";
+        /** @enum {string} */
+        TeachingDay: "MON" | "TUE" | "WED" | "THU" | "FRI" | "SAT";
+        /** @enum {string} */
+        GradeStatus: "DRAFT" | "SUBMITTED" | "PUBLISHED_LOCKED";
+        /** @enum {string} */
+        SemesterStatus: "UPCOMING" | "ACTIVE" | "CLOSED";
+        /** @enum {string} */
+        StudentType: "MONK_NOVICE" | "LAY";
+        /** @enum {string} */
+        DegreeLevel: "ASSOCIATE" | "BACHELOR" | "MASTER" | "PHD";
+        /** @enum {string} */
+        FoundationYearStatus: "IN_PROGRESS" | "COMPLETED" | "EXEMPT";
+        /** @enum {string} */
+        StudentEnrollmentStatus: "ACTIVE" | "ON_LEAVE" | "GRADUATED" | "SUSPENDED" | "WITHDRAWN";
+        /** @enum {string} */
+        EnrollmentStatus: "ENROLLED" | "DROPPED" | "WITHDRAWN" | "COMPLETED";
+        /** @enum {string} */
+        LetterGrade: "A" | "A-" | "B+" | "B" | "B-" | "C+" | "C" | "C-" | "D+" | "D" | "F" | "W" | "I";
+        SectionCourseSummary: {
+            /** Format: uuid */
+            id: string;
+            course_code: string;
+            title_kh: string;
+            title_en: string;
+            /** @description Fixed-precision decimal credit value (e.g. "3.0"). */
+            credits: string;
+        };
+        SectionSemesterSummary: {
+            /** Format: uuid */
+            id: string;
+            academic_year: string;
+            /** @enum {integer} */
+            term_number: 1 | 2;
+            status: components["schemas"]["SemesterStatus"];
+            /** Format: date-time */
+            grade_submission_deadline: string;
+        };
+        SectionInstructorSummary: {
+            /** Format: uuid */
+            id: string;
+            full_name_kh: string;
+            full_name_en: string;
+            /** Format: email */
+            email: string;
+        };
+        SectionSummary: {
+            /** Format: uuid */
+            id: string;
+            section_code: string;
+            shift: components["schemas"]["StudyShift"];
+            days_of_week: components["schemas"]["TeachingDay"][];
+            /** @example 07:30 */
+            start_time: string;
+            /** @example 10:30 */
+            end_time: string;
+            room: string | null;
+            max_capacity: number;
+            grade_status: components["schemas"]["GradeStatus"];
+            enrolled_count: number;
+            graded_count: number;
+            course: components["schemas"]["SectionCourseSummary"];
+            semester: components["schemas"]["SectionSemesterSummary"];
+            instructor: components["schemas"]["SectionInstructorSummary"] | null;
+        };
+        SectionListResponse: {
+            items: components["schemas"]["SectionSummary"][];
+            total: number;
+        };
+        SectionRosterStudent: {
+            /** Format: uuid */
+            id: string;
+            student_code: string;
+            full_name_kh: string;
+            full_name_en: string;
+            student_type: components["schemas"]["StudentType"];
+        };
+        SectionRosterGrade: {
+            /** Format: uuid */
+            id: string;
+            letter_grade: components["schemas"]["LetterGrade"];
+            grade_points: string | null;
+            is_published: boolean;
+            /** Format: date-time */
+            submitted_at: string | null;
+            /** Format: date-time */
+            locked_at: string | null;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        SectionRosterGradeItem: {
+            /** Format: uuid */
+            enrollment_id: string;
+            enrollment_status: components["schemas"]["EnrollmentStatus"];
+            student: components["schemas"]["SectionRosterStudent"];
+            grade: components["schemas"]["SectionRosterGrade"] | null;
+        };
+        SectionGradeSheetResponse: {
+            section: components["schemas"]["SectionSummary"];
+            items: components["schemas"]["SectionRosterGradeItem"][];
+        };
+        GradeEntryInput: {
+            /** Format: uuid */
+            enrollment_id: string;
+            letter_grade: components["schemas"]["LetterGrade"];
+        };
+        BulkDraftGradesRequest: {
+            grades: components["schemas"]["GradeEntryInput"][];
+        };
+        ReturnGradesRequest: {
+            comment?: string | null;
+        };
+        GradeOverrideRequest: {
+            letter_grade: components["schemas"]["LetterGrade"];
+            reason: string;
+        };
+        GradeDetail: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            enrollment_id: string;
+            letter_grade: components["schemas"]["LetterGrade"];
+            grade_points: string | null;
+            is_published: boolean;
+            /** Format: date-time */
+            submitted_at: string | null;
+            /** Format: date-time */
+            locked_at: string | null;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        GradeResponse: {
+            grade: components["schemas"]["GradeDetail"];
+        };
+        AcademicUnitSummary: {
+            /** Format: uuid */
+            id: string;
+            code: string;
+            name_kh: string;
+            name_en: string;
+        };
+        StudentSummaryProfile: {
+            /** Format: uuid */
+            id: string;
+            student_code: string;
+            full_name_kh: string;
+            full_name_en: string;
+            student_type: components["schemas"]["StudentType"];
+            monastic_title_kh: string | null;
+            monastic_title_en: string | null;
+            pagoda_name_kh: string | null;
+            pagoda_name_en: string | null;
+            degree_level: components["schemas"]["DegreeLevel"];
+            generation: number;
+            study_shift: components["schemas"]["StudyShift"];
+            foundation_year_status: components["schemas"]["FoundationYearStatus"];
+            enrollment_status: components["schemas"]["StudentEnrollmentStatus"];
+            faculty: components["schemas"]["AcademicUnitSummary"];
+            major: components["schemas"]["AcademicUnitSummary"];
+        };
+        CourseGradeResult: {
+            /** Format: uuid */
+            enrollment_id: string;
+            /** Format: uuid */
+            grade_id: string;
+            /** Format: uuid */
+            course_id: string;
+            course_code: string;
+            course_title_kh: string;
+            course_title_en: string;
+            section_code: string;
+            credits: string;
+            letter_grade: components["schemas"]["LetterGrade"];
+            grade_points: string | null;
+            quality_points: string | null;
+            is_effective_for_gpa: boolean;
+            is_replaced_by_retake: boolean;
+            /** Format: date-time */
+            locked_at: string | null;
+        };
+        SemesterSummary: {
+            /** Format: uuid */
+            semester_id: string;
+            academic_year: string;
+            /** @enum {integer} */
+            term_number: 1 | 2;
+            term_attempted_credits: string;
+            term_earned_credits: string;
+            term_gpa: string | null;
+            courses: components["schemas"]["CourseGradeResult"][];
+        };
+        AcademicSummary: {
+            cumulative_gpa: string | null;
+            total_attempted_credits: string;
+            total_earned_credits: string;
+            semesters: components["schemas"]["SemesterSummary"][];
+        };
+        StudentAcademicSummaryResponse: {
+            student: components["schemas"]["StudentSummaryProfile"];
+            summary: components["schemas"]["AcademicSummary"];
         };
     };
     responses: never;
@@ -683,6 +1073,707 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    listInstructorSections: {
+        parameters: {
+            query?: {
+                grade_status?: components["schemas"]["GradeStatus"];
+                semester_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Assigned campus sections for the current instructor. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionListResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (INSTRUCTOR required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid query filter value. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    listAdminSections: {
+        parameters: {
+            query?: {
+                grade_status?: components["schemas"]["GradeStatus"];
+                semester_id?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Campus sections matching optional filters. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionListResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (ADMIN required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid query filter value. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getSectionGrades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Section grade sheet and roster entries. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionGradeSheetResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions or instructor not assigned to section. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section not found in the current campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    saveDraftGrades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkDraftGradesRequest"];
+            };
+        };
+        responses: {
+            /** @description Draft grades saved and updated grade sheet returned. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionGradeSheetResponse"];
+                };
+            };
+            /** @description One or more enrollments do not belong to the section. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions or instructor not assigned to section. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section not found in the current campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Grades are submitted/locked or the submission deadline has passed. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request payload failed validation. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    submitSectionGrades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Section grades submitted for admin review. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionGradeSheetResponse"];
+                };
+            };
+            /** @description Empty roster or missing grades for one or more enrolled students. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions or instructor not assigned to section. */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section not found in the current campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Invalid state transition or semester grade deadline passed. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    returnSectionGrades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["ReturnGradesRequest"];
+            };
+        };
+        responses: {
+            /** @description Section grades returned to DRAFT. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionGradeSheetResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (ADMIN required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section not found in the current campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section is not in SUBMITTED status. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request payload failed validation. */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    publishLockSectionGrades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                section_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Section grades published and locked. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SectionGradeSheetResponse"];
+                };
+            };
+            /** @description Missing grades for one or more enrolled students. */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (ADMIN required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section not found in the current campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Section is not in SUBMITTED status. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    overrideGrade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                grade_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["GradeOverrideRequest"];
+            };
+        };
+        responses: {
+            /** @description Locked grade updated and audited. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GradeResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (ADMIN required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Grade not found in the current campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Grade is not published and locked. */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Request payload failed validation (e.g. reason < 5 characters). */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValidationErrorResponse"];
+                };
+            };
+        };
+    };
+    getMyGrades: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Student profile and published academic summary. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentAcademicSummaryResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (STUDENT required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Student profile not linked to current user. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    getStudentAcademicSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Student profile and published academic summary. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StudentAcademicSummaryResponse"];
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (ADMIN required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Student profile not found in the current campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    downloadMyTranscriptPdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Bilingual A4 unofficial transcript PDF attachment. */
+            200: {
+                headers: {
+                    /** @description Attachment filename formatted as sbu-transcript-{student_code}.pdf */
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (STUDENT required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Student profile not linked to current user. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    downloadStudentTranscriptPdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                student_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Bilingual A4 unofficial transcript PDF attachment. */
+            200: {
+                headers: {
+                    /** @description Attachment filename formatted as sbu-transcript-{student_code}.pdf */
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": string;
+                };
+            };
+            /** @description Unauthenticated or revoked session. */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Insufficient permissions (ADMIN required). */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Student profile not found in the current campus. */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
                 };
             };
         };

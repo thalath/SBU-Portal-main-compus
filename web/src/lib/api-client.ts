@@ -25,6 +25,53 @@ export type PreferencesUpdateRequest =
 export type CreateUserRequest = components["schemas"]["CreateUserRequest"];
 export type UpdateUserRequest = components["schemas"]["UpdateUserRequest"];
 
+export type StudyShift = components["schemas"]["StudyShift"];
+export type TeachingDay = components["schemas"]["TeachingDay"];
+export type GradeStatus = components["schemas"]["GradeStatus"];
+export type SemesterStatus = components["schemas"]["SemesterStatus"];
+export type StudentType = components["schemas"]["StudentType"];
+export type DegreeLevel = components["schemas"]["DegreeLevel"];
+export type FoundationYearStatus =
+  components["schemas"]["FoundationYearStatus"];
+export type StudentEnrollmentStatus =
+  components["schemas"]["StudentEnrollmentStatus"];
+export type EnrollmentStatus = components["schemas"]["EnrollmentStatus"];
+export type LetterGrade = components["schemas"]["LetterGrade"];
+
+export type SectionCourseSummary =
+  components["schemas"]["SectionCourseSummary"];
+export type SectionSemesterSummary =
+  components["schemas"]["SectionSemesterSummary"];
+export type SectionInstructorSummary =
+  components["schemas"]["SectionInstructorSummary"];
+export type SectionSummary = components["schemas"]["SectionSummary"];
+export type SectionListResponse = components["schemas"]["SectionListResponse"];
+export type SectionRosterStudent =
+  components["schemas"]["SectionRosterStudent"];
+export type SectionRosterGrade = components["schemas"]["SectionRosterGrade"];
+export type SectionRosterGradeItem =
+  components["schemas"]["SectionRosterGradeItem"];
+export type SectionGradeSheetResponse =
+  components["schemas"]["SectionGradeSheetResponse"];
+
+export type GradeEntryInput = components["schemas"]["GradeEntryInput"];
+export type BulkDraftGradesRequest =
+  components["schemas"]["BulkDraftGradesRequest"];
+export type ReturnGradesRequest = components["schemas"]["ReturnGradesRequest"];
+export type GradeOverrideRequest =
+  components["schemas"]["GradeOverrideRequest"];
+export type GradeDetail = components["schemas"]["GradeDetail"];
+export type GradeResponse = components["schemas"]["GradeResponse"];
+
+export type AcademicUnitSummary = components["schemas"]["AcademicUnitSummary"];
+export type StudentSummaryProfile =
+  components["schemas"]["StudentSummaryProfile"];
+export type CourseGradeResult = components["schemas"]["CourseGradeResult"];
+export type SemesterSummary = components["schemas"]["SemesterSummary"];
+export type AcademicSummary = components["schemas"]["AcademicSummary"];
+export type StudentAcademicSummaryResponse =
+  components["schemas"]["StudentAcademicSummaryResponse"];
+
 export interface ApiResult<T> {
   ok: boolean;
   status: number;
@@ -201,4 +248,156 @@ export async function updateUser(
       body: payload,
     },
   );
+}
+
+export interface ListSectionsFilters {
+  grade_status?: GradeStatus;
+  semester_id?: string;
+}
+
+function buildSectionQueryPath(
+  basePath: string,
+  filters: ListSectionsFilters = {},
+): string {
+  const params = new URLSearchParams();
+  if (filters.grade_status) {
+    params.set("grade_status", filters.grade_status);
+  }
+  if (filters.semester_id && filters.semester_id.trim()) {
+    params.set("semester_id", filters.semester_id.trim());
+  }
+  const query = params.toString();
+  return query ? `${basePath}?${query}` : basePath;
+}
+
+export async function listInstructorSections(
+  filters: ListSectionsFilters = {},
+  cookieHeader?: string,
+): Promise<ApiResult<SectionListResponse | ErrorResponse>> {
+  return apiFetch<SectionListResponse | ErrorResponse>(
+    buildSectionQueryPath("/api/v1/instructor/me/sections", filters),
+    {
+      method: "GET",
+      cookieHeader,
+    },
+  );
+}
+
+export async function listAdminSections(
+  filters: ListSectionsFilters = {},
+  cookieHeader?: string,
+): Promise<ApiResult<SectionListResponse | ErrorResponse>> {
+  return apiFetch<SectionListResponse | ErrorResponse>(
+    buildSectionQueryPath("/api/v1/admin/sections", filters),
+    {
+      method: "GET",
+      cookieHeader,
+    },
+  );
+}
+
+export async function getSectionGrades(
+  sectionId: string,
+  cookieHeader?: string,
+): Promise<ApiResult<SectionGradeSheetResponse | ErrorResponse>> {
+  return apiFetch<SectionGradeSheetResponse | ErrorResponse>(
+    `/api/v1/sections/${encodeURIComponent(sectionId)}/grades`,
+    {
+      method: "GET",
+      cookieHeader,
+    },
+  );
+}
+
+export async function saveDraftGrades(
+  sectionId: string,
+  payload: BulkDraftGradesRequest,
+): Promise<ApiResult<SectionGradeSheetResponse | ApiErrorResponse>> {
+  return apiFetch<SectionGradeSheetResponse | ApiErrorResponse>(
+    `/api/v1/sections/${encodeURIComponent(sectionId)}/grades`,
+    {
+      method: "PUT",
+      body: payload,
+    },
+  );
+}
+
+export async function submitSectionGrades(
+  sectionId: string,
+): Promise<ApiResult<SectionGradeSheetResponse | ErrorResponse>> {
+  return apiFetch<SectionGradeSheetResponse | ErrorResponse>(
+    `/api/v1/sections/${encodeURIComponent(sectionId)}/grades/submit`,
+    {
+      method: "POST",
+    },
+  );
+}
+
+export async function returnSectionGrades(
+  sectionId: string,
+  payload?: ReturnGradesRequest,
+): Promise<ApiResult<SectionGradeSheetResponse | ApiErrorResponse>> {
+  return apiFetch<SectionGradeSheetResponse | ApiErrorResponse>(
+    `/api/v1/sections/${encodeURIComponent(sectionId)}/grades/return`,
+    payload !== undefined
+      ? { method: "POST", body: payload }
+      : { method: "POST" },
+  );
+}
+
+export async function publishLockSectionGrades(
+  sectionId: string,
+): Promise<ApiResult<SectionGradeSheetResponse | ErrorResponse>> {
+  return apiFetch<SectionGradeSheetResponse | ErrorResponse>(
+    `/api/v1/sections/${encodeURIComponent(sectionId)}/grades/publish-lock`,
+    {
+      method: "POST",
+    },
+  );
+}
+
+export async function overrideGrade(
+  gradeId: string,
+  payload: GradeOverrideRequest,
+): Promise<ApiResult<GradeResponse | ApiErrorResponse>> {
+  return apiFetch<GradeResponse | ApiErrorResponse>(
+    `/api/v1/grades/${encodeURIComponent(gradeId)}/override`,
+    {
+      method: "POST",
+      body: payload,
+    },
+  );
+}
+
+export async function getMyGrades(
+  cookieHeader?: string,
+): Promise<ApiResult<StudentAcademicSummaryResponse | ErrorResponse>> {
+  return apiFetch<StudentAcademicSummaryResponse | ErrorResponse>(
+    "/api/v1/student/me/grades",
+    {
+      method: "GET",
+      cookieHeader,
+    },
+  );
+}
+
+export async function getStudentAcademicSummary(
+  studentId: string,
+  cookieHeader?: string,
+): Promise<ApiResult<StudentAcademicSummaryResponse | ErrorResponse>> {
+  return apiFetch<StudentAcademicSummaryResponse | ErrorResponse>(
+    `/api/v1/students/${encodeURIComponent(studentId)}/academic-summary`,
+    {
+      method: "GET",
+      cookieHeader,
+    },
+  );
+}
+
+export function getMyTranscriptPdfUrl(): string {
+  return "/api/v1/student/me/transcript.pdf";
+}
+
+export function getStudentTranscriptPdfUrl(studentId: string): string {
+  return `/api/v1/students/${encodeURIComponent(studentId)}/transcript.pdf`;
 }

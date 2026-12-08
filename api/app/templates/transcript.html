@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="utf-8" />
+  <title>Unofficial Transcript — {{ student.student_code }}</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm 18mm 15mm;
+      @bottom-left {
+        content: "UNOFFICIAL TRANSCRIPT • ព្រឹត្តិបត្រពិន្ទុក្រៅផ្លូវការ";
+        font-family: "Noto Sans Khmer", sans-serif;
+        font-size: 7.5pt;
+        color: #78716c;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " / " counter(pages);
+        font-family: "Noto Sans Khmer", sans-serif;
+        font-size: 7.5pt;
+        color: #78716c;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Noto Sans Khmer", sans-serif;
+      font-size: 9pt;
+      line-height: 1.65;
+      color: #1c1917;
+    }
+
+    .watermark {
+      position: fixed;
+      top: 44%;
+      left: 50%;
+      width: 150%;
+      transform: translate(-50%, -50%) rotate(-32deg);
+      text-align: center;
+      font-family: "Noto Serif Khmer", "Noto Sans Khmer", serif;
+      font-size: 24pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: rgba(146, 64, 14, 0.08);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .header {
+      border-bottom: 2px solid #92400e;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .header-kh {
+      font-family: "Noto Serif Khmer", "Noto Sans Khmer", serif;
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: #78350f;
+      margin: 0;
+      line-height: 1.75;
+    }
+
+    .header-en {
+      font-size: 11pt;
+      font-weight: 700;
+      color: #1c1917;
+      margin: 2px 0 0 0;
+      line-height: 1.4;
+    }
+
+    .header-address {
+      font-size: 8pt;
+      color: #57534e;
+      margin: 4px 0 0 0;
+      line-height: 1.55;
+    }
+
+    .banner {
+      background-color: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 4px;
+      padding: 6px 10px;
+      margin-bottom: 12px;
+      text-align: center;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #92400e;
+    }
+
+    .profile-box {
+      border: 1px solid #d6d3d1;
+      border-radius: 4px;
+      padding: 9px 12px;
+      margin-bottom: 14px;
+      background-color: #fafaf9;
+    }
+
+    .profile-grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .profile-grid td {
+      padding: 2.5px 6px;
+      vertical-align: top;
+      font-size: 8.5pt;
+    }
+
+    .profile-label {
+      width: 22%;
+      color: #57534e;
+      font-weight: 600;
+    }
+
+    .profile-value {
+      width: 28%;
+      color: #1c1917;
+    }
+
+    .semester-block {
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+    }
+
+    .semester-title {
+      background-color: #f5f5f4;
+      border: 1px solid #d6d3d1;
+      border-bottom: none;
+      padding: 5px 10px;
+      font-size: 9pt;
+      font-weight: 700;
+      color: #292524;
+    }
+
+    table.grades {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1px solid #d6d3d1;
+    }
+
+    table.grades th {
+      background-color: #78350f;
+      color: #ffffff;
+      font-size: 8pt;
+      font-weight: 600;
+      padding: 5px 6px;
+      text-align: left;
+      border: 1px solid #78350f;
+    }
+
+    table.grades td {
+      padding: 5px 6px;
+      font-size: 8.3pt;
+      border: 1px solid #e7e5e4;
+      vertical-align: top;
+    }
+
+    .num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .center {
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .course-sub {
+      display: block;
+      font-size: 7.7pt;
+      color: #57534e;
+    }
+
+    .tag-retake {
+      display: inline-block;
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      border-radius: 3px;
+      padding: 0 4px;
+      font-size: 7.2pt;
+      font-weight: 600;
+    }
+
+    .tag-nongpa {
+      display: inline-block;
+      background-color: #f5f5f4;
+      color: #57534e;
+      border: 1px solid #d6d3d1;
+      border-radius: 3px;
+      padding: 0 4px;
+      font-size: 7.2pt;
+    }
+
+    .semester-footer {
+      border: 1px solid #d6d3d1;
+      border-top: none;
+      background-color: #fafaf9;
+      padding: 4px 10px;
+      font-size: 8.3pt;
+      text-align: right;
+      color: #292524;
+    }
+
+    .semester-footer span {
+      margin-left: 14px;
+    }
+
+    .summary-box {
+      border: 1.5px solid #92400e;
+      border-radius: 4px;
+      background-color: #fffbeb;
+      padding: 10px 14px;
+      margin-top: 14px;
+      page-break-inside: avoid;
+    }
+
+    .summary-title {
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #78350f;
+      margin: 0 0 6px 0;
+    }
+
+    .summary-grid {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .summary-grid td {
+      padding: 3px 6px;
+      font-size: 9pt;
+    }
+
+    .summary-metric-label {
+      color: #57534e;
+      font-size: 8pt;
+    }
+
+    .summary-metric-value {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #1c1917;
+    }
+
+    .empty-note {
+      border: 1px dashed #d6d3d1;
+      padding: 16px;
+      text-align: center;
+      color: #57534e;
+      font-size: 9pt;
+    }
+
+    .meta-footer {
+      margin-top: 14px;
+      padding-top: 8px;
+      border-top: 1px solid #e7e5e4;
+      font-size: 7.8pt;
+      color: #57534e;
+    }
+  </style>
+</head>
+<body>
+  <div class="watermark">UNOFFICIAL TRANSCRIPT • ព្រឹត្តិបត្រពិន្ទុក្រៅផ្លូវការ</div>
+
+  <header class="header">
+    <p class="header-kh">{{ campus.name_kh }}</p>
+    <p class="header-en">{{ campus.name_en }}</p>
+    {% if campus.address_kh or campus.address_en %}
+    <p class="header-address">
+      {% if campus.address_kh %}{{ campus.address_kh }}{% endif %}
+      {% if campus.address_kh and campus.address_en %}<br />{% endif %}
+      {% if campus.address_en %}{{ campus.address_en }}{% endif %}
+    </p>
+    {% endif %}
+  </header>
+
+  <div class="banner">
+    UNOFFICIAL ACADEMIC TRANSCRIPT • ព្រឹត្តិបត្រពិន្ទុសិក្សាក្រៅផ្លូវការ
+  </div>
+
+  <section class="profile-box">
+    <table class="profile-grid">
+      <tr>
+        <td class="profile-label">ឈ្មោះនិស្សិត / Full Name:</td>
+        <td class="profile-value">
+          <strong>{{ student.full_name_kh }}</strong><br />
+          {{ student.full_name_en }}
+        </td>
+        <td class="profile-label">អត្តលេខ / Student ID:</td>
+        <td class="profile-value"><strong>{{ student.student_code }}</strong></td>
+      </tr>
+      <tr>
+        <td class="profile-label">មហាវិទ្យាល័យ / Faculty:</td>
+        <td class="profile-value">
+          {{ faculty.name_kh }}<br />
+          <span class="course-sub">{{ faculty.name_en }}</span>
+        </td>
+        <td class="profile-label">ជំនាញ / Major:</td>
+        <td class="profile-value">
+          {{ major.name_kh }}<br />
+          <span class="course-sub">{{ major.name_en }}</span>
+        </td>
+      </tr>
+      <tr>
+        <td class="profile-label">កម្រិតសិក្សា / Degree:</td>
+        <td class="profile-value">{{ student.degree_level }} (ជំនាន់ / Gen {{ student.generation }})</td>
+        <td class="profile-label">ឆ្នាំសិក្សាមូលដ្ឋាន / Foundation Year:</td>
+        <td class="profile-value">{{ student.foundation_year_status }}</td>
+      </tr>
+      <tr>
+        <td class="profile-label">ប្រភេទនិស្សិត / Student Type:</td>
+        <td class="profile-value">
+          {% if student.student_type == "MONK_NOVICE" %}
+            ព្រះសង្ឃ / សាមណេរ (Monk / Novice)
+          {% else %}
+            និស្សិតគ្រហស្ថ (Lay Student)
+          {% endif %}
+        </td>
+        <td class="profile-label">វេនសិក្សា / Shift:</td>
+        <td class="profile-value">{{ student.study_shift }}</td>
+      </tr>
+      {% if student.student_type == "MONK_NOVICE" %}
+      <tr>
+        <td class="profile-label">ងារសង្ឃ / Monastic Title:</td>
+        <td class="profile-value">
+          {{ student.monastic_title_kh or "—" }}
+          {% if student.monastic_title_en %} / {{ student.monastic_title_en }}{% endif %}
+        </td>
+        <td class="profile-label">វត្តអារាម / Pagoda:</td>
+        <td class="profile-value">
+          {{ student.pagoda_name_kh or "—" }}
+          {% if student.pagoda_name_en %} ({{ student.pagoda_name_en }}){% endif %}
+          {% if student.pagoda_province %}<br /><span class="course-sub">{{ student.pagoda_province }}</span>{% endif %}
+        </td>
+      </tr>
+      {% endif %}
+    </table>
+  </section>
+
+  {% if summary.semesters %}
+    {% for sem in summary.semesters %}
+    <section class="semester-block">
+      <div class="semester-title">
+        ឆ្នាំសិក្សា {{ sem.academic_year }} — ឆមាសទី {{ sem.term_number }}
+        &nbsp;|&nbsp;
+        Academic Year {{ sem.academic_year }} — Semester {{ sem.term_number }}
+      </div>
+      <table class="grades">
+        <thead>
+          <tr>
+            <th style="width: 13%;">កូដ / Code</th>
+            <th style="width: 41%;">មុខវិជ្ជា / Course Title</th>
+            <th class="num" style="width: 9%;">ក្រេឌីត / Cr</th>
+            <th class="center" style="width: 9%;">និទ្ទេស / Grade</th>
+            <th class="num" style="width: 9%;">ពិន្ទុ / Pts</th>
+            <th class="num" style="width: 10%;">សរុប / QP</th>
+            <th style="width: 9%;">សម្គាល់ / Note</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for course in sem.courses %}
+          <tr>
+            <td><strong>{{ course.course_code }}</strong></td>
+            <td>
+              {{ course.course_title_kh }}
+              <span class="course-sub">{{ course.course_title_en }}</span>
+            </td>
+            <td class="num">{{ course.credits }}</td>
+            <td class="center"><strong>{{ course.letter_grade }}</strong></td>
+            <td class="num">{{ course.grade_points if course.grade_points is not none else "—" }}</td>
+            <td class="num">{{ course.quality_points if course.quality_points is not none else "—" }}</td>
+            <td>
+              {% if course.is_replaced_by_retake %}
+                <span class="tag-retake">Retake / Replaced</span>
+              {% elif course.grade_points is none %}
+                <span class="tag-nongpa">Non-GPA</span>
+              {% else %}
+                —
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <div class="semester-footer">
+        <span>ក្រេឌីតសាកល្បង / Term Attempted: <strong>{{ sem.term_attempted_credits }}</strong></span>
+        <span>ក្រេឌីតទទួលបាន / Term Earned: <strong>{{ sem.term_earned_credits }}</strong></span>
+        <span>មធ្យមភាគឆមាស / Term GPA: <strong>{{ sem.term_gpa if sem.term_gpa is not none else "N/A" }}</strong></span>
+      </div>
+    </section>
+    {% endfor %}
+  {% else %}
+    <div class="empty-note">
+      មិនទាន់មានពិន្ទុដែលបានប្រកាសជាផ្លូវការទេ។ / No published grades are available yet.
+    </div>
+  {% endif %}
+
+  <section class="summary-box">
+    <p class="summary-title">សង្ខេបលទ្ធផលសិក្សាសរុប • Cumulative Academic Summary (4.0 Scale)</p>
+    <table class="summary-grid">
+      <tr>
+        <td>
+          <div class="summary-metric-label">ក្រេឌីតសាកល្បងសរុប / Total Attempted Credits</div>
+          <div class="summary-metric-value">{{ summary.total_attempted_credits }}</div>
+        </td>
+        <td>
+          <div class="summary-metric-label">ក្រេឌីតទទួលបានសរុប / Total Earned Credits</div>
+          <div class="summary-metric-value">{{ summary.total_earned_credits }}</div>
+        </td>
+        <td>
+          <div class="summary-metric-label">មធ្យមភាគសរុប / Cumulative GPA</div>
+          <div class="summary-metric-value">{{ summary.cumulative_gpa if summary.cumulative_gpa is not none else "N/A" }}</div>
+        </td>
+      </tr>
+    </table>
+  </section>
+
+  <footer class="meta-footer">
+    Generated on {{ generated_at_pp }} (Asia/Phnom_Penh, UTC+7) ·
+    Only published and locked grades are included. Earlier attempts of retaken courses remain visible for academic history and are marked <em>Retake / Replaced</em>.
+  </footer>
+</body>
+</html>

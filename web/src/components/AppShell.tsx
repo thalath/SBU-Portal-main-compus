@@ -9,6 +9,7 @@ import { logout, type User } from "@/lib/api-client";
 interface NavItem {
   href: string;
   label: string;
+  exact?: boolean;
 }
 
 export function AppShell({
@@ -34,17 +35,29 @@ export function AppShell({
   const navItems: NavItem[] = [];
   if (user.role === "ADMIN") {
     navItems.push(
-      { href: `/${locale}/admin`, label: tShell("overview") },
+      { href: `/${locale}/admin`, label: tShell("overview"), exact: true },
       { href: `/${locale}/admin/users`, label: tShell("users") },
+      { href: `/${locale}/admin/grades`, label: tShell("grades") },
     );
   } else if (user.role === "INSTRUCTOR") {
-    navItems.push({ href: `/${locale}/instructor`, label: tShell("overview") });
+    navItems.push(
+      {
+        href: `/${locale}/instructor`,
+        label: tShell("overview"),
+        exact: true,
+      },
+      { href: `/${locale}/instructor/sections`, label: tShell("sections") },
+    );
   } else {
-    navItems.push({ href: `/${locale}/student`, label: tShell("overview") });
+    navItems.push(
+      { href: `/${locale}/student`, label: tShell("overview"), exact: true },
+      { href: `/${locale}/student/grades`, label: tShell("grades") },
+    );
   }
   navItems.push({
     href: `/${locale}/change-password`,
     label: tShell("changePassword"),
+    exact: true,
   });
 
   async function handleSignOut() {
@@ -88,7 +101,9 @@ export function AppShell({
 
         <nav className="mt-4 flex flex-wrap gap-2 border-t border-stone-100 pt-3">
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = item.exact
+              ? pathname === item.href
+              : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.href}
