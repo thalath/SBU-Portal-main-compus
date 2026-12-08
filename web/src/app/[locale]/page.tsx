@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import {
   getHealth,
@@ -21,9 +22,10 @@ export default async function LocaleHomePage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [tUniversity, tHealth] = await Promise.all([
+  const [tUniversity, tHealth, tShell] = await Promise.all([
     getTranslations("university"),
     getTranslations("health"),
+    getTranslations("shell"),
   ]);
 
   let healthData: HealthResponse | HealthErrorResponse | null = null;
@@ -67,21 +69,30 @@ export default async function LocaleHomePage({
             </h1>
           </div>
 
-          <span
-            className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold ${
-              isHealthy
-                ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
-                : "bg-red-50 text-red-800 ring-1 ring-red-200"
-            }`}
-          >
+          <div className="flex flex-wrap items-center gap-3">
             <span
-              aria-hidden="true"
-              className={`h-2.5 w-2.5 rounded-full ${
-                isHealthy ? "bg-emerald-500" : "bg-red-500"
+              className={`inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-semibold ${
+                isHealthy
+                  ? "bg-emerald-50 text-emerald-800 ring-1 ring-emerald-200"
+                  : "bg-red-50 text-red-800 ring-1 ring-red-200"
               }`}
-            />
-            DB: {dbStatus}
-          </span>
+            >
+              <span
+                aria-hidden="true"
+                className={`h-2.5 w-2.5 rounded-full ${
+                  isHealthy ? "bg-emerald-500" : "bg-red-500"
+                }`}
+              />
+              DB: {dbStatus}
+            </span>
+
+            <Link
+              href={`/${locale}/login`}
+              className="inline-flex items-center rounded-xl bg-amber-800 px-4 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-amber-900"
+            >
+              {tShell("signIn")}
+            </Link>
+          </div>
         </div>
       </section>
 

@@ -1,9 +1,11 @@
 "use client";
 
+import type { MouseEvent } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import type { AppLocale } from "@/i18n/routing";
+import { updatePreferences } from "@/lib/api-client";
 
 function buildLocaleHref(
   pathname: string,
@@ -23,12 +25,31 @@ function buildLocaleHref(
 export function LanguageToggle() {
   const locale = useLocale();
   const pathname = usePathname() ?? `/${locale}`;
+  const router = useRouter();
   const t = useTranslations("nav");
 
   const options: { code: AppLocale; label: string }[] = [
     { code: "en", label: t("switchToEnglish") },
     { code: "km", label: t("switchToKhmer") },
   ];
+
+  async function handleSelect(
+    event: MouseEvent<HTMLAnchorElement>,
+    targetLocale: AppLocale,
+    href: string,
+  ) {
+    if (locale === targetLocale) {
+      return;
+    }
+    event.preventDefault();
+    try {
+      await updatePreferences({ preferred_locale: targetLocale });
+    } catch {
+      // Unauthenticated visitors get 401 or network error; still switch UI locale cleanly.
+    }
+    router.push(href);
+    router.refresh();
+  }
 
   return (
     <nav
@@ -37,10 +58,12 @@ export function LanguageToggle() {
     >
       {options.map((opt) => {
         const isActive = locale === opt.code;
+        const href = buildLocaleHref(pathname, locale, opt.code);
         return (
           <Link
             key={opt.code}
-            href={buildLocaleHref(pathname, locale, opt.code)}
+            href={href}
+            onClick={(event) => handleSelect(event, opt.code, href)}
             aria-current={isActive ? "page" : undefined}
             className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
               isActive

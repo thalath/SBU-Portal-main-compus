@@ -39,6 +39,10 @@ def create_app(test_config: Mapping[str, Any] | None = None) -> Flask:
         DATABASE_URL=config.DATABASE_URL,
         FLASK_ENV=config.FLASK_ENV,
         PORT=config.PORT,
+        JWT_SECRET_KEY=config.JWT_SECRET_KEY,
+        COOKIE_SECURE=config.COOKIE_SECURE,
+        ACCESS_TOKEN_TTL_MINUTES=config.ACCESS_TOKEN_TTL_MINUTES,
+        REFRESH_TOKEN_TTL_DAYS=config.REFRESH_TOKEN_TTL_DAYS,
         SQLALCHEMY_ECHO=config.SQLALCHEMY_ECHO,
         TESTING=config.TESTING,
     )
@@ -68,8 +72,12 @@ def create_app(test_config: Mapping[str, Any] | None = None) -> Flask:
         if session is not None:
             session.close()
 
+    from app.blueprints.admin_users import admin_users_bp
+    from app.blueprints.auth import auth_bp
     from app.blueprints.health import health_bp
 
     app.register_blueprint(health_bp)
+    app.register_blueprint(auth_bp)
+    app.register_blueprint(admin_users_bp)
 
     return app

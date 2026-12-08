@@ -1,9 +1,9 @@
-# Tasks: SBU Academic Portal (`M0`–`M1`)
+# Tasks: SBU Academic Portal (`M0`–`M2`)
 
-**Milestones:** [PLAN M0 — Walking Skeleton](./PLAN.md#m0--walking-skeleton-week-1--days-14) (Complete) · [PLAN M1 — Auth, RBAC, Bilingual Preferences & Immutable Audit Spine](./PLAN.md#m1--auth-rbac-bilingual-preferences--immutable-audit-spine-week-2)  
-**Scope:** M0 (complete) + M1 (Auth, RBAC, Bilingual Preferences & Immutable Audit Spine)  
+**Milestones:** [PLAN M0 — Walking Skeleton](./PLAN.md#m0--walking-skeleton-week-1--days-14) (Complete) · [PLAN M1 — Auth, RBAC, Bilingual Preferences & Immutable Audit Spine](./PLAN.md#m1--auth-rbac-bilingual-preferences--immutable-audit-spine-week-2) (Complete) · [PLAN M2 — Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34)  
+**Scope:** M0 (complete) + M1 (complete) + M2 (Grading Workflow, 4.0 GPA Retakes & WeasyPrint Khmer PDF Transcripts)  
 **Locked Choices:** Plain Flask + `pip` + `requirements.txt` + manual `api/openapi.yaml` · GitHub Actions CI · Managed Docker PaaS (Render / Railway / Fly.io)  
-**Total Estimate:** M0 ~8.25h (9 tasks · complete) · M1 ~8.5h (9 tasks · 45–60 min each)
+**Total Estimate:** M0 ~8.25h (9 tasks · complete) · M1 ~8.5h (9 tasks · complete) · M2 ~10.5h (11 tasks · 45–60 min each)
 
 ---
 
@@ -127,7 +127,7 @@
 
 ---
 
-### M1-T1: Auth Dependencies, Security Config & Password/JWT/Cookie Helpers
+### [x] M1-T1: Auth Dependencies, Security Config & Password/JWT/Cookie Helpers
 - **Estimate:** 50 min
 - **Files (5):** `api/requirements.txt`, `api/app/config.py`, `.env.example`, `api/app/security/__init__.py`, `api/app/security/tokens.py`
 - **Links:** [PRD FR-01](./PRD.md#fr-01-authentication--session-security) · [DESIGN §5.1](./DESIGN.md#51-authentication--rbac-enforcement)
@@ -139,7 +139,7 @@
 
 ---
 
-### M1-T2: `users`, `user_sessions`, `audit_logs` Models, Migration `0002` & Seed Accounts
+### [x] M1-T2: `users`, `user_sessions`, `audit_logs` Models, Migration `0002` & Seed Accounts
 - **Estimate:** 60 min
 - **Files (5):** `api/app/models/user.py`, `api/app/models/audit_log.py`, `api/app/models/__init__.py`, `api/migrations/versions/0002_auth_and_audit.py`, `api/app/seed.py`
 - **Links:** [DESIGN §4.2](./DESIGN.md#42-core-tables--key-constraints) · [DESIGN §4.3](./DESIGN.md#43-audit-log-immutability-trigger-postgresql-18)
@@ -151,7 +151,7 @@
 
 ---
 
-### M1-T3: Append-Only Audit Service & RBAC / `campus_id` Middleware Decorators
+### [x] M1-T3: Append-Only Audit Service & RBAC / `campus_id` Middleware Decorators
 - **Estimate:** 60 min
 - **Files (3):** `api/app/services/audit_service.py`, `api/app/security/rbac.py`, `api/tests/test_audit_immutability.py`
 - **Links:** [PRD FR-01](./PRD.md#fr-01-authentication--session-security) · [PRD FR-10](./PRD.md#fr-10-automated-audit-log) · [DESIGN §5.1](./DESIGN.md#51-authentication--rbac-enforcement)
@@ -163,7 +163,7 @@
 
 ---
 
-### M1-T4: Auth Endpoints (`login`, `refresh`, `logout`, `me`, `change-password`, `me/preferences`)
+### [x] M1-T4: Auth Endpoints (`login`, `refresh`, `logout`, `me`, `change-password`, `me/preferences`)
 - **Estimate:** 60 min
 - **Files (4):** `api/app/schemas/auth.py`, `api/app/blueprints/auth.py`, `api/app/__init__.py`, `api/tests/test_auth.py`
 - **Links:** [PRD FR-01](./PRD.md#fr-01-authentication--session-security) · [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §2](./DESIGN.md#2-requirement-traceability-matrix-prd--screen--api--data)
@@ -175,7 +175,7 @@
 
 ---
 
-### M1-T5: Admin User Management API (`GET/POST/PATCH /api/v1/admin/users`) & RBAC Matrix Tests
+### [x] M1-T5: Admin User Management API (`GET/POST/PATCH /api/v1/admin/users`) & RBAC Matrix Tests
 - **Estimate:** 60 min
 - **Files (4):** `api/app/schemas/admin_users.py`, `api/app/blueprints/admin_users.py`, `api/app/__init__.py`, `api/tests/test_admin_users_rbac.py`
 - **Links:** [PRD §2.2 RBAC](./PRD.md#22-rbac-permissions-matrix) · [PRD FR-01](./PRD.md#fr-01-authentication--session-security) · [PRD FR-10](./PRD.md#fr-10-automated-audit-log)
@@ -186,7 +186,7 @@
 
 ---
 
-### M1-T6: OpenAPI 3.1 Spec Sync, Generated Web Types & Zod Client Setup
+### [x] M1-T6: OpenAPI 3.1 Spec Sync, Generated Web Types & Zod Client Setup
 - **Estimate:** 45 min
 - **Files (4):** `api/openapi.yaml`, `web/package.json`, `web/src/lib/api-types.d.ts`, `web/src/lib/api-client.ts`
 - **Links:** [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off) · [AGENTS.md](../AGENTS.md)
@@ -198,7 +198,7 @@
 
 ---
 
-### M1-T7: Bilingual Login & Change-Password Screens (`/[locale]/login`, `/[locale]/change-password`)
+### [x] M1-T7: Bilingual Login & Change-Password Screens (`/[locale]/login`, `/[locale]/change-password`)
 - **Estimate:** 60 min
 - **Files (4):** `web/messages/en.json`, `web/messages/km.json`, `web/src/app/[locale]/login/page.tsx`, `web/src/app/[locale]/change-password/page.tsx`
 - **Links:** [PRD FR-01](./PRD.md#fr-01-authentication--session-security) · [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
@@ -209,7 +209,7 @@
 
 ---
 
-### M1-T8: Route Guards, Role Dashboard Shells & Persistent Language Switcher
+### [x] M1-T8: Route Guards, Role Dashboard Shells & Persistent Language Switcher
 - **Estimate:** 60 min
 - **Files (6):** `web/src/middleware.ts`, `web/src/components/LanguageToggle.tsx`, `web/src/components/AppShell.tsx`, `web/src/app/[locale]/admin/page.tsx`, `web/src/app/[locale]/instructor/page.tsx`, `web/src/app/[locale]/student/page.tsx`
 - **Links:** [PRD FR-01](./PRD.md#fr-01-authentication--session-security) · [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
@@ -221,7 +221,7 @@
 
 ---
 
-### M1-T9: Admin Users Management UI (`/[locale]/admin/users`) & M1 End-to-End Verification
+### [x] M1-T9: Admin Users Management UI (`/[locale]/admin/users`) & M1 End-to-End Verification
 - **Estimate:** 60 min
 - **Files (2):** `web/src/app/[locale]/admin/users/page.tsx`, `web/src/components/admin/UserManagementClient.tsx`
 - **Links:** [PRD FR-01](./PRD.md#fr-01-authentication--session-security) · [PLAN M1 Demo](./PLAN.md#m1--auth-rbac-bilingual-preferences--immutable-audit-spine-week-2)
@@ -234,3 +234,156 @@
 
 ### M1 Milestone Exit Demo
 > **Demo:** Log in as Admin, switch the UI to Khmer (persisting across page reload), create a new Instructor account, sign in as that Instructor in a second browser session, deactivate the Instructor from Admin, and watch the Instructor's next action return `401` immediately while the user-change event is stored immutably in `audit_logs`.
+
+---
+
+## M2 — Riskiest Flow: Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript
+
+**Milestone:** [PLAN M2 — Grading State Machine, 4.0 GPA Retake Engine & Khmer PDF Transcript (Weeks 3–4)](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34)  
+**PRD Coverage:** `FR-07` (Grading Workflow & 4.0 GPA Retake Engine), `FR-08` (Printable Bilingual Khmer/English PDF Unofficial Transcripts)  
+**New Dependencies:** None (WeasyPrint, Jinja2, SQLAlchemy, Pydantic, Khmer Noto fonts, and Zod are already installed)
+
+---
+
+### M2-T1: Academic & Grading Core ORM Models (`faculties` → `grades`)
+- **Estimate:** 60 min
+- **Files (4):** `api/app/models/academic.py`, `api/app/models/student.py`, `api/app/models/grading.py`, `api/app/models/__init__.py`
+- **Links:** [PRD §3.2–§3.4](./PRD.md#32-academic-hierarchy) · [DESIGN §4.2](./DESIGN.md#42-core-tables--key-constraints)
+- **Work:**
+  - Define SQLAlchemy 2.x models with `uuidv7()` PKs and mandatory `campus_id` FKs:
+    - `api/app/models/academic.py`: `Faculty`, `Major`, `Course` (`credits NUMERIC(3,1)`), `Semester` (`term_number IN (1,2)`, `status`), `Section` (`shift IN ('MORNING','AFTERNOON')`, `days_of_week TEXT[]` subset of `MON`–`SAT`, `grade_status IN ('DRAFT','SUBMITTED','PUBLISHED_LOCKED')`).
+    - `api/app/models/student.py`: `Student` (paired `_kh`/`_en` names, `MONK_NOVICE` monastic title & pagoda fields vs `LAY` address fields, `degree_level`, `generation`, `study_shift`, `foundation_year_status`, `enrollment_status`).
+    - `api/app/models/grading.py`: `Enrollment` (`UNIQUE (section_id, student_id)`), `Grade` (`letter_grade` 4.0 scale + `W`/`I`, `grade_points NUMERIC(2,1)`, `is_published`, `submitted_at`, `locked_at`, `updated_by`).
+  - Export all 8 models in `api/app/models/__init__.py`.
+- **Done when:** All 8 models import cleanly into `Base.metadata` inside the `api` container and match every column/constraint in [DESIGN §4.2](./DESIGN.md#42-core-tables--key-constraints).
+
+---
+
+### M2-T2: Migration `0003_academic_grading_core` & Rich SBU Phnom Penh Seed Dataset
+- **Estimate:** 60 min
+- **Files (2):** `api/migrations/versions/0003_academic_grading_core.py`, `api/app/seed.py`
+- **Links:** [PRD §3.2](./PRD.md#32-academic-hierarchy) · [PRD §6.4](./PRD.md#64-key-data-integrity-constraints) · [PLAN M2](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34)
+- **Work:**
+  - Author migration `0003_academic_grading_core.py` creating all 8 tables with PostgreSQL `CHECK` constraints (`MORNING`/`AFTERNOON`, Mon–Sat `days_of_week`, `credits > 0 AND <= 12.0`, 4.0 letter-grade scale, `UNIQUE (section_id, student_id)`, `UNIQUE (campus_id, student_code)`).
+  - Extend idempotent `api/app/seed.py` with SBU's 4 Phnom Penh faculties, sample majors & courses, 2 semesters (1 `CLOSED` published + 1 `ACTIVE`), sample sections (including a `DRAFT` section assigned to `instructor@sbu.edu.kh`), 1 Monk student (*ព្រះភិក្ខុ* linked to `student@sbu.edu.kh`) and 1 Lay student—including a published retaken course (`F` → `B+`) and a `W` withdrawal to exercise every GPA rule immediately.
+- **Done when:** `docker compose exec api sh -c "alembic upgrade head && alembic check && python -m app.seed && python -m app.seed"` exits `0` with zero drift, and PostgreSQL contains 4 faculties, 2 students (1 `MONK_NOVICE`, 1 `LAY`), and seeded enrollments/grades.
+
+---
+
+### M2-T3: 4.0 GPA & Retake Engine (`gpa_service.py`) + Decimal Unit Test Suite
+- **Estimate:** 60 min
+- **Files (3):** `api/app/services/gpa_service.py`, `api/app/services/__init__.py`, `api/tests/test_gpa_service.py`
+- **Links:** [PRD FR-07](./PRD.md#fr-07-grading-workflow--40-gpa-engine) · [DESIGN §5.2](./DESIGN.md#52-40-gpa--retake-engine-gpa_servicepy) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Implement pure `Decimal`-based GPA calculation (`ROUND_HALF_UP` to 2 decimals; never binary floats):
+    - `GRADE_POINTS` (`A`: `4.0` through `F`: `0.0`) and `NON_GPA_GRADES = {"W", "I"}`.
+    - Term GPA per semester excluding `W`/`I` (`None` if 0 GPA credits).
+    - Cumulative GPA & retake resolution: group GPA-bearing published attempts by `course_id`, mark chronologically latest attempt `is_effective_for_gpa = True` and earlier attempts `is_replaced_by_retake = True`, preserve prior completed grade if a later retake is `W`/`I`, compute `total_attempted_credits`, `total_earned_credits` (excluding `F`), and `cumulative_gpa`.
+    - Database loader `compute_student_academic_summary(session, *, campus_id, student_id)` querying strictly `grades.is_published == True`.
+  - Write comprehensive unit tests in `api/tests/test_gpa_service.py` (written TDD-first: exact 4.0 scale, `0.1 + 0.2` Decimal precision, half-up `.xx5` rounding, `W`/`I` exclusion, `F` → `B+` retake replacement, multi-retake 3-attempt history, retake-with-`W` preserving prior grade, unpublished grades excluded).
+- **Done when:** `docker compose exec api pytest tests/test_gpa_service.py` passes green.
+
+---
+
+### M2-T4: Grading Workflow Service (`grading_service.py`) & State-Machine Rules
+- **Estimate:** 55 min
+- **Files (3):** `api/app/services/grading_service.py`, `api/app/schemas/grading.py`, `api/app/services/__init__.py`
+- **Links:** [PRD FR-07](./PRD.md#grade-submission-locking--override-state-machine) · [DESIGN §5.3](./DESIGN.md#53-grading-workflow--override-rules-grading_servicepy)
+- **Work:**
+  - Implement Pydantic schemas in `api/app/schemas/grading.py` (`BulkDraftGradesRequest`, `ReturnGradesRequest`, `GradeOverrideRequest` requiring `reason` trimmed length >= 5).
+  - Implement `grading_service.py` enforcing `campus_id` + ownership + state transitions + immutable `audit_logs`:
+    - `save_draft_grades(...)`: assigned `INSTRUCTOR` while `DRAFT` and `now <= semester.grade_submission_deadline` (or `ADMIN` before `PUBLISHED_LOCKED`), sets `grade_points` from `GRADE_POINTS` (or `None` for `W`/`I`), keeps `is_published = False`.
+    - `submit_section_grades(...)`: validates every `ENROLLED` student has a grade, transitions `DRAFT` → `SUBMITTED`, writes `GRADE_SUBMITTED` audit entry.
+    - `return_section_grades(...)`: `ADMIN` transitions `SUBMITTED` → `DRAFT` (with optional comment), writes `GRADE_RETURNED` audit entry.
+    - `publish_and_lock_section_grades(...)`: `ADMIN` transitions `SUBMITTED` → `PUBLISHED_LOCKED`, sets `is_published = True` and `locked_at = NOW()`, writes `GRADE_LOCKED` audit entry.
+    - `override_locked_grade(...)`: `ADMIN` only on `PUBLISHED_LOCKED` section, requires non-empty `reason` (>= 5 chars), updates `letter_grade`/`grade_points`, writes `GRADE_OVERRIDDEN` with `before_data`, `after_data`, and `reason`.
+- **Done when:** Service functions enforce every legal and illegal transition (`DRAFT` → `PUBLISHED_LOCKED` blocked, instructor edit after `SUBMITTED` blocked, empty override reason rejected).
+
+---
+
+### M2-T5: Grading & Academic Summary API Endpoints + State-Machine Integration Tests
+- **Estimate:** 60 min
+- **Files (4):** `api/app/blueprints/grading.py`, `api/app/blueprints/__init__.py`, `api/app/__init__.py`, `api/tests/test_grading_workflow.py`
+- **Links:** [DESIGN §2](./DESIGN.md#2-requirement-traceability-matrix-prd--screen--api--data) · [DESIGN §5.1](./DESIGN.md#51-authentication--rbac-enforcement)
+- **Work:**
+  - Implement and register `grading_bp` under `/api/v1`:
+    - `GET /api/v1/instructor/me/sections` (`INSTRUCTOR` assigned sections) & `GET /api/v1/admin/sections` (`ADMIN` sections filterable by `grade_status` / `semester_id`).
+    - `GET /api/v1/sections/{id}/grades` (`ADMIN` or assigned `INSTRUCTOR`), `PUT /api/v1/sections/{id}/grades`, `POST /api/v1/sections/{id}/grades/submit`, `POST /api/v1/sections/{id}/grades/return`, `POST /api/v1/sections/{id}/grades/publish-lock`.
+    - `POST /api/v1/grades/{id}/override` (`ADMIN`).
+    - `GET /api/v1/student/me/grades` (`STUDENT`, strictly resolved from `students.user_id == current_user.id`) & `GET /api/v1/students/{id}/academic-summary` (`ADMIN`).
+  - Write `api/tests/test_grading_workflow.py` testing full `DRAFT` → `SUBMITTED` → `RETURN` → `SUBMITTED` → `PUBLISHED_LOCKED` → `OVERRIDE` lifecycle, student inability to view unpublished `DRAFT`/`SUBMITTED` grades, cross-instructor `403`, missing override reason `422`, and `audit_logs` diffs.
+- **Done when:** `docker compose exec api pytest tests/test_grading_workflow.py` passes green and the full backend test suite passes.
+
+---
+
+### M2-T6: Bilingual Khmer PDF Unofficial Transcript Service, Endpoints & Smoke Test
+- **Estimate:** 60 min
+- **Files (5):** `api/app/templates/transcript.html`, `api/app/services/transcript_service.py`, `api/app/blueprints/transcripts.py`, `api/app/__init__.py`, `api/tests/test_transcript_pdf.py`
+- **Links:** [PRD FR-08](./PRD.md#fr-08-printable-bilingual-pdf-unofficial-transcripts) · [DESIGN §5.5](./DESIGN.md#55-bilingual-khmer-pdf-transcripts-transcript_servicepy)
+- **Work:**
+  - Author A4 Jinja2 HTML/CSS template `api/app/templates/transcript.html` using `Noto Sans Khmer` / `Noto Serif Khmer` (`line-height: 1.65`), diagonal watermark `UNOFFICIAL TRANSCRIPT • ព្រឹត្តិបត្រពិន្ទុក្រៅផ្លូវការ`, bilingual SBU Phnom Penh header, student profile block (conditionally showing monastic title & pagoda for `MONK_NOVICE`), chronological published semester tables with `(Retake / Replaced)` tags, Term & Cumulative GPA summary, and `Asia/Phnom_Penh` (`UTC+7`) generation timestamp.
+  - Implement `transcript_service.render_unofficial_transcript_pdf(...)` using WeasyPrint (published grades only).
+  - Expose `GET /api/v1/student/me/transcript.pdf` (`STUDENT`) and `GET /api/v1/students/{id}/transcript.pdf` (`ADMIN`) returning `Content-Type: application/pdf` and `Content-Disposition: attachment; filename="sbu-transcript-{student_code}.pdf"`.
+  - Write `api/tests/test_transcript_pdf.py` verifying valid `%PDF-` bytes, RBAC (`403` for `INSTRUCTOR`), Khmer metadata/content rendered cleanly in **< 3 seconds**, and GPA reflects post-lock overrides.
+- **Done when:** `docker compose exec api pytest tests/test_transcript_pdf.py` passes green in < 3s per PDF render.
+
+---
+
+### M2-T7: OpenAPI 3.1 Spec Sync, Regenerated Web Types & Typed Grading/Transcript Client
+- **Estimate:** 50 min
+- **Files (3):** `api/openapi.yaml`, `web/src/lib/api-types.d.ts`, `web/src/lib/api-client.ts`
+- **Links:** [DESIGN §1.2](./DESIGN.md#12-mitigating-the-main-trade-off) · [AGENTS.md](../AGENTS.md)
+- **Work:**
+  - Document all M2 grading, section, academic-summary, and PDF transcript endpoints & schemas in `api/openapi.yaml`.
+  - Regenerate `web/src/lib/api-types.d.ts` via `npm --prefix web run gen:api-types`.
+  - Add typed helpers in `web/src/lib/api-client.ts` (`listInstructorSections`, `listAdminSections`, `getSectionGrades`, `saveDraftGrades`, `submitSectionGrades`, `returnSectionGrades`, `publishLockSectionGrades`, `overrideGrade`, `getMyGrades`, `getStudentAcademicSummary`, plus transcript PDF URL builders).
+- **Done when:** `npm --prefix web run gen:api-types && npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### M2-T8: Bilingual M2 Dictionary Parity (`en.json` / `km.json`) & Role Navigation Updates
+- **Estimate:** 45 min
+- **Files (3):** `web/messages/en.json`, `web/messages/km.json`, `web/src/components/AppShell.tsx`
+- **Links:** [PRD FR-02](./PRD.md#fr-02-bilingual-ui-khmer--english-i18n) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Add matching English and Khmer translation keys for Instructor sections & grade entry, Admin grade review/publish-lock/override modal, and Student published grades/GPA/retake tags/PDF transcript download (100% key parity).
+  - Wire M2 links into `AppShell.tsx`: Admin → `Grades` (`/[locale]/admin/grades`), Instructor → `Sections` (`/[locale]/instructor/sections`), Student → `Grades` (`/[locale]/student/grades`).
+- **Done when:** EN/KM key parity script reports 0 mismatches and `npm --prefix web run typecheck && npm --prefix web run lint` exits `0`.
+
+---
+
+### M2-T9: Instructor Sections & Inline Grade Entry UI (`/[locale]/instructor/sections*`)
+- **Estimate:** 60 min
+- **Files (3):** `web/src/app/[locale]/instructor/sections/page.tsx`, `web/src/app/[locale]/instructor/sections/[id]/grades/page.tsx`, `web/src/components/instructor/SectionGradesClient.tsx`
+- **Links:** [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts) · [PRD FR-07](./PRD.md#fr-07-grading-workflow--40-gpa-engine)
+- **Work:**
+  - Build `/[locale]/instructor/sections` listing assigned Morning/Afternoon Mon–Sat sections with `DRAFT` / `SUBMITTED` / `PUBLISHED_LOCKED` badges and submission deadline.
+  - Build `/[locale]/instructor/sections/[id]/grades` with inline 4.0 letter-grade dropdowns (`A`–`F`, `W`, `I`), **Save Draft** (`PUT`), and **Submit Final Grades** (`POST /submit`) confirmation modal; disable editing automatically once `SUBMITTED` or `PUBLISHED_LOCKED`.
+- **Done when:** `instructor@sbu.edu.kh` can open the seeded `DRAFT` section in `/en` or `/km`, enter grades, save draft, submit final grades, and see inputs become read-only.
+
+---
+
+### M2-T10: Admin Grade Review, Publish/Lock & Audited Override UI (`/[locale]/admin/grades`)
+- **Estimate:** 60 min
+- **Files (2):** `web/src/app/[locale]/admin/grades/page.tsx`, `web/src/components/admin/AdminGradesClient.tsx`
+- **Links:** [PRD FR-07](./PRD.md#grade-submission-locking--override-state-machine) · [DESIGN §6.1](./DESIGN.md#61-route-map--role-layouts)
+- **Work:**
+  - Build `/[locale]/admin/grades` with status filter (`SUBMITTED`, `DRAFT`, `PUBLISHED_LOCKED`), expandable section grade review table, **Return to Instructor** (`POST /return`), and **Publish & Lock** (`POST /publish-lock`) confirmation actions.
+  - Build Zod-validated **Post-Lock Grade Override** modal requiring a non-empty `reason` (>= 5 chars) calling `POST /api/v1/grades/{id}/override` and updating the displayed grade immediately.
+- **Done when:** `admin@sbu.edu.kh` can review a `SUBMITTED` section, publish & lock it, and execute an audited post-lock override with mandatory reason.
+
+---
+
+### M2-T11: Student Published Grades, GPA & PDF Transcript UI (`/[locale]/student/grades`) + M2 Exit Demo
+- **Estimate:** 60 min
+- **Files (2):** `web/src/app/[locale]/student/grades/page.tsx`, `web/src/components/student/StudentGradesClient.tsx`
+- **Links:** [PRD FR-07](./PRD.md#fr-07-grading-workflow--40-gpa-engine) · [PRD FR-08](./PRD.md#fr-08-printable-bilingual-pdf-unofficial-transcripts) · [PLAN M2 Demo](./PLAN.md#m2--riskiest-flow-grading-state-machine-40-gpa-retake-engine--khmer-pdf-transcript-weeks-34)
+- **Work:**
+  - Build mobile-first `/[locale]/student/grades` displaying Cumulative GPA, Total Attempted & Earned Credits, chronological published semester cards with Term GPA, `(Retake / Replaced)` badges on earlier attempts, `W`/`I` non-GPA indicators, and a one-click **Download Unofficial PDF Transcript** button (`/api/v1/student/me/transcript.pdf`).
+  - Run full verification (`docker compose up -d --build`, `docker compose exec api pytest -v`, `npm --prefix web run gen:api-types && npm --prefix web run typecheck && npm --prefix web run lint`) and verify the full **M2 Exit Demo** end-to-end.
+- **Done when:** Instructor submits a `DRAFT` section (student still sees no unpublished grades) → Admin publishes & locks → Student opens `/km/student/grades`, sees retake (`F` → `B+`) replaced and `W` excluded, downloads a valid bilingual Khmer PDF transcript (< 3s) → Admin overrides a locked grade with reason and confirms GPA + transcript update and `GRADE_OVERRIDDEN` is recorded in `audit_logs`.
+
+---
+
+### M2 Milestone Exit Demo
+> **Demo:** Instructor enters grades for a seeded section and clicks **Submit** (confirming the Student still sees no unpublished grades); Admin clicks **Publish & Lock**; Student opens `/km/student/grades`, verifies the retaken course (`F` → `B+`) replaced the earlier attempt while `W` is excluded from GPA, and downloads a properly shaped bilingual Khmer/English PDF unofficial transcript; Admin executes a post-lock grade override with a mandatory reason and confirms the transcript GPA updates and the before/after diff is recorded in `audit_logs`.

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: SBU Academic Portal API
-  version: 0.1.0
+  version: 0.2.0
   description: >-
     REST API for Preah Sīhanouk Rāja Buddhist University
     (ពុទ្ធិកសាកលវិទ្យាល័យព្រះសីហនុរាជ) — Phnom Penh Main Campus.
@@ -31,8 +31,337 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthErrorResponse"
+
+  /api/v1/auth/login:
+    post:
+      operationId: login
+      summary: Authenticate with email and password
+      tags:
+        - Auth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login succeeded and HttpOnly auth cookies were issued.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "401":
+          description: Invalid credentials or inactive account.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Request payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/auth/refresh:
+    post:
+      operationId: refreshSession
+      summary: Rotate refresh token and issue a new access cookie
+      tags:
+        - Auth
+      responses:
+        "200":
+          description: Session refreshed and rotated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "401":
+          description: Missing, revoked, or expired refresh cookie.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/auth/logout:
+    post:
+      operationId: logout
+      summary: Revoke the active session and clear auth cookies
+      tags:
+        - Auth
+      responses:
+        "200":
+          description: Session revoked and cookies cleared.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatusOkResponse"
+
+  /api/v1/auth/me:
+    get:
+      operationId: getMe
+      summary: Fetch the currently authenticated user profile
+      tags:
+        - Auth
+      security:
+        - cookieAuth: []
+      responses:
+        "200":
+          description: Authenticated user details.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v1/auth/change-password:
+    post:
+      operationId: changePassword
+      summary: Change the authenticated user's password
+      tags:
+        - Auth
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ChangePasswordRequest"
+      responses:
+        "200":
+          description: Password updated and must_change_password cleared.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          description: Current password is incorrect.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Request payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/auth/me/preferences:
+    patch:
+      operationId: updatePreferences
+      summary: Persist the authenticated user's preferred UI locale
+      tags:
+        - Auth
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PreferencesUpdateRequest"
+      responses:
+        "200":
+          description: Preferred locale updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Request payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/admin/users:
+    get:
+      operationId: listUsers
+      summary: List campus users (ADMIN only)
+      tags:
+        - Admin Users
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: role
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/UserRole"
+        - name: is_active
+          in: query
+          required: false
+          schema:
+            type: boolean
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Campus user list.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    post:
+      operationId: createUser
+      summary: Create a new campus user account (ADMIN only)
+      tags:
+        - Admin Users
+      security:
+        - cookieAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserRequest"
+      responses:
+        "201":
+          description: User account created.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "409":
+          description: Email already exists.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Request payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
+  /api/v1/admin/users/{user_id}:
+    patch:
+      operationId: updateUser
+      summary: Update user role, profile names, active status, or reset password (ADMIN only)
+      tags:
+        - Admin Users
+      security:
+        - cookieAuth: []
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateUserRequest"
+      responses:
+        "200":
+          description: User account updated.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserResponse"
+        "400":
+          description: Disallowed action (such as self-deactivation).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Unauthenticated or revoked session.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "403":
+          description: Insufficient permissions (ADMIN required).
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: User not found in the current campus.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "422":
+          description: Request payload failed validation.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ValidationErrorResponse"
+
 components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: sbu_access
+
   schemas:
+    UserRole:
+      type: string
+      enum:
+        - ADMIN
+        - INSTRUCTOR
+        - STUDENT
+
+    LocaleCode:
+      type: string
+      enum:
+        - en
+        - km
+
     CampusSummary:
       type: object
       additionalProperties: false
@@ -53,6 +382,7 @@ components:
           type: string
           examples:
             - Preah Sīhanouk Rāja Buddhist University — Phnom Penh Main Campus
+
     HealthResponse:
       type: object
       additionalProperties: false
@@ -71,6 +401,7 @@ components:
             - ok
         campus:
           $ref: "#/components/schemas/CampusSummary"
+
     HealthErrorResponse:
       type: object
       additionalProperties: false
@@ -90,3 +421,217 @@ components:
             - error
         campus:
           type: "null"
+
+    User:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - campus_id
+        - email
+        - role
+        - full_name_kh
+        - full_name_en
+        - preferred_locale
+        - is_active
+        - must_change_password
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        campus_id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        role:
+          $ref: "#/components/schemas/UserRole"
+        full_name_kh:
+          type: string
+        full_name_en:
+          type: string
+        preferred_locale:
+          $ref: "#/components/schemas/LocaleCode"
+        is_active:
+          type: boolean
+        must_change_password:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    UserResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - user
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+
+    UserListResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - items
+        - total
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        total:
+          type: integer
+
+    StatusOkResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - status
+      properties:
+        status:
+          type: string
+          enum:
+            - ok
+
+    ErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+        - message
+      properties:
+        error:
+          type: string
+        message:
+          type: string
+
+    ValidationErrorDetail:
+      type: object
+      additionalProperties: false
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
+        message:
+          type: string
+
+    ValidationErrorResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - error
+        - message
+        - details
+      properties:
+        error:
+          type: string
+          enum:
+            - validation_error
+        message:
+          type: string
+        details:
+          type: array
+          items:
+            $ref: "#/components/schemas/ValidationErrorDetail"
+
+    LoginRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 1
+          maxLength: 128
+
+    ChangePasswordRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - current_password
+        - new_password
+      properties:
+        current_password:
+          type: string
+          minLength: 1
+          maxLength: 128
+        new_password:
+          type: string
+          minLength: 8
+          maxLength: 128
+
+    PreferencesUpdateRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - preferred_locale
+      properties:
+        preferred_locale:
+          $ref: "#/components/schemas/LocaleCode"
+
+    CreateUserRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - email
+        - role
+        - full_name_kh
+        - full_name_en
+        - temporary_password
+      properties:
+        email:
+          type: string
+          format: email
+        role:
+          $ref: "#/components/schemas/UserRole"
+        full_name_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        full_name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        temporary_password:
+          type: string
+          minLength: 8
+          maxLength: 128
+        preferred_locale:
+          $ref: "#/components/schemas/LocaleCode"
+
+    UpdateUserRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        role:
+          $ref: "#/components/schemas/UserRole"
+        full_name_kh:
+          type: string
+          minLength: 1
+          maxLength: 255
+        full_name_en:
+          type: string
+          minLength: 1
+          maxLength: 255
+        preferred_locale:
+          $ref: "#/components/schemas/LocaleCode"
+        is_active:
+          type: boolean
+        temporary_password:
+          type: string
+          minLength: 8
+          maxLength: 128

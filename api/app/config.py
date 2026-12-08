@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 
 DEFAULT_DATABASE_URL = "postgresql+psycopg://sbu:sbu_dev_password@db:5432/sbu_portal"
+DEFAULT_DEV_JWT_SECRET = "dev-insecure-jwt-secret-change-in-production-32bytes"
 
 
 def normalize_database_url(url: str) -> str:
@@ -18,6 +19,12 @@ def normalize_database_url(url: str) -> str:
     return url
 
 
+def _parse_bool(value: str | None, *, default: bool) -> bool:
+    if value is None or value.strip() == "":
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 @dataclass(frozen=True)
 class Config:
     """Runtime settings for the SBU Academic Portal Flask API."""
@@ -25,16 +32,41 @@ class Config:
     DATABASE_URL: str
     FLASK_ENV: str
     PORT: int
+    JWT_SECRET_KEY: str
+    COOKIE_SECURE: bool
+    ACCESS_TOKEN_TTL_MINUTES: int = 15
+    REFRESH_TOKEN_TTL_DAYS: int = 7
     SQLALCHEMY_ECHO: bool = False
     TESTING: bool = False
 
     @classmethod
     def from_env(cls) -> Config:
         raw_url = os.environ.get("DATABASE_URL", DEFAULT_DATABASE_URL)
+        flask_env = os.environ.get("FLASK_ENV", "development").strip().lower()
+        is_production = flask_env == "production"
+
+        jwt_secret = os.environ.get("JWT_SECRET_KEY", "").strip()
+        if is_production:
+            if not jwt_secret or jwt_secret == DEFAULT_DEV_JWT_SECRET or len(jwt_secret) < 32:
+                raise RuntimeError(
+                    "JWT_SECRET_KEY must be set to a strong (>=32 char) secret in production."
+                )
+        elif not jwt_secret:
+            jwt_secret = DEFAULT_DEV_JWT_SECRET
+
+        cookie_secure = _parse_bool(
+            os.environ.get("COOKIE_SECURE"),
+            default=is_production,
+        )
+
         return cls(
             DATABASE_URL=normalize_database_url(raw_url),
-            FLASK_ENV=os.environ.get("FLASK_ENV", "development"),
+            FLASK_ENV=flask_env,
             PORT=int(os.environ.get("PORT", "5000")),
-            SQLALCHEMY_ECHO=os.environ.get("SQLALCHEMY_ECHO", "false").lower() == "true",
-            TESTING=os.environ.get("TESTING", "false").lower() == "true",
+            JWT_SECRET_KEY=jwt_secret,
+            COOKIE_SECURE=cookie_secure,
+            ACCESS_TOKEN_TTL_MINUTES=int(os.environ.get("ACCESS_TOKEN_TTL_MINUTES", "15")),
+            REFRESH_TOKEN_TTL_DAYS=int(os.environ.get("REFRESH_TOKEN_TTL_DAYS", "7")),
+            SQLALCHEMY_ECHO=_parse_bool(os.environ.get("SQLALCHEMY_ECHO"), default=False),
+            TESTING=_parse_bool(os.environ.get("TESTING"), default=False),
         )
