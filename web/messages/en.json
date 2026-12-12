@@ -58,7 +58,25 @@
     "updatingPassword": "Updating password...",
     "wrongCurrentPassword": "Your current password is incorrect.",
     "passwordUpdated": "Password updated successfully.",
-    "backToPortal": "Back to portal status"
+    "backToPortal": "Back to portal status",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "portal": {
+      "badge": "Academic Portal",
+      "heroLine1": "Manage Your",
+      "heroLine2": "Academic",
+      "heroLine3": "Journey",
+      "heroAccent": "Seamlessly",
+      "heroSubtitle": "Access your courses, Mon–Sat schedules, published 4.0 GPA, and bilingual transcripts in one unified platform designed for students, instructors, and registrars.",
+      "featureGrades": "Real-time 4.0 GPA & Grade Tracking",
+      "featureSchedule": "Holiday-Aware Mon–Sat Schedules",
+      "featureTranscripts": "Bilingual KH/EN PDF Transcripts",
+      "featureSecurity": "Secure Role-Based Campus Access",
+      "needHelp": "Need an account or password reset?",
+      "contactRegistrar": "Contact the SBU Registrar Office",
+      "systemOnline": "Campus Portal Online",
+      "systemDegraded": "Service Degraded"
+    }
   },
   "shell": {
     "signIn": "Sign In",
@@ -572,7 +590,10 @@
       "academicSection": "Academic Placement",
       "accountSection": "Portal Login Link (Optional)",
       "studentCode": "Student ID",
-      "studentCodePlaceholder": "SBU-2026-0001",
+      "studentCodePlaceholder": "B20260001",
+      "studentCodeAutoBadge": "Auto",
+      "studentCodeAutoHint": "Assigned automatically from degree & year (e.g. {example}).",
+      "studentCodeReadOnlyHint": "Official Student ID is locked after registration.",
       "fullNameKh": "Full Name (Khmer)",
       "fullNameEn": "Full Name (English)",
       "gender": "Gender",
@@ -1204,6 +1225,129 @@
       "weeklyClassesEmpty": "You have no scheduled classes for this week.",
       "upcomingHolidaysTitle": "Upcoming Campus Holidays",
       "upcomingHolidaysDesc": "Classes are paused automatically on these dates."
+    }
+  },
+  "studentPortal": {
+    "brandTitle": "Student Portal",
+    "brandSubtitle": "SBU • Phnom Penh",
+    "sectionLabel": "Student Portal",
+    "nav": {
+      "dashboard": "Dashboard",
+      "timetable": "Timetable",
+      "grades": "Academic & Grades",
+      "profile": "Profile",
+      "transcript": "PDF Transcript",
+      "settings": "Settings"
+    },
+    "topbar": {
+      "home": "Home",
+      "timetable": "Timetable",
+      "grades": "Academic & Grades",
+      "profile": "Academic Profile",
+      "portalBadge": "SBU Campus",
+      "toggleSidebar": "Toggle sidebar",
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu"
+    },
+    "footer": {
+      "campusInfo": "Phnom Penh Main Campus",
+      "scheduleNote": "Mon–Sat • Morning / Afternoon",
+      "signOut": "Sign Out"
+    },
+    "banner": {
+      "transcriptHint": "Download your official-format bilingual Khmer/English unofficial PDF transcript anytime.",
+      "downloadPdf": "Download Transcript",
+      "dismiss": "Dismiss"
+    },
+    "hero": {
+      "goodMorning": "GOOD MORNING",
+      "goodAfternoon": "GOOD AFTERNOON",
+      "goodEvening": "GOOD EVENING",
+      "idPrefix": "ID",
+      "generationShort": "Gen {generation}",
+      "academicYear": "Academic Year: {year}",
+      "semesterTerm": "Semester {term}",
+      "validFrom": "Term Dates: {start} → {end}",
+      "noActiveTerm": "Active Semester Pending",
+      "buddhistEra": "B.E. {year}"
+    },
+    "kpi": {
+      "todaysClasses": "TODAY'S CLASSES",
+      "todaysClassesSub": "{weekly} sessions this week",
+      "todaysClassesPaused": "Paused for campus holiday",
+      "activeSubjects": "ACTIVE SUBJECTS",
+      "activeSubjectsSub": "Enrolled this semester",
+      "cumulativeGpa": "CUMULATIVE GPA",
+      "cumulativeGpaSub": "Published 4.0 scale",
+      "earnedCredits": "EARNED CREDITS",
+      "earnedCreditsSub": "of {attempted} attempted credits",
+      "noCreditsYet": "No published grades yet"
+    },
+    "quickActions": {
+      "title": "Quick Actions",
+      "subtitle": "Fast access to your most-used features",
+      "timetableTitle": "My Timetable",
+      "timetableDesc": "View Mon–Sat classes & pauses",
+      "gradesTitle": "Grades & GPA",
+      "gradesDesc": "Published results & 4.0 GPA",
+      "profileTitle": "Academic Profile",
+      "profileDesc": "Bilingual & monastic/lay details",
+      "transcriptTitle": "PDF Transcript",
+      "transcriptDesc": "Download bilingual transcript"
+    },
+    "schedule": {
+      "title": "Today's Schedule",
+      "subtitle": "Your classes for today",
+      "scheduleHeading": "Schedule",
+      "todayBadge": "Today",
+      "semesterPill": "{year} - Semester {term}",
+      "noClassesToday": "No classes scheduled for this day.",
+      "sundayNotice": "Sunday is a non-teaching day at SBU (Mon–Sat academic calendar).",
+      "holidayPausedNotice": "Classes are paused today for a campus holiday.",
+      "viewFullTimetable": "Full Timetable",
+      "instructorTba": "Instructor TBA",
+      "roomPrefix": "Room"
+    },
+    "gradesSnapshot": {
+      "title": "Published Academic Results",
+      "subtitle": "Your latest locked semester grades",
+      "viewAll": "View All",
+      "empty": "No published grades are available yet.",
+      "termGpa": "Term GPA: {gpa}",
+      "retakeReplaced": "Replaced"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "publicHolidays": "Public Holidays",
+      "noHolidaysMonth": "No holidays for this month",
+      "prevMonth": "Previous month",
+      "nextMonth": "Next month",
+      "sun": "S",
+      "mon": "M",
+      "tue": "T",
+      "wed": "W",
+      "thu": "T",
+      "fri": "F",
+      "sat": "S"
+    },
+    "progress": {
+      "title": "Academic Summary",
+      "gpaScale": "of 4.00 GPA",
+      "cumulativeGpa": "Cumulative GPA",
+      "earnedCredits": "Earned Credits",
+      "attemptedCredits": "Attempted Credits",
+      "foundationYear": "Foundation Year"
+    },
+    "academicInfo": {
+      "title": "Academic Info",
+      "academicYear": "Academic Year",
+      "semester": "Semester",
+      "degree": "Degree",
+      "generation": "Generation",
+      "shift": "Shift",
+      "status": "Status",
+      "pagoda": "Pagoda",
+      "notAvailable": "—"
     }
   }
 }

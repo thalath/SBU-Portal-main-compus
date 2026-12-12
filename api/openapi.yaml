@@ -4828,7 +4828,6 @@ components:
       type: object
       additionalProperties: false
       required:
-        - student_code
         - full_name_kh
         - full_name_en
         - gender
@@ -4840,9 +4839,13 @@ components:
         - study_shift
       properties:
         student_code:
-          type: string
-          minLength: 1
+          type:
+            - string
+            - "null"
           maxLength: 32
+          description: >-
+            Optional custom Student ID. When omitted or null, automatically
+            generated as <DegreePrefix><Year><0001> (e.g. B20260001).
         user_id:
           type:
             - string

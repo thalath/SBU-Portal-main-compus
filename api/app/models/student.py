@@ -168,3 +168,50 @@ class Student(Base):
         nullable=False,
         server_default=text("NOW()"),
     )
+
+
+class StudentIdSequence(Base):
+    """Atomic per-campus, per-degree, per-year counter for Student IDs (e.g. B20260001)."""
+
+    __tablename__ = "student_id_sequences"
+    __table_args__ = (
+        CheckConstraint(
+            "degree_level IN ('ASSOCIATE', 'BACHELOR', 'MASTER', 'PHD')",
+            name="ck_student_id_sequences_degree_level",
+        ),
+        CheckConstraint(
+            "registration_year >= 1900 AND registration_year <= 9999",
+            name="ck_student_id_sequences_year",
+        ),
+        CheckConstraint(
+            "last_number >= 0",
+            name="ck_student_id_sequences_last_number",
+        ),
+    )
+
+    campus_id: Mapped[uuid.UUID] = mapped_column(
+        UUID(as_uuid=True),
+        ForeignKey("campuses.id", ondelete="RESTRICT"),
+        primary_key=True,
+        nullable=False,
+    )
+    degree_level: Mapped[str] = mapped_column(
+        String(20),
+        primary_key=True,
+        nullable=False,
+    )
+    registration_year: Mapped[int] = mapped_column(
+        Integer,
+        primary_key=True,
+        nullable=False,
+    )
+    last_number: Mapped[int] = mapped_column(
+        Integer,
+        nullable=False,
+        server_default=text("0"),
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True),
+        nullable=False,
+        server_default=text("NOW()"),
+    )

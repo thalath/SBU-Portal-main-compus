@@ -12,19 +12,44 @@ import {
   type AcademicSummary,
   type Holiday,
   type ScheduleDay,
+  type ScheduleSemesterBrief,
   type StudentProfile,
 } from "@/lib/api-client";
 import { getServerCookieHeader, requireServerUser } from "@/lib/server-auth";
 
 export const dynamic = "force-dynamic";
 
-function getTodayPhnomPenhIsoDate(): string {
-  return new Intl.DateTimeFormat("en-CA", {
+function getPhnomPenhClock(): {
+  isoDate: string;
+  hour: number;
+  isSunday: boolean;
+  year: number;
+} {
+  const now = new Date();
+  const parts = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Phnom_Penh",
     year: "numeric",
     month: "2-digit",
     day: "2-digit",
-  }).format(new Date());
+    hour: "2-digit",
+    hour12: false,
+    weekday: "short",
+  }).formatToParts(now);
+
+  const get = (type: string) =>
+    parts.find((p) => p.type === type)?.value ?? "";
+  const yearStr = get("year") || "2026";
+  const monthStr = get("month") || "01";
+  const dayStr = get("day") || "01";
+  const hourNum = Number.parseInt(get("hour"), 10);
+  const weekday = get("weekday");
+
+  return {
+    isoDate: `${yearStr}-${monthStr}-${dayStr}`,
+    hour: Number.isFinite(hourNum) ? hourNum % 24 : 12,
+    isSunday: weekday === "Sun",
+    year: Number.parseInt(yearStr, 10) || 2026,
+  };
 }
 
 function isUnlinkedStudentResponse(
@@ -55,14 +80,17 @@ export default async function StudentDashboardPage({
 
   const user = await requireServerUser(locale, ["STUDENT"]);
   const cookieHeader = await getServerCookieHeader();
-  const todayPhnomPenh = getTodayPhnomPenhIsoDate();
+  const clock = getPhnomPenhClock();
 
   const [profileRes, gradesRes, scheduleRes, holidaysRes] =
     await Promise.allSettled([
       getMyStudentProfile(cookieHeader),
       getMyGrades(cookieHeader),
       getStudentSchedule({}, cookieHeader),
-      listHolidays({ from: todayPhnomPenh }, cookieHeader),
+      listHolidays(
+        { from: `${clock.year}-01-01`, to: `${clock.year + 1}-12-31` },
+        cookieHeader,
+      ),
     ]);
 
   let isUnlinkedProfile = false;
@@ -98,6 +126,7 @@ export default async function StudentDashboardPage({
     hasPartialLoadError = true;
   }
 
+  let currentSemester: ScheduleSemesterBrief | null = null;
   let weeklyDays: ScheduleDay[] = [];
   let weeklyClassesCount: number | null = null;
   let pausedDaysThisWeek = 0;
@@ -105,6 +134,7 @@ export default async function StudentDashboardPage({
 
   if (scheduleRes.status === "fulfilled") {
     if (scheduleRes.value.ok && "days" in scheduleRes.value.data) {
+      currentSemester = scheduleRes.value.data.semester;
       weeklyDays = scheduleRes.value.data.days;
       weeklyClassesCount = weeklyDays.reduce(
         (acc, day) => acc + day.slots.length,
@@ -128,28 +158,38 @@ export default async function StudentDashboardPage({
     hasPartialLoadError = true;
   }
 
+  let calendarHolidays: Holiday[] = [];
   if (
-    upcomingHolidays.length === 0 &&
     holidaysRes.status === "fulfilled" &&
     holidaysRes.value.ok &&
     "items" in holidaysRes.value.data
   ) {
-    upcomingHolidays = holidaysRes.value.data.items;
+    calendarHolidays = holidaysRes.value.data.items;
+    if (upcomingHolidays.length === 0) {
+      upcomingHolidays = calendarHolidays.filter(
+        (h) => h.end_date >= clock.isoDate,
+      );
+    }
   }
 
   const overviewData: StudentOverviewData = {
     profile,
     summary,
+    currentSemester,
     weeklyDays,
     weeklyClassesCount,
     pausedDaysThisWeek,
     upcomingHolidays,
+    calendarHolidays,
+    todayIso: clock.isoDate,
+    todayHour: clock.hour,
+    isSundayToday: clock.isSunday,
     isUnlinkedProfile,
     hasPartialLoadError,
   };
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} studentCode={profile?.student_code}>
       <StudentOverviewView locale={locale} user={user} data={overviewData} />
     </AppShell>
   );

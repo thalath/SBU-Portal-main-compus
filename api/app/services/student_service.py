@@ -2,18 +2,20 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import math
+import re
 from typing import Any
 import unicodedata
 from uuid import UUID
 
 from sqlalchemy import func, or_, select
+from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.academic import Faculty, Major
-from app.models.student import Student
+from app.models.student import Student, StudentIdSequence
 from app.models.user import User
 from app.schemas.students import (
     CreateStudentRequest,
@@ -23,6 +25,16 @@ from app.schemas.students import (
     validate_monastic_requirements,
 )
 from app.services import audit_service
+
+
+PHNOM_PENH_TZ = timezone(timedelta(hours=7))
+
+DEGREE_LEVEL_PREFIX: dict[str, str] = {
+    "ASSOCIATE": "A",
+    "BACHELOR": "B",
+    "MASTER": "M",
+    "PHD": "D",
+}
 
 
 class StudentError(Exception):
@@ -228,6 +240,107 @@ def get_student_by_user_id(
     return serialize_student(student, faculty, major, user)
 
 
+def generate_next_student_code(
+    db: Session,
+    *,
+    campus_id: UUID,
+    degree_level: str,
+    admission_date: date | None = None,
+) -> str:
+    """Atomically allocate the next <DegreePrefix><Year><0001> Student ID for a campus."""
+    prefix = DEGREE_LEVEL_PREFIX.get(degree_level)
+    if prefix is None:
+        raise StudentError("invalid_degree_level", f"Unsupported degree_level '{degree_level}'.", 422)
+
+    registration_year = (
+        admission_date.year
+        if admission_date is not None
+        else datetime.now(PHNOM_PENH_TZ).year
+    )
+    if registration_year < 1900 or registration_year > 9999:
+        raise StudentError(
+            "invalid_admission_year",
+            "Registration year must be between 1900 and 9999.",
+            422,
+        )
+
+    year_prefix = f"{prefix}{registration_year:04d}"
+    suffix_re = re.compile(rf"^{re.escape(year_prefix)}(\d{{4,}})$")
+
+    while True:
+        upsert_stmt = (
+            pg_insert(StudentIdSequence)
+            .values(
+                campus_id=campus_id,
+                degree_level=degree_level,
+                registration_year=registration_year,
+                last_number=1,
+            )
+            .on_conflict_do_update(
+                index_elements=[
+                    StudentIdSequence.campus_id,
+                    StudentIdSequence.degree_level,
+                    StudentIdSequence.registration_year,
+                ],
+                set_={
+                    "last_number": StudentIdSequence.last_number + 1,
+                    "updated_at": func.now(),
+                },
+            )
+            .returning(StudentIdSequence.last_number)
+        )
+        seq_number = int(db.scalar(upsert_stmt) or 1)
+        candidate = f"{year_prefix}{seq_number:04d}"
+
+        existing = db.scalar(
+            select(Student.id).where(
+                Student.campus_id == campus_id,
+                Student.student_code == candidate,
+            )
+        )
+        if existing is None:
+            return candidate
+
+        # Fast-forward past any pre-existing manual or CSV-imported codes with the same prefix+year
+        existing_codes = db.scalars(
+            select(Student.student_code).where(
+                Student.campus_id == campus_id,
+                Student.student_code.like(f"{year_prefix}%"),
+            )
+        ).all()
+        max_existing = seq_number
+        for code in existing_codes:
+            match = suffix_re.match(code)
+            if match:
+                max_existing = max(max_existing, int(match.group(1)))
+
+        if max_existing > seq_number:
+            sync_stmt = (
+                pg_insert(StudentIdSequence)
+                .values(
+                    campus_id=campus_id,
+                    degree_level=degree_level,
+                    registration_year=registration_year,
+                    last_number=max_existing,
+                )
+                .on_conflict_do_update(
+                    index_elements=[
+                        StudentIdSequence.campus_id,
+                        StudentIdSequence.degree_level,
+                        StudentIdSequence.registration_year,
+                    ],
+                    set_={
+                        "last_number": func.greatest(
+                            StudentIdSequence.last_number,
+                            max_existing,
+                        ),
+                        "updated_at": func.now(),
+                    },
+                )
+            )
+            db.execute(sync_stmt)
+
+
 def create_student(
     db: Session,
     *,
@@ -247,23 +360,32 @@ def create_student(
         user_id=body.user_id,
     )
 
-    duplicate_code = db.scalar(
-        select(Student.id).where(
-            Student.campus_id == campus_id,
-            Student.student_code == body.student_code,
+    if body.student_code is not None:
+        resolved_code = body.student_code
+        duplicate_code = db.scalar(
+            select(Student.id).where(
+                Student.campus_id == campus_id,
+                Student.student_code == resolved_code,
+            )
         )
-    )
-    if duplicate_code is not None:
-        raise StudentError(
-            "student_code_exists",
-            f"Student code '{body.student_code}' already exists in this campus.",
-            409,
+        if duplicate_code is not None:
+            raise StudentError(
+                "student_code_exists",
+                f"Student code '{resolved_code}' already exists in this campus.",
+                409,
+            )
+    else:
+        resolved_code = generate_next_student_code(
+            db,
+            campus_id=campus_id,
+            degree_level=body.degree_level,
+            admission_date=body.admission_date,
         )
 
     student = Student(
         campus_id=campus_id,
         user_id=linked_user.id if linked_user is not None else None,
-        student_code=body.student_code,
+        student_code=resolved_code,
         full_name_kh=body.full_name_kh,
         full_name_en=body.full_name_en,
         gender=body.gender,

@@ -553,7 +553,7 @@ export function EnrollmentsClient({
                       </td>
                       <td className="px-4 py-3 text-right">
                         {!isClosed && (
-                          <div className="flex justify-end gap-1.5">
+                          <div className="inline-flex items-center justify-end gap-1.5">
                             {item.status === "ENROLLED" ? (
                               <>
                                 <button
@@ -562,7 +562,7 @@ export function EnrollmentsClient({
                                   onClick={() =>
                                     handleStatusTransition(item, "DROPPED")
                                   }
-                                  className="rounded-md border border-stone-300 px-2.5 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100 disabled:opacity-50"
+                                  className="inline-flex items-center whitespace-nowrap rounded-md border border-stone-300 bg-white px-2.5 py-1 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   {t("dropAction")}
                                 </button>
@@ -572,7 +572,7 @@ export function EnrollmentsClient({
                                   onClick={() =>
                                     handleStatusTransition(item, "WITHDRAWN")
                                   }
-                                  className="rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 hover:bg-amber-100 disabled:opacity-50"
+                                  className="inline-flex items-center whitespace-nowrap rounded-md border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-900 transition-colors hover:bg-amber-100 disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                   {t("withdrawAction")}
                                 </button>
@@ -585,7 +585,7 @@ export function EnrollmentsClient({
                                 onClick={() =>
                                   handleStatusTransition(item, "ENROLLED")
                                 }
-                                className="rounded-md border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900 hover:bg-emerald-100 disabled:opacity-50"
+                                className="inline-flex items-center whitespace-nowrap rounded-md border border-emerald-300 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-900 transition-colors hover:bg-emerald-100 disabled:cursor-not-allowed disabled:opacity-50"
                               >
                                 {t("reenrollAction")}
                               </button>

@@ -632,7 +632,7 @@ export function AdminGradesClient({
                                         onClick={() =>
                                           openOverrideModal(section.id, item)
                                         }
-                                        className="rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-100"
+                                        className="inline-flex items-center whitespace-nowrap rounded-lg border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 transition-colors hover:bg-amber-100"
                                       >
                                         {t("overrideGrade")}
                                       </button>

@@ -297,7 +297,7 @@ export function AuditDiffDrawer({ entry, onClose }: AuditDiffDrawerProps) {
                           {row.field}
                         </td>
                         <td
-                          className={`break-all px-3 py-2 font-mono ${
+                          className={`break-words [overflow-wrap:anywhere] px-3 py-2 font-mono ${
                             row.changed && row.beforeVal !== undefined
                               ? "bg-rose-50/80 text-rose-900"
                               : "text-stone-600"
@@ -306,7 +306,7 @@ export function AuditDiffDrawer({ entry, onClose }: AuditDiffDrawerProps) {
                           {formatCellValue(row.beforeVal)}
                         </td>
                         <td
-                          className={`break-all px-3 py-2 font-mono ${
+                          className={`break-words [overflow-wrap:anywhere] px-3 py-2 font-mono ${
                             row.changed && row.afterVal !== undefined
                               ? "bg-emerald-50/80 font-semibold text-emerald-900"
                               : "text-stone-600"

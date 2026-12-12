@@ -6,7 +6,7 @@ from app.models.campus import Campus
 from app.models.csv_import import CsvImportJob
 from app.models.grading import Enrollment, Grade
 from app.models.holiday import Holiday
-from app.models.student import Student
+from app.models.student import Student, StudentIdSequence
 from app.models.user import User, UserSession
 
 __all__ = [
@@ -22,6 +22,7 @@ __all__ = [
     "Section",
     "Semester",
     "Student",
+    "StudentIdSequence",
     "User",
     "UserSession",
 ]

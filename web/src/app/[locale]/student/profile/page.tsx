@@ -77,7 +77,7 @@ export default async function StudentProfilePage({
   }
 
   return (
-    <AppShell user={currentUser}>
+    <AppShell user={currentUser} studentCode={student?.student_code}>
       {loadError || !student ? (
         <div
           role="alert"

@@ -93,7 +93,7 @@ def validate_monastic_requirements(
 class CreateStudentRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    student_code: str
+    student_code: str | None = None
     user_id: UUID | None = None
     full_name_kh: str
     full_name_en: str
@@ -125,7 +125,13 @@ class CreateStudentRequest(BaseModel):
 
     @field_validator("student_code", mode="before")
     @classmethod
-    def validate_student_code(cls, value: Any) -> str:
+    def validate_student_code(cls, value: Any) -> str | None:
+        if value is None:
+            return None
+        if not isinstance(value, str):
+            raise ValueError("student_code must be a string or null.")
+        if not value.strip():
+            return None
         return _normalize_student_code(value)
 
     @field_validator("full_name_kh", "full_name_en", mode="before")

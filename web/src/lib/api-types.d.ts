@@ -1471,7 +1471,8 @@ export interface components {
             total_pages: number;
         };
         CreateStudentRequest: {
-            student_code: string;
+            /** @description Optional custom Student ID. When omitted or null, automatically generated as <DegreePrefix><Year><0001> (e.g. B20260001). */
+            student_code?: string | null;
             /** Format: uuid */
             user_id?: string | null;
             full_name_kh: string;

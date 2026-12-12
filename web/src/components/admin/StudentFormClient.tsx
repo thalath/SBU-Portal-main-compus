@@ -32,7 +32,19 @@ interface StudentFormClientProps {
   initialError?: string | null;
 }
 
-const CODE_REGEX = /^[A-Za-z0-9][A-Za-z0-9_-]{0,31}$/;
+const DEGREE_CODE_PREFIX: Record<DegreeLevel, string> = {
+  ASSOCIATE: "A",
+  BACHELOR: "B",
+  MASTER: "M",
+  PHD: "D",
+};
+
+function currentPhnomPenhYear(): string {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Phnom_Penh",
+    year: "numeric",
+  }).format(new Date());
+}
 
 function localizedText(locale: string, kh: string, en: string): string {
   return locale === "km" ? kh || en : en || kh;
@@ -65,9 +77,6 @@ export function StudentFormClient({
     majors.find((m) => m.faculty_id === defaultFacultyId)?.id ??
     "";
 
-  const [studentCode, setStudentCode] = useState(
-    initialStudent?.student_code ?? "",
-  );
   const [fullNameKh, setFullNameKh] = useState(
     initialStudent?.full_name_kh ?? "",
   );
@@ -144,12 +153,15 @@ export function StudentFormClient({
     [majors, facultyId],
   );
 
+  const previewYear = /^\d{4}/.test(admissionDate.trim())
+    ? admissionDate.trim().slice(0, 4)
+    : currentPhnomPenhYear();
+  const degreePrefix = DEGREE_CODE_PREFIX[degreeLevel];
+  const studentCodePreview = `${degreePrefix}${previewYear}####`;
+  const studentCodeExample = `${degreePrefix}${previewYear}0001`;
+
   const formSchema = z
     .object({
-      student_code: z
-        .string()
-        .trim()
-        .regex(CODE_REGEX, t("validation.studentCodeRequired")),
       full_name_kh: z.string().trim().min(1, t("validation.fullNameKhRequired")),
       full_name_en: z.string().trim().min(1, t("validation.fullNameEnRequired")),
       gender: z.enum(["MALE", "FEMALE", "OTHER"]),
@@ -225,7 +237,6 @@ export function StudentFormClient({
     setBannerSuccess(null);
 
     const parsed = formSchema.safeParse({
-      student_code: studentCode,
       full_name_kh: fullNameKh,
       full_name_en: fullNameEn,
       gender,
@@ -295,7 +306,6 @@ export function StudentFormClient({
         router.push(`/${locale}/admin/students/${result.data.student.id}`);
         router.refresh();
       } else {
-        setStudentCode(result.data.student.student_code);
         setBannerSuccess(t("updatedSuccess"));
         router.refresh();
       }
@@ -415,19 +425,35 @@ export function StudentFormClient({
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div>
                 <label className="block text-sm font-medium text-stone-700">
-                  {t("studentCode")} *
+                  {t("studentCode")}
                 </label>
-                <input
-                  type="text"
-                  value={studentCode}
-                  onChange={(e) => setStudentCode(e.target.value)}
-                  placeholder={t("studentCodePlaceholder")}
-                  className="mt-1 w-full rounded-lg border border-stone-300 px-3 py-2 font-mono text-sm uppercase text-stone-900 focus:border-amber-700 focus:outline-none"
-                />
-                {fieldErrors.student_code && (
-                  <p className="mt-1 text-xs text-red-600">
-                    {fieldErrors.student_code}
-                  </p>
+                {mode === "create" ? (
+                  <>
+                    <div className="mt-1 flex items-center justify-between rounded-lg border border-dashed border-amber-300 bg-amber-50/50 px-3 py-2">
+                      <span className="font-mono text-sm font-semibold tracking-wide text-amber-950">
+                        {studentCodePreview}
+                      </span>
+                      <span className="rounded-md bg-amber-200/70 px-2 py-0.5 text-xs font-semibold text-amber-950">
+                        {t("studentCodeAutoBadge")}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-xs text-stone-500">
+                      {t("studentCodeAutoHint", { example: studentCodeExample })}
+                    </p>
+                  </>
+                ) : (
+                  <>
+                    <input
+                      type="text"
+                      value={initialStudent?.student_code ?? ""}
+                      readOnly
+                      aria-readonly="true"
+                      className="mt-1 w-full cursor-not-allowed rounded-lg border border-stone-200 bg-stone-100 px-3 py-2 font-mono text-sm font-semibold uppercase text-stone-700 focus:outline-none"
+                    />
+                    <p className="mt-1 text-xs text-stone-500">
+                      {t("studentCodeReadOnlyHint")}
+                    </p>
+                  </>
                 )}
               </div>
 

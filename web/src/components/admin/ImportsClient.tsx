@@ -80,11 +80,11 @@ function formatPhnomPenhTimestamp(iso: string, locale: string): string {
 function statusBadgeClass(status: ImportJobStatus): string {
   switch (status) {
     case "COMMITTED":
-      return "bg-emerald-100 text-emerald-900 border-emerald-200";
+      return "border-emerald-200 bg-emerald-100 text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/70 dark:text-emerald-200";
     case "EXPIRED":
-      return "bg-stone-100 text-stone-700 border-stone-200";
+      return "border-stone-200 bg-stone-100 text-stone-700 dark:border-stone-700 dark:bg-stone-800 dark:text-stone-300";
     default:
-      return "bg-amber-100 text-amber-900 border-amber-200";
+      return "border-amber-200 bg-amber-100 text-amber-900 dark:border-amber-800/60 dark:bg-amber-950/70 dark:text-amber-200";
   }
 }
 
@@ -357,10 +357,10 @@ export function ImportsClient({
   return (
     <div className="space-y-6">
       <div className="space-y-1">
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900">
+        <h1 className="text-2xl font-bold tracking-tight text-stone-900 dark:text-stone-100">
           {t("title")}
         </h1>
-        <p className="max-w-3xl text-sm leading-relaxed text-stone-600">
+        <p className="max-w-3xl text-sm leading-relaxed text-stone-600 dark:text-stone-400">
           {t("subtitle")}
         </p>
       </div>
@@ -368,19 +368,19 @@ export function ImportsClient({
       {initialError && (
         <div
           role="alert"
-          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900"
+          className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-900 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200"
         >
           {initialError}
         </div>
       )}
 
       {/* Section 1: Download CSV Templates */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6 dark:border-stone-800 dark:bg-stone-900">
         <div className="space-y-1">
-          <h2 className="text-lg font-semibold text-stone-900">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-stone-100">
             {t("templatesHeading")}
           </h2>
-          <p className="text-sm leading-relaxed text-stone-600">
+          <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
             {t("templatesSubtitle")}
           </p>
         </div>
@@ -389,18 +389,18 @@ export function ImportsClient({
           {IMPORT_TYPES.map((type) => (
             <div
               key={type}
-              className="flex flex-col justify-between rounded-xl border border-stone-200 bg-stone-50/60 p-4"
+              className="flex flex-col justify-between rounded-xl border border-stone-200 bg-stone-50/60 p-4 dark:border-stone-800 dark:bg-stone-800/50"
             >
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <h3 className="text-base font-semibold text-stone-900">
+                  <h3 className="text-base font-semibold text-stone-900 dark:text-stone-100">
                     {t(`types.${type}`)}
                   </h3>
-                  <span className="rounded-md bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-900">
+                  <span className="rounded-md bg-amber-100 px-2 py-0.5 font-mono text-[11px] font-semibold text-amber-900 dark:bg-amber-950/70 dark:text-amber-200">
                     UTF-8 BOM
                   </span>
                 </div>
-                <p className="text-xs leading-relaxed text-stone-600">
+                <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-400">
                   {t(`templateDescriptions.${type}`)}
                 </p>
               </div>
@@ -409,7 +409,7 @@ export function ImportsClient({
                 <a
                   href={getImportTemplateUrl(type)}
                   download
-                  className="inline-flex w-full items-center justify-center rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 transition-colors hover:border-amber-700 hover:bg-amber-50 hover:text-amber-900"
+                  className="inline-flex w-full items-center justify-center rounded-lg border border-stone-300 bg-white px-3 py-2 text-sm font-medium text-stone-800 transition-colors hover:border-amber-700 hover:bg-amber-50 hover:text-amber-900 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:hover:border-amber-500 dark:hover:bg-amber-900/40 dark:hover:text-amber-200"
                 >
                   {t("downloadTemplate")}
                 </a>
@@ -420,19 +420,19 @@ export function ImportsClient({
       </section>
 
       {/* Section 2: Upload & Dry-Run Validation */}
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
+      <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6 dark:border-stone-800 dark:bg-stone-900">
         <div className="space-y-1">
-          <h2 className="text-lg font-semibold text-stone-900">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-stone-100">
             {t("uploadHeading")}
           </h2>
-          <p className="text-sm leading-relaxed text-stone-600">
+          <p className="text-sm leading-relaxed text-stone-600 dark:text-stone-400">
             {t("uploadSubtitle")}
           </p>
         </div>
 
         <div className="mt-5 space-y-4">
           <div className="space-y-2">
-            <span className="block text-sm font-medium text-stone-800">
+            <span className="block text-sm font-medium text-stone-800 dark:text-stone-200">
               {t("importTypeLabel")}
             </span>
             <div
@@ -454,8 +454,8 @@ export function ImportsClient({
                     }}
                     className={`rounded-lg border px-4 py-2 text-sm font-medium transition-colors ${
                       isSelected
-                        ? "border-amber-800 bg-amber-800 text-white"
-                        : "border-stone-300 bg-white text-stone-700 hover:bg-stone-100"
+                        ? "border-amber-800 bg-amber-800 text-white dark:border-amber-600 dark:bg-amber-600 dark:text-white"
+                        : "border-stone-300 bg-white text-stone-700 hover:bg-stone-100 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-200 dark:hover:bg-stone-800"
                     }`}
                   >
                     {t(`types.${type}`)}
@@ -471,8 +471,8 @@ export function ImportsClient({
             onDrop={handleDrop}
             className={`rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
               isDragging
-                ? "border-amber-700 bg-amber-50/70"
-                : "border-stone-300 bg-stone-50/60 hover:border-stone-400"
+                ? "border-amber-700 bg-amber-50/70 dark:border-amber-500 dark:bg-amber-950/35"
+                : "border-stone-300 bg-stone-50/60 hover:border-stone-400 dark:border-stone-700 dark:bg-stone-800/40 dark:hover:border-stone-500"
             }`}
           >
             <input
@@ -484,17 +484,19 @@ export function ImportsClient({
               aria-label={t("chooseFile")}
             />
 
-            <p className="text-sm font-medium text-stone-800">
+            <p className="text-sm font-medium text-stone-800 dark:text-stone-200">
               {t("dropzoneLabel")}
             </p>
-            <p className="mt-1 text-xs text-stone-500">{t("dropzoneHint")}</p>
+            <p className="mt-1 text-xs text-stone-500 dark:text-stone-400">
+              {t("dropzoneHint")}
+            </p>
 
             <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
               <button
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
                 disabled={validating}
-                className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-100 disabled:opacity-60"
+                className="rounded-lg border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-800 transition-colors hover:bg-stone-100 disabled:cursor-not-allowed disabled:opacity-60 dark:border-stone-600 dark:bg-stone-800/80 dark:text-stone-100 dark:hover:bg-stone-700/80"
               >
                 {t("chooseFile")}
               </button>
@@ -504,7 +506,7 @@ export function ImportsClient({
                   type="button"
                   onClick={handleClearFile}
                   disabled={validating}
-                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-200/70 hover:text-stone-900 disabled:opacity-60"
+                  className="rounded-lg px-3 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-stone-200/70 hover:text-stone-900 disabled:opacity-60 dark:text-stone-300 dark:hover:bg-stone-700/70 dark:hover:text-stone-100"
                 >
                   {t("clearFile")}
                 </button>
@@ -512,7 +514,7 @@ export function ImportsClient({
             </div>
 
             {selectedFile && (
-              <p className="mt-3 text-xs font-medium text-amber-900">
+              <p className="mt-3 text-xs font-medium text-amber-900 dark:text-amber-300">
                 {t("selectedFile", {
                   name: selectedFile.name,
                   size: formatFileSize(selectedFile.size),
@@ -524,7 +526,7 @@ export function ImportsClient({
           {uploadError && (
             <div
               role="alert"
-              className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-relaxed text-rose-900"
+              className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-relaxed text-rose-900 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200"
             >
               {uploadError}
             </div>
@@ -535,7 +537,7 @@ export function ImportsClient({
               type="button"
               onClick={handleRunDryRun}
               disabled={validating || !selectedFile}
-              className="rounded-lg bg-amber-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-amber-900 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-lg bg-amber-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-amber-900 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-amber-600 dark:hover:bg-amber-500"
             >
               {validating ? t("runningDryRun") : t("runDryRun")}
             </button>
@@ -545,14 +547,14 @@ export function ImportsClient({
 
       {/* Section 3: Dry-Run Validation Summary & Row-Level Error Preview */}
       {activeJob && (
-        <section className="space-y-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 pb-4">
+        <section className="space-y-5 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6 dark:border-stone-800 dark:bg-stone-900">
+          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 pb-4 dark:border-stone-800">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-semibold text-stone-900">
+                <h2 className="text-lg font-semibold text-stone-900 dark:text-stone-100">
                   {t("summaryHeading")}
                 </h2>
-                <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-800">
+                <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-stone-800 dark:bg-stone-800 dark:text-stone-200">
                   {t(`types.${activeJob.import_type}`)}
                 </span>
                 <span
@@ -561,7 +563,7 @@ export function ImportsClient({
                   {t(`statuses.${activeJob.status}`)}
                 </span>
               </div>
-              <p className="text-xs text-stone-500">
+              <p className="text-xs text-stone-500 dark:text-stone-400">
                 <span className="font-medium">{t("jobIdLabel")}:</span>{" "}
                 <span className="font-mono">{activeJob.id}</span>
                 {" • "}
@@ -585,7 +587,7 @@ export function ImportsClient({
               <a
                 href={getImportErrorsCsvUrl(activeJob.id)}
                 download
-                className="inline-flex items-center rounded-lg border border-rose-300 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-900 transition-colors hover:bg-rose-100"
+                className="inline-flex items-center rounded-lg border border-rose-300 bg-rose-50 px-4 py-2 text-sm font-semibold text-rose-900 transition-colors hover:bg-rose-100 dark:border-rose-800/70 dark:bg-rose-950/50 dark:text-rose-200 dark:hover:bg-rose-900/60"
               >
                 {t("downloadErrorsCsv")}
               </a>
@@ -593,20 +595,20 @@ export function ImportsClient({
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4">
-              <p className="text-xs font-medium text-stone-600">
+            <div className="rounded-xl border border-stone-200 bg-stone-50/70 p-4 dark:border-stone-800 dark:bg-stone-800/50">
+              <p className="text-xs font-medium text-stone-600 dark:text-stone-400">
                 {t("totalRows")}
               </p>
-              <p className="mt-1 text-2xl font-bold text-stone-900 tabular-nums">
+              <p className="mt-1 text-2xl font-bold text-stone-900 tabular-nums dark:text-stone-100">
                 {activeJob.total_rows}
               </p>
             </div>
 
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4">
-              <p className="text-xs font-medium text-emerald-800">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/40">
+              <p className="text-xs font-medium text-emerald-800 dark:text-emerald-300">
                 {t("validRows")}
               </p>
-              <p className="mt-1 text-2xl font-bold text-emerald-900 tabular-nums">
+              <p className="mt-1 text-2xl font-bold text-emerald-900 tabular-nums dark:text-emerald-200">
                 {activeJob.valid_rows}
               </p>
             </div>
@@ -614,20 +616,24 @@ export function ImportsClient({
             <div
               className={`rounded-xl border p-4 ${
                 activeJob.error_rows > 0
-                  ? "border-rose-200 bg-rose-50/70"
-                  : "border-stone-200 bg-stone-50/70"
+                  ? "border-rose-200 bg-rose-50/70 dark:border-rose-800/60 dark:bg-rose-950/40"
+                  : "border-stone-200 bg-stone-50/70 dark:border-stone-800 dark:bg-stone-800/50"
               }`}
             >
               <p
                 className={`text-xs font-medium ${
-                  activeJob.error_rows > 0 ? "text-rose-800" : "text-stone-600"
+                  activeJob.error_rows > 0
+                    ? "text-rose-800 dark:text-rose-300"
+                    : "text-stone-600 dark:text-stone-400"
                 }`}
               >
                 {t("errorRows")}
               </p>
               <p
                 className={`mt-1 text-2xl font-bold tabular-nums ${
-                  activeJob.error_rows > 0 ? "text-rose-900" : "text-stone-900"
+                  activeJob.error_rows > 0
+                    ? "text-rose-900 dark:text-rose-200"
+                    : "text-stone-900 dark:text-stone-100"
                 }`}
               >
                 {activeJob.error_rows}
@@ -636,11 +642,11 @@ export function ImportsClient({
           </div>
 
           {activeJob.error_rows === 0 && activeJob.valid_rows > 0 ? (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-relaxed text-emerald-900">
+            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm leading-relaxed text-emerald-900 dark:border-emerald-800/60 dark:bg-emerald-950/40 dark:text-emerald-200">
               {t("allRowsValidBanner", { valid: activeJob.valid_rows })}
             </div>
           ) : activeJob.error_rows > 0 ? (
-            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950">
+            <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm leading-relaxed text-amber-950 dark:border-amber-800/60 dark:bg-amber-950/40 dark:text-amber-200">
               {t("hasErrorsBanner", {
                 errors: activeJob.error_rows,
                 issues: activeJob.errors.length,
@@ -654,18 +660,18 @@ export function ImportsClient({
 
       {/* Section 4: Confirm & Commit Import */}
       {activeJob && (
-        <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6">
-          <h2 className="text-lg font-semibold text-stone-900">
+        <section className="space-y-4 rounded-2xl border border-stone-200 bg-white p-5 shadow-xs sm:p-6 dark:border-stone-800 dark:bg-stone-900">
+          <h2 className="text-lg font-semibold text-stone-900 dark:text-stone-100">
             {t("commitHeading")}
           </h2>
 
           {commitResult && commitResult.jobId === activeJob.id ? (
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/40">
               <div className="space-y-1">
-                <h3 className="text-sm font-semibold text-emerald-950">
+                <h3 className="text-sm font-semibold text-emerald-950 dark:text-emerald-100">
                   {t("commitSuccessTitle")}
                 </h3>
-                <p className="text-sm leading-relaxed text-emerald-900">
+                <p className="text-sm leading-relaxed text-emerald-900 dark:text-emerald-200">
                   {t("commitSuccessSummary", {
                     inserted: commitResult.insertedCount,
                     skipped: commitResult.skippedErrorRows,
@@ -674,18 +680,18 @@ export function ImportsClient({
               </div>
               <Link
                 href={importedRecordsHref(commitResult.importType, locale)}
-                className="inline-flex items-center rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-900"
+                className="inline-flex items-center rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
                 {t(`viewImported.${commitResult.importType}`)}
               </Link>
             </div>
           ) : activeJob.status === "COMMITTED" ? (
-            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 dark:border-emerald-800/60 dark:bg-emerald-950/40">
               <div className="space-y-1">
-                <h3 className="text-sm font-semibold text-emerald-950">
+                <h3 className="text-sm font-semibold text-emerald-950 dark:text-emerald-100">
                   {t("commitSuccessTitle")}
                 </h3>
-                <p className="text-sm leading-relaxed text-emerald-900">
+                <p className="text-sm leading-relaxed text-emerald-900 dark:text-emerald-200">
                   {t("commitSuccessSummary", {
                     inserted: activeJob.valid_rows,
                     skipped: activeJob.error_rows,
@@ -694,23 +700,23 @@ export function ImportsClient({
               </div>
               <Link
                 href={importedRecordsHref(activeJob.import_type, locale)}
-                className="inline-flex items-center rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-900"
+                className="inline-flex items-center rounded-lg bg-emerald-800 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-emerald-900 dark:bg-emerald-600 dark:hover:bg-emerald-500"
               >
                 {t(`viewImported.${activeJob.import_type}`)}
               </Link>
             </div>
           ) : activeJob.status === "EXPIRED" ? (
-            <div className="rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm leading-relaxed text-stone-700">
+            <div className="rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm leading-relaxed text-stone-700 dark:border-stone-800 dark:bg-stone-800/50 dark:text-stone-300">
               {t("expiredJobNotice")}
             </div>
           ) : activeJob.valid_rows === 0 ? (
-            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-relaxed text-rose-900">
+            <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-relaxed text-rose-900 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200">
               {t("noValidRowsNotice")}
             </div>
           ) : (
             <div className="space-y-4">
               <fieldset className="space-y-2.5">
-                <legend className="text-sm font-medium text-stone-800">
+                <legend className="text-sm font-medium text-stone-800 dark:text-stone-200">
                   {t("commitModeLabel")}
                 </legend>
 
@@ -719,10 +725,10 @@ export function ImportsClient({
                   <label
                     className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
                       activeJob.error_rows > 0
-                        ? "cursor-not-allowed border-stone-200 bg-stone-50/70 opacity-75"
+                        ? "cursor-not-allowed border-stone-200 bg-stone-50/70 opacity-75 dark:border-stone-800 dark:bg-stone-800/40"
                         : commitMode === "ALL_OR_NOTHING"
-                          ? "cursor-pointer border-amber-700 bg-amber-50/50"
-                          : "cursor-pointer border-stone-200 bg-white hover:border-stone-300"
+                          ? "cursor-pointer border-amber-700 bg-amber-50/50 dark:border-amber-500 dark:bg-amber-950/40"
+                          : "cursor-pointer border-stone-200 bg-white hover:border-stone-300 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-stone-600"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -736,17 +742,17 @@ export function ImportsClient({
                           setCommitMode("ALL_OR_NOTHING");
                           setCommitError(null);
                         }}
-                        className="mt-1 h-4 w-4 accent-amber-800"
+                        className="mt-1 h-4 w-4 accent-amber-800 dark:accent-amber-500"
                       />
                       <div className="space-y-1">
-                        <span className="block text-sm font-semibold text-stone-900">
+                        <span className="block text-sm font-semibold text-stone-900 dark:text-stone-100">
                           {t("modeAllOrNothing")}
                         </span>
-                        <p className="text-xs leading-relaxed text-stone-600">
+                        <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-400">
                           {t("modeAllOrNothingDesc")}
                         </p>
                         {activeJob.error_rows > 0 && (
-                          <p className="text-xs leading-relaxed font-medium text-rose-800">
+                          <p className="text-xs leading-relaxed font-medium text-rose-800 dark:text-rose-300">
                             {t("modeAllOrNothingDisabledHint", {
                               errors: activeJob.error_rows,
                             })}
@@ -760,8 +766,8 @@ export function ImportsClient({
                   <label
                     className={`flex flex-col justify-between rounded-xl border p-4 transition-colors ${
                       commitMode === "VALID_ONLY"
-                        ? "cursor-pointer border-amber-700 bg-amber-50/50"
-                        : "cursor-pointer border-stone-200 bg-white hover:border-stone-300"
+                        ? "cursor-pointer border-amber-700 bg-amber-50/50 dark:border-amber-500 dark:bg-amber-950/40"
+                        : "cursor-pointer border-stone-200 bg-white hover:border-stone-300 dark:border-stone-800 dark:bg-stone-900 dark:hover:border-stone-600"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -775,13 +781,13 @@ export function ImportsClient({
                           setCommitMode("VALID_ONLY");
                           setCommitError(null);
                         }}
-                        className="mt-1 h-4 w-4 accent-amber-800"
+                        className="mt-1 h-4 w-4 accent-amber-800 dark:accent-amber-500"
                       />
                       <div className="space-y-1">
-                        <span className="block text-sm font-semibold text-stone-900">
+                        <span className="block text-sm font-semibold text-stone-900 dark:text-stone-100">
                           {t("modeValidOnly")}
                         </span>
-                        <p className="text-xs leading-relaxed text-stone-600">
+                        <p className="text-xs leading-relaxed text-stone-600 dark:text-stone-400">
                           {t("modeValidOnlyDesc", {
                             valid: activeJob.valid_rows,
                             errors: activeJob.error_rows,
@@ -796,7 +802,7 @@ export function ImportsClient({
               {commitError && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-relaxed text-rose-900"
+                  className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm leading-relaxed text-rose-900 dark:border-rose-800/60 dark:bg-rose-950/50 dark:text-rose-200"
                 >
                   {commitError}
                 </div>
@@ -811,7 +817,7 @@ export function ImportsClient({
                     (commitMode === "ALL_OR_NOTHING" &&
                       activeJob.error_rows > 0)
                   }
-                  className="rounded-lg bg-emerald-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-lg bg-emerald-800 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-emerald-900 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-emerald-600 dark:hover:bg-emerald-500"
                 >
                   {committing
                     ? t("committing")

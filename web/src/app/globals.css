@@ -75,6 +75,13 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+}
+
 .font-en {
   font-family: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
 }
@@ -90,8 +97,38 @@
 .font-khmer p,
 .font-khmer a,
 .font-khmer button,
-.font-khmer span {
-  line-height: 1.65;
+.font-khmer span,
+.font-khmer th,
+.font-khmer td,
+.font-khmer td div,
+.font-khmer label {
+  line-height: 1.7;
+}
+
+/* Prevent letter-spacing from detaching Khmer vowels and subscript coengs */
+.font-khmer .tracking-wide,
+.font-khmer .tracking-wider,
+.font-khmer th {
+  letter-spacing: 0;
+}
+
+/* Give truncated / line-clamped Khmer text vertical breathing room so diacritics never clip */
+.font-khmer .truncate,
+.font-khmer [class*="line-clamp-"] {
+  padding-block: 0.125rem;
+}
+
+/* Keep table headers and status pills single-line so overflow-x-auto scrolls cleanly instead of squashing Khmer text */
+table th {
+  white-space: nowrap;
+}
+
+table td .rounded-full {
+  white-space: nowrap;
+}
+
+table td {
+  overflow-wrap: break-word;
 }
 
 /* Zero-flicker active pill highlight for ThemeToggle across SSR & [locale] transitions */
@@ -127,7 +164,9 @@
 [data-theme="dark"] .bg-stone-50:not([class*="dark:bg-"]) {
   background-color: #161412;
 }
-[data-theme="dark"] .bg-stone-50\/70:not([class*="dark:bg-"]) {
+[data-theme="dark"] .bg-stone-50\/80:not([class*="dark:bg-"]),
+[data-theme="dark"] .bg-stone-50\/70:not([class*="dark:bg-"]),
+[data-theme="dark"] .bg-stone-50\/60:not([class*="dark:bg-"]) {
   background-color: rgb(41 37 36 / 0.55);
 }
 [data-theme="dark"] .bg-stone-50\/50:not([class*="dark:bg-"]) {
@@ -143,20 +182,81 @@
   background-color: #3a3431;
 }
 
+[data-theme="dark"] .hover\:bg-white:not([class*="dark:hover:bg-"]):hover,
 [data-theme="dark"] .hover\:bg-stone-50:not([class*="dark:hover:bg-"]):hover {
   background-color: #262220;
 }
+[data-theme="dark"] .hover\:bg-stone-50\/60:not([class*="dark:hover:bg-"]):hover,
+[data-theme="dark"] .hover\:bg-stone-50\/70:not([class*="dark:hover:bg-"]):hover {
+  background-color: rgb(41 37 36 / 0.55);
+}
 [data-theme="dark"] .hover\:bg-stone-100:not([class*="dark:hover:bg-"]):hover {
-  background-color: #292524;
+  background-color: #35302d;
 }
 [data-theme="dark"] .hover\:bg-stone-200:not([class*="dark:hover:bg-"]):hover {
-  background-color: #3a3431;
+  background-color: #44403c;
+}
+[data-theme="dark"] .hover\:bg-stone-200\/70:not([class*="dark:hover:bg-"]):hover {
+  background-color: rgb(68 64 60 / 0.7);
+}
+[data-theme="dark"] .hover\:bg-stone-200\/80:not([class*="dark:hover:bg-"]):hover {
+  background-color: rgb(68 64 60 / 0.8);
 }
 [data-theme="dark"] .hover\:bg-amber-50:not([class*="dark:hover:bg-"]):hover {
-  background-color: rgb(120 53 15 / 0.25);
+  background-color: rgb(120 53 15 / 0.3);
 }
 [data-theme="dark"] .hover\:bg-amber-100:not([class*="dark:hover:bg-"]):hover {
-  background-color: rgb(120 53 15 / 0.4);
+  background-color: rgb(146 64 14 / 0.45);
+}
+[data-theme="dark"] .hover\:bg-amber-900:not([class*="dark:hover:bg-"]):hover {
+  background-color: #b45309;
+}
+[data-theme="dark"] .hover\:bg-emerald-100:not([class*="dark:hover:bg-"]):hover {
+  background-color: rgb(6 95 70 / 0.5);
+}
+[data-theme="dark"] .hover\:bg-emerald-800:not([class*="dark:hover:bg-"]):hover {
+  background-color: #059669;
+}
+[data-theme="dark"] .hover\:bg-red-100:not([class*="dark:hover:bg-"]):hover,
+[data-theme="dark"] .hover\:bg-rose-100:not([class*="dark:hover:bg-"]):hover {
+  background-color: rgb(153 27 27 / 0.5);
+}
+[data-theme="dark"] .hover\:bg-red-800:not([class*="dark:hover:bg-"]):hover {
+  background-color: #dc2626;
+}
+[data-theme="dark"] .hover\:bg-rose-50\/40:not([class*="dark:hover:bg-"]):hover {
+  background-color: rgb(127 29 29 / 0.35);
+}
+
+/* Hover & group-hover text colors */
+[data-theme="dark"] .hover\:text-stone-900:not([class*="dark:hover:text-"]):hover {
+  color: #f5f5f4;
+}
+[data-theme="dark"] .hover\:text-amber-900:not([class*="dark:hover:text-"]):hover,
+[data-theme="dark"] .group:hover .group-hover\:text-amber-900:not([class*="dark:group-hover:text-"]) {
+  color: #fde68a;
+}
+[data-theme="dark"] .group:hover .group-hover\:text-emerald-800:not([class*="dark:group-hover:text-"]) {
+  color: #6ee7b7;
+}
+
+/* Hover & group-hover border colors */
+[data-theme="dark"] .hover\:border-stone-300:not([class*="dark:hover:border-"]):hover {
+  border-color: #57534e;
+}
+[data-theme="dark"] .hover\:border-stone-400:not([class*="dark:hover:border-"]):hover {
+  border-color: #78716c;
+}
+[data-theme="dark"] .hover\:border-amber-300:not([class*="dark:hover:border-"]):hover,
+[data-theme="dark"] .group:hover .group-hover\:border-amber-300:not([class*="dark:group-hover:border-"]),
+[data-theme="dark"] .group:hover .group-hover\:border-amber-300\/90:not([class*="dark:group-hover:border-"]) {
+  border-color: rgb(217 119 6 / 0.55);
+}
+[data-theme="dark"] .hover\:border-amber-700:not([class*="dark:hover:border-"]):hover {
+  border-color: rgb(245 158 11 / 0.7);
+}
+[data-theme="dark"] .hover\:border-emerald-300:not([class*="dark:hover:border-"]):hover {
+  border-color: rgb(16 185 129 / 0.55);
 }
 
 /* Text hierarchy */
@@ -201,8 +301,10 @@
 
 /* SBU Saffron / Amber soft tints & links */
 [data-theme="dark"] .bg-amber-50:not([class*="dark:bg-"]),
+[data-theme="dark"] .bg-amber-50\/90:not([class*="dark:bg-"]),
 [data-theme="dark"] .bg-amber-50\/80:not([class*="dark:bg-"]),
 [data-theme="dark"] .bg-amber-50\/70:not([class*="dark:bg-"]),
+[data-theme="dark"] .bg-amber-50\/50:not([class*="dark:bg-"]),
 [data-theme="dark"] .bg-amber-50\/40:not([class*="dark:bg-"]) {
   background-color: rgb(120 53 15 / 0.2);
 }
@@ -220,7 +322,8 @@
 [data-theme="dark"] .border-amber-200\/90:not([class*="dark:border-"]),
 [data-theme="dark"] .border-amber-200\/80:not([class*="dark:border-"]),
 [data-theme="dark"] .border-amber-300:not([class*="dark:border-"]),
-[data-theme="dark"] .border-amber-300\/90:not([class*="dark:border-"]) {
+[data-theme="dark"] .border-amber-300\/90:not([class*="dark:border-"]),
+[data-theme="dark"] .border-amber-400:not([class*="dark:border-"]) {
   border-color: rgb(180 83 9 / 0.45);
 }
 [data-theme="dark"] .ring-amber-200:not([class*="dark:ring-"]) {
@@ -229,12 +332,14 @@
 
 /* Semantic status & module accent soft tints */
 [data-theme="dark"] .bg-emerald-50:not([class*="dark:bg-"]),
+[data-theme="dark"] .bg-emerald-50\/80:not([class*="dark:bg-"]),
 [data-theme="dark"] .bg-emerald-50\/70:not([class*="dark:bg-"]) {
   background-color: rgb(6 78 59 / 0.25);
 }
 [data-theme="dark"] .bg-emerald-100:not([class*="dark:bg-"]) {
   background-color: rgb(6 95 70 / 0.35);
 }
+[data-theme="dark"] .text-emerald-950:not([class*="dark:text-"]),
 [data-theme="dark"] .text-emerald-900:not([class*="dark:text-"]),
 [data-theme="dark"] .text-emerald-800:not([class*="dark:text-"]),
 [data-theme="dark"] .text-emerald-700:not([class*="dark:text-"]) {
@@ -249,12 +354,14 @@
   --tw-ring-color: rgb(16 185 129 / 0.35);
 }
 
-[data-theme="dark"] .bg-sky-50:not([class*="dark:bg-"]) {
+[data-theme="dark"] .bg-sky-50:not([class*="dark:bg-"]),
+[data-theme="dark"] .bg-sky-50\/40:not([class*="dark:bg-"]) {
   background-color: rgb(12 74 110 / 0.28);
 }
 [data-theme="dark"] .bg-sky-100:not([class*="dark:bg-"]) {
   background-color: rgb(7 89 133 / 0.38);
 }
+[data-theme="dark"] .text-sky-950:not([class*="dark:text-"]),
 [data-theme="dark"] .text-sky-900:not([class*="dark:text-"]),
 [data-theme="dark"] .text-sky-800:not([class*="dark:text-"]),
 [data-theme="dark"] .text-sky-700:not([class*="dark:text-"]) {
@@ -268,6 +375,8 @@
 }
 
 [data-theme="dark"] .bg-rose-50:not([class*="dark:bg-"]),
+[data-theme="dark"] .bg-rose-50\/80:not([class*="dark:bg-"]),
+[data-theme="dark"] .bg-rose-50\/70:not([class*="dark:bg-"]),
 [data-theme="dark"] .bg-red-50:not([class*="dark:bg-"]) {
   background-color: rgb(127 29 29 / 0.28);
 }
@@ -279,15 +388,38 @@
 [data-theme="dark"] .text-rose-800:not([class*="dark:text-"]),
 [data-theme="dark"] .text-red-900:not([class*="dark:text-"]),
 [data-theme="dark"] .text-red-800:not([class*="dark:text-"]),
-[data-theme="dark"] .text-red-700:not([class*="dark:text-"]) {
+[data-theme="dark"] .text-red-700:not([class*="dark:text-"]),
+[data-theme="dark"] .text-red-600:not([class*="dark:text-"]) {
   color: #fda4af;
 }
 [data-theme="dark"] .border-rose-200:not([class*="dark:border-"]),
+[data-theme="dark"] .border-rose-300:not([class*="dark:border-"]),
 [data-theme="dark"] .border-red-200:not([class*="dark:border-"]) {
   border-color: rgb(244 63 94 / 0.35);
 }
+[data-theme="dark"] .ring-rose-200:not([class*="dark:ring-"]),
 [data-theme="dark"] .ring-red-200:not([class*="dark:ring-"]) {
   --tw-ring-color: rgb(244 63 94 / 0.35);
+}
+
+[data-theme="dark"] .bg-slate-100:not([class*="dark:bg-"]) {
+  background-color: #292524;
+}
+[data-theme="dark"] .text-slate-700:not([class*="dark:text-"]) {
+  color: #d6d3d1;
+}
+[data-theme="dark"] .ring-slate-200:not([class*="dark:ring-"]),
+[data-theme="dark"] .ring-stone-200:not([class*="dark:ring-"]) {
+  --tw-ring-color: #44403c;
+}
+
+/* Overflowing tables in dark mode: consistent dark surface, text, and scrollbar */
+[data-theme="dark"] .overflow-x-auto {
+  scrollbar-color: #44403c #161412;
+}
+[data-theme="dark"] .overflow-x-auto > table {
+  background-color: #1c1917;
+  color: #e7e5e4;
 }
 
 [data-theme="dark"] .bg-orange-50:not([class*="dark:bg-"]) {
@@ -321,7 +453,7 @@
 }
 
 /* Native inputs/selects/textareas inside dark mode */
-[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-theme="dark"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not(.auth-portal-input),
 [data-theme="dark"] select,
 [data-theme="dark"] textarea {
   background-color: #161412;

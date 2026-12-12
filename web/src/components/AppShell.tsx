@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { logout, type User } from "@/lib/api-client";
+import { StudentPortalShell } from "@/components/student/StudentPortalShell";
 
 interface NavItem {
   href: string;
@@ -15,9 +16,11 @@ interface NavItem {
 
 export function AppShell({
   user,
+  studentCode,
   children,
 }: {
   user: User;
+  studentCode?: string | null;
   children: ReactNode;
 }) {
   const locale = useLocale();
@@ -27,6 +30,14 @@ export function AppShell({
   const tRoles = useTranslations("roles");
 
   const [signingOut, setSigningOut] = useState(false);
+
+  if (user.role === "STUDENT") {
+    return (
+      <StudentPortalShell user={user} studentCode={studentCode}>
+        {children}
+      </StudentPortalShell>
+    );
+  }
 
   const displayName =
     locale === "km"

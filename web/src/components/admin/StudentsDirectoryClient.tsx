@@ -579,7 +579,7 @@ export function StudentsDirectoryClient({
                       <td className="px-4 py-3 text-right">
                         <Link
                           href={`/${locale}/admin/students/${student.id}`}
-                          className="rounded-md border border-stone-300 px-3 py-1 text-xs font-medium text-stone-700 hover:bg-stone-100"
+                          className="inline-flex items-center whitespace-nowrap rounded-md border border-stone-300 bg-white px-3 py-1 text-xs font-medium text-stone-700 transition-colors hover:bg-stone-100"
                         >
                           {t("viewProfile")}
                         </Link>

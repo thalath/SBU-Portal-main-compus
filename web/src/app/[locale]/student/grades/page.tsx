@@ -38,7 +38,7 @@ export default async function StudentGradesPage({
   }
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} studentCode={initialData?.student.student_code}>
       <StudentGradesClient
         initialData={initialData}
         initialError={initialError}

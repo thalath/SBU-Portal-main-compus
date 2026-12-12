@@ -12,7 +12,7 @@ from app import get_db_engine
 from app.models.academic import Faculty, Major
 from app.models.audit_log import AuditLog
 from app.models.campus import Campus
-from app.models.student import Student
+from app.models.student import Student, StudentIdSequence
 from app.models.user import User
 from app.security.tokens import hash_password
 from app.seed import DEFAULT_SEED_PASSWORD
@@ -402,3 +402,133 @@ def test_students_directory_search_8_facets_and_pagination(app: Flask) -> None:
             with Session(engine) as session:
                 session.execute(delete(Student).where(Student.id.in_(created_student_ids)))
                 session.commit()
+
+
+def test_student_code_sequence_auto_generation_by_degree_and_year(app: Flask) -> None:
+    """Verify A/B/M/D + year + 0001 sequence generation, per-degree/year resets, and collision skip."""
+    admin_client, _ = _login_client(app, "admin@sbu.edu.kh")
+    engine = get_db_engine(app)
+    created_student_ids: list[uuid.UUID] = []
+    test_years = (2038, 2039)
+    campus_uuid: uuid.UUID | None = None
+
+    try:
+        with Session(engine) as session:
+            pp_campus = session.scalar(select(Campus).where(Campus.code == "PP-MAIN"))
+            assert pp_campus is not None
+            campus_uuid = pp_campus.id
+            feit = session.scalar(
+                select(Faculty).where(Faculty.campus_id == pp_campus.id, Faculty.code == "FEIT")
+            )
+            it_major = session.scalar(
+                select(Major).where(Major.campus_id == pp_campus.id, Major.code == "IT")
+            )
+            assert feit is not None and it_major is not None
+            feit_id, it_major_id = str(feit.id), str(it_major.id)
+
+            # Ensure clean sequence slate for isolated test years
+            session.execute(
+                delete(StudentIdSequence).where(
+                    StudentIdSequence.campus_id == pp_campus.id,
+                    StudentIdSequence.registration_year.in_(test_years),
+                )
+            )
+            session.commit()
+
+        base_payload = {
+            "full_name_kh": "ម៉ាន់ លក្ខិណា",
+            "full_name_en": "Man Leakhena",
+            "gender": "FEMALE",
+            "student_type": "LAY",
+            "faculty_id": feit_id,
+            "major_id": it_major_id,
+            "generation": 22,
+            "study_shift": "MORNING",
+            "foundation_year_status": "IN_PROGRESS",
+            "enrollment_status": "ACTIVE",
+        }
+
+        # 1. BACHELOR in 2038 -> B20380001, then B20380002 (including blank student_code="")
+        b1_resp = admin_client.post(
+            "/api/v1/students",
+            json={**base_payload, "degree_level": "BACHELOR", "admission_date": "2038-10-01"},
+        )
+        assert b1_resp.status_code == 201, b1_resp.get_data(as_text=True)
+        b1 = b1_resp.get_json()["student"]
+        created_student_ids.append(uuid.UUID(b1["id"]))
+        assert b1["student_code"] == "B20380001"
+
+        b2_resp = admin_client.post(
+            "/api/v1/students",
+            json={
+                **base_payload,
+                "student_code": "   ",
+                "degree_level": "BACHELOR",
+                "admission_date": "2038-11-15",
+            },
+        )
+        assert b2_resp.status_code == 201, b2_resp.get_data(as_text=True)
+        b2 = b2_resp.get_json()["student"]
+        created_student_ids.append(uuid.UUID(b2["id"]))
+        assert b2["student_code"] == "B20380002"
+
+        # 2. Separate sequence per degree level in same year: ASSOCIATE -> A, MASTER -> M, PHD -> D
+        for degree_level, expected_code in (
+            ("ASSOCIATE", "A20380001"),
+            ("MASTER", "M20380001"),
+            ("PHD", "D20380001"),
+        ):
+            resp = admin_client.post(
+                "/api/v1/students",
+                json={**base_payload, "degree_level": degree_level, "admission_date": "2038-10-05"},
+            )
+            assert resp.status_code == 201, resp.get_data(as_text=True)
+            st = resp.get_json()["student"]
+            created_student_ids.append(uuid.UUID(st["id"]))
+            assert st["student_code"] == expected_code
+
+        # 3. Separate sequence per registration year: BACHELOR in 2039 resets to B20390001
+        b_next_year = admin_client.post(
+            "/api/v1/students",
+            json={**base_payload, "degree_level": "BACHELOR", "admission_date": "2039-01-10"},
+        )
+        assert b_next_year.status_code == 201, b_next_year.get_data(as_text=True)
+        st_2039 = b_next_year.get_json()["student"]
+        created_student_ids.append(uuid.UUID(st_2039["id"]))
+        assert st_2039["student_code"] == "B20390001"
+
+        # 4. Collision fast-forward: if manual/CSV code D20380002 & D20380003 exist, next auto PHD is D20380004
+        for manual_code in ("D20380002", "D20380003"):
+            m_resp = admin_client.post(
+                "/api/v1/students",
+                json={
+                    **base_payload,
+                    "student_code": manual_code,
+                    "degree_level": "PHD",
+                    "admission_date": "2038-10-06",
+                },
+            )
+            assert m_resp.status_code == 201, m_resp.get_data(as_text=True)
+            created_student_ids.append(uuid.UUID(m_resp.get_json()["student"]["id"]))
+
+        d_auto = admin_client.post(
+            "/api/v1/students",
+            json={**base_payload, "degree_level": "PHD", "admission_date": "2038-10-07"},
+        )
+        assert d_auto.status_code == 201, d_auto.get_data(as_text=True)
+        d_student = d_auto.get_json()["student"]
+        created_student_ids.append(uuid.UUID(d_student["id"]))
+        assert d_student["student_code"] == "D20380004"
+    finally:
+        admin_client.post("/api/v1/auth/logout")
+        with Session(engine) as session:
+            if created_student_ids:
+                session.execute(delete(Student).where(Student.id.in_(created_student_ids)))
+            if campus_uuid is not None:
+                session.execute(
+                    delete(StudentIdSequence).where(
+                        StudentIdSequence.campus_id == campus_uuid,
+                        StudentIdSequence.registration_year.in_(test_years),
+                    )
+                )
+            session.commit()

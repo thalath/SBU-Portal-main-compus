@@ -58,7 +58,25 @@
     "updatingPassword": "កំពុងធ្វើបច្ចុប្បន្នភាព...",
     "wrongCurrentPassword": "ពាក្យសម្ងាត់បច្ចុប្បន្នមិនត្រឹមត្រូវទេ។",
     "passwordUpdated": "បានផ្លាស់ប្តូរពាក្យសម្ងាត់ដោយជោគជ័យ។",
-    "backToPortal": "ត្រឡប់ទៅទំព័រស្ថានភាពប្រព័ន្ធ"
+    "backToPortal": "ត្រឡប់ទៅទំព័រស្ថានភាពប្រព័ន្ធ",
+    "showPassword": "បង្ហាញពាក្យសម្ងាត់",
+    "hidePassword": "លាក់ពាក្យសម្ងាត់",
+    "portal": {
+      "badge": "ប្រព័ន្ធគ្រប់គ្រងសិក្សា",
+      "heroLine1": "គ្រប់គ្រងដំណើរ",
+      "heroLine2": "ការសិក្សារបស់អ្នក",
+      "heroLine3": "យ៉ាង",
+      "heroAccent": "រលូន និងទំនើប",
+      "heroSubtitle": "ពិនិត្យមុខវិជ្ជា កាលវិភាគចន្ទ–សៅរ៍ ពិន្ទុ GPA 4.0 ដែលបានប្រកាស និងព្រឹត្តិបត្រពិន្ទុពីរភាសាក្នុងប្រព័ន្ធតែមួយ សម្រាប់និស្សិត សាស្ត្រាចារ្យ និងការិយាល័យសិក្សា។",
+      "featureGrades": "តាមដានពិន្ទុ និង GPA 4.0 ផ្ទាល់",
+      "featureSchedule": "កាលវិភាគចន្ទ–សៅរ៍ ជាមួយថ្ងៃបុណ្យជាតិ",
+      "featureTranscripts": "ព្រឹត្តិបត្រពិន្ទុ PDF ពីរភាសា (ខ្មែរ/អង់គ្លេស)",
+      "featureSecurity": "សុវត្ថិភាពសិទ្ធិប្រើប្រាស់តាមតួនាទី",
+      "needHelp": "ត្រូវការគណនីថ្មី ឬកំណត់ពាក្យសម្ងាត់ឡើងវិញ?",
+      "contactRegistrar": "ទាក់ទងការិយាល័យសិក្សា ពុទ្ធិកសាកលវិទ្យាល័យ",
+      "systemOnline": "ប្រព័ន្ធដំណើរការធម្មតា",
+      "systemDegraded": "សេវាកម្មមានបញ្ហា"
+    }
   },
   "shell": {
     "signIn": "ចូលប្រព័ន្ធ",
@@ -572,7 +590,10 @@
       "academicSection": "ការចាត់តាំងសិក្សា",
       "accountSection": "ការភ្ជាប់គណនីចូលប្រព័ន្ធ (ស្រេចចិត្ត)",
       "studentCode": "អត្តលេខនិស្សិត",
-      "studentCodePlaceholder": "SBU-2026-0001",
+      "studentCodePlaceholder": "B20260001",
+      "studentCodeAutoBadge": "ស្វ័យប្រវត្តិ",
+      "studentCodeAutoHint": "បង្កើតដោយស្វ័យប្រវត្តិទៅតាមកម្រិតសញ្ញាបត្រ និងឆ្នាំចុះឈ្មោះ (ឧ. {example})។",
+      "studentCodeReadOnlyHint": "អត្តលេខនិស្សិតផ្លូវការមិនអាចកែប្រែបានទេបន្ទាប់ពីចុះឈ្មោះ។",
       "fullNameKh": "ឈ្មោះពេញ (ភាសាខ្មែរ)",
       "fullNameEn": "ឈ្មោះពេញ (ភាសាអង់គ្លេស)",
       "gender": "ភេទ",
@@ -1204,6 +1225,129 @@
       "weeklyClassesEmpty": "អ្នកមិនមានកាលវិភាគថ្នាក់រៀនសម្រាប់សប្តាហ៍នេះទេ។",
       "upcomingHolidaysTitle": "ថ្ងៃឈប់សម្រាកខាងមុខ",
       "upcomingHolidaysDesc": "ថ្នាក់រៀនត្រូវបានផ្អាកដោយស្វ័យប្រវត្តិនៅថ្ងៃទាំងនេះ។"
+    }
+  },
+  "studentPortal": {
+    "brandTitle": "ប្រព័ន្ធនិស្សិត",
+    "brandSubtitle": "ពុទ្ធិកសាកលវិទ្យាល័យ • ភ្នំពេញ",
+    "sectionLabel": "ប្រព័ន្ធនិស្សិត",
+    "nav": {
+      "dashboard": "ផ្ទាំងគ្រប់គ្រង",
+      "timetable": "កាលវិភាគ",
+      "grades": "ពិន្ទុ និងការសិក្សា",
+      "profile": "ប្រវត្តិរូប",
+      "transcript": "ព្រឹត្តិបត្រ PDF",
+      "settings": "ការកំណត់"
+    },
+    "topbar": {
+      "home": "ទំព័រដើម",
+      "timetable": "កាលវិភាគ",
+      "grades": "ពិន្ទុ និងការសិក្សា",
+      "profile": "ប្រវត្តិរូបសិក្សា",
+      "portalBadge": "ទីតាំងភ្នំពេញ",
+      "toggleSidebar": "បើក/បិទរបារចំហៀង",
+      "openMenu": "បើកម៉ឺនុយ",
+      "closeMenu": "បិទម៉ឺនុយ"
+    },
+    "footer": {
+      "campusInfo": "ទីតាំងកណ្តាល រាជធានីភ្នំពេញ",
+      "scheduleNote": "ចន្ទ–សៅរ៍ • វេនព្រឹក / វេនរសៀល",
+      "signOut": "ចាកចេញ"
+    },
+    "banner": {
+      "transcriptHint": "ទាញយកព្រឹត្តិបត្រពិន្ទុក្រៅផ្លូវការ PDF ពីរភាសាខ្មែរ/អង់គ្លេសរបស់អ្នកបានគ្រប់ពេល។",
+      "downloadPdf": "ទាញយកព្រឹត្តិបត្រ",
+      "dismiss": "បិទ"
+    },
+    "hero": {
+      "goodMorning": "អរុណសួស្តី",
+      "goodAfternoon": "ទិវាសួស្តី",
+      "goodEvening": "សាយណ្ហសួស្តី",
+      "idPrefix": "អត្តលេខ",
+      "generationShort": "ជំនាន់ទី {generation}",
+      "academicYear": "ឆ្នាំសិក្សា៖ {year}",
+      "semesterTerm": "ឆមាសទី {term}",
+      "validFrom": "រយៈពេលសិក្សា៖ {start} → {end}",
+      "noActiveTerm": "មិនទាន់មានឆមាសសកម្ម",
+      "buddhistEra": "ព.ស. {year}"
+    },
+    "kpi": {
+      "todaysClasses": "ថ្នាក់រៀនថ្ងៃនេះ",
+      "todaysClassesSub": "{weekly} ម៉ោងក្នុងសប្តាហ៍នេះ",
+      "todaysClassesPaused": "ផ្អាកដោយសារថ្ងៃឈប់សម្រាក",
+      "activeSubjects": "មុខវិជ្ជាសកម្ម",
+      "activeSubjectsSub": "បានចុះឈ្មោះក្នុងឆមាសនេះ",
+      "cumulativeGpa": "GPA សរុប",
+      "cumulativeGpaSub": "កម្រិត 4.0 ដែលបានប្រកាស",
+      "earnedCredits": "ក្រេឌីតទទួលបាន",
+      "earnedCreditsSub": "ក្នុងចំណោម {attempted} ក្រេឌីតសិក្សា",
+      "noCreditsYet": "មិនទាន់មានពិន្ទុប្រកាស"
+    },
+    "quickActions": {
+      "title": "សកម្មភាពរហ័ស",
+      "subtitle": "ចូលប្រើមុខងារដែលអ្នកប្រើញឹកញាប់បានលឿន",
+      "timetableTitle": "កាលវិភាគរបស់ខ្ញុំ",
+      "timetableDesc": "ពិនិត្យម៉ោងរៀនចន្ទ–សៅរ៍ និងថ្ងៃបុណ្យ",
+      "gradesTitle": "ពិន្ទុ និង GPA",
+      "gradesDesc": "ពិនិត្យលទ្ធផល និង GPA 4.0",
+      "profileTitle": "ប្រវត្តិរូបសិក្សា",
+      "profileDesc": "ព័ត៌មានសមណនិស្សិត ឬគ្រហស្ថ",
+      "transcriptTitle": "ព្រឹត្តិបត្រ PDF",
+      "transcriptDesc": "ទាញយកព្រឹត្តិបត្រពីរភាសា"
+    },
+    "schedule": {
+      "title": "កាលវិភាគថ្ងៃនេះ",
+      "subtitle": "ថ្នាក់រៀនរបស់អ្នកសម្រាប់ថ្ងៃនេះ",
+      "scheduleHeading": "កាលវិភាគ",
+      "todayBadge": "ថ្ងៃនេះ",
+      "semesterPill": "{year} - ឆមាសទី {term}",
+      "noClassesToday": "មិនមានថ្នាក់រៀនសម្រាប់ថ្ងៃនេះទេ។",
+      "sundayNotice": "ថ្ងៃអាទិត្យជាថ្ងៃឈប់សម្រាកនៅពុទ្ធិកសាកលវិទ្យាល័យ (សិក្សាចន្ទ–សៅរ៍)។",
+      "holidayPausedNotice": "ថ្នាក់រៀនថ្ងៃនេះត្រូវបានផ្អាកដោយសារថ្ងៃឈប់សម្រាក។",
+      "viewFullTimetable": "កាលវិភាគពេញលេញ",
+      "instructorTba": "សាស្ត្រាចារ្យមិនទាន់កំណត់",
+      "roomPrefix": "បន្ទប់"
+    },
+    "gradesSnapshot": {
+      "title": "លទ្ធផលសិក្សាដែលបានប្រកាស",
+      "subtitle": "ពិន្ទុឆមាសចុងក្រោយដែលបានចាក់សោ",
+      "viewAll": "មើលទាំងអស់",
+      "empty": "មិនទាន់មានពិន្ទុដែលបានប្រកាសនៅឡើយទេ។",
+      "termGpa": "GPA ឆមាស៖ {gpa}",
+      "retakeReplaced": "បានជំនួស"
+    },
+    "calendar": {
+      "title": "ប្រតិទិន",
+      "publicHolidays": "ថ្ងៃឈប់សម្រាកសាធារណៈ",
+      "noHolidaysMonth": "មិនមានថ្ងៃឈប់សម្រាកក្នុងខែនេះទេ",
+      "prevMonth": "ខែមុន",
+      "nextMonth": "ខែបន្ទាប់",
+      "sun": "អា",
+      "mon": "ច",
+      "tue": "អ",
+      "wed": "ពុ",
+      "thu": "ព្រ",
+      "fri": "សុ",
+      "sat": "ស"
+    },
+    "progress": {
+      "title": "សង្ខេបការសិក្សា",
+      "gpaScale": "ក្នុងកម្រិត 4.00 GPA",
+      "cumulativeGpa": "GPA សរុប",
+      "earnedCredits": "ក្រេឌីតទទួលបាន",
+      "attemptedCredits": "ក្រេឌីតបានសិក្សា",
+      "foundationYear": "ឆ្នាំមូលដ្ឋាន"
+    },
+    "academicInfo": {
+      "title": "ព័ត៌មានសិក្សា",
+      "academicYear": "ឆ្នាំសិក្សា",
+      "semester": "ឆមាស",
+      "degree": "កម្រិតសញ្ញាបត្រ",
+      "generation": "ជំនាន់",
+      "shift": "វេនសិក្សា",
+      "status": "ស្ថានភាព",
+      "pagoda": "វត្តអារាម",
+      "notAvailable": "—"
     }
   }
 }

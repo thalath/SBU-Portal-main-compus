@@ -2,6 +2,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { AppShell } from "@/components/AppShell";
 import { ScheduleGrid } from "@/components/schedule/ScheduleGrid";
 import {
+  getMyStudentProfile,
   getStudentSchedule,
   type WeeklyScheduleResponse,
 } from "@/lib/api-client";
@@ -25,23 +26,41 @@ export default async function StudentSchedulePage({
 
   let initialSchedule: WeeklyScheduleResponse | null = null;
   let initialError: string | null = null;
+  let studentCode: string | null = null;
 
   try {
     const cookieHeader = await getServerCookieHeader();
-    const res = await getStudentSchedule(
-      {
-        date: resolvedSearch.date,
-        semester_id: resolvedSearch.semester_id,
-      },
-      cookieHeader,
-    );
-    if (res.ok && "days" in res.data) {
-      initialSchedule = res.data;
-    } else if (
-      "error" in res.data &&
-      res.data.error === "student_profile_not_linked"
+    const [scheduleResult, profileResult] = await Promise.allSettled([
+      getStudentSchedule(
+        {
+          date: resolvedSearch.date,
+          semester_id: resolvedSearch.semester_id,
+        },
+        cookieHeader,
+      ),
+      getMyStudentProfile(cookieHeader),
+    ]);
+
+    if (
+      profileResult.status === "fulfilled" &&
+      profileResult.value.ok &&
+      "student" in profileResult.value.data
     ) {
-      initialError = t("unlinkedStudentError");
+      studentCode = profileResult.value.data.student.student_code;
+    }
+
+    if (scheduleResult.status === "fulfilled") {
+      const res = scheduleResult.value;
+      if (res.ok && "days" in res.data) {
+        initialSchedule = res.data;
+      } else if (
+        "error" in res.data &&
+        res.data.error === "student_profile_not_linked"
+      ) {
+        initialError = t("unlinkedStudentError");
+      } else {
+        initialError = t("loadError");
+      }
     } else {
       initialError = t("loadError");
     }
@@ -50,7 +69,7 @@ export default async function StudentSchedulePage({
   }
 
   return (
-    <AppShell user={user}>
+    <AppShell user={user} studentCode={studentCode}>
       <ScheduleGrid
         role="STUDENT"
         initialSchedule={initialSchedule}

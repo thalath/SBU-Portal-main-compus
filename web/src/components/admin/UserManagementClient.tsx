@@ -338,7 +338,7 @@ export function UserManagementClient({
                           type="button"
                           disabled={isSelf || isBusy}
                           onClick={() => handleToggleActive(u)}
-                          className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
+                          className={`inline-flex items-center whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-45 ${
                             u.is_active
                               ? "border border-red-200 bg-red-50 text-red-800 hover:bg-red-100"
                               : "border border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100"
